@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://hyeonjin790927-ship-it.github.io/zele-hair/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/hero-layered-cut.jpg</image:loc>
+      <image:title>젤르헤어 레이어드컷</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/interior.jpg</image:loc>
+      <image:title>젤르헤어 매장 내부</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/gallery-before-after.jpg</image:loc>
+      <image:title>레이어드컷 비포·애프터</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/gallery-iron-root-bob.jpg</image:loc>
+      <image:title>아이롱 뿌리펌·보브단발</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/gallery-bangs-direction.jpg</image:loc>
+      <image:title>앞머리 모류교정·아이롱펌</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/og-image.jpg</image:loc>
+      <image:title>젤르헤어 ZELE HAIR</image:title>
+    </image:image>
+  </url>
+</urlset>
