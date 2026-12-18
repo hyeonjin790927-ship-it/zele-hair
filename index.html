@@ -562,8 +562,10 @@ button{font:inherit}
 </section>
 
 <!-- FACTS -->
-<section class="facts" aria-label="매장 정보 요약">
-  <div class="container facts-grid">
+<section class="facts" aria-labelledby="facts-title">
+  <div class="container">
+    <h2 class="sr-only" id="facts-title">매장 정보 요약</h2>
+    <div class="facts-grid">
     <div class="fact">
       <h3>주소</h3>
       <p>서울 송파구 송이로36길 62-19 1층</p>
@@ -583,6 +585,7 @@ button{font:inherit}
       <h3>주차</h3>
       <p>매장 앞 무료 주차</p>
       <p class="sub">1층 매장 · 문정고 후문 쪽</p>
+    </div>
     </div>
   </div>
 </section>
@@ -732,7 +735,7 @@ button{font:inherit}
         </figure>
         <div class="stylist-info">
           <p class="stylist-role">원장 · 20년차</p>
-          <h3>조현진 <span class="en" lang="en">CHO HYUNJIN</span></h3>
+          <h3>조현진 원장</h3>
           <ul class="chips">
             <li>남자펌</li>
             <li>아이롱펌</li>
@@ -940,10 +943,10 @@ button{font:inherit}
   </div>
 </footer>
 
-<div class="mobile-cta" aria-label="예약 및 전화 바로가기">
+<nav class="mobile-cta" aria-label="예약 및 전화 바로가기">
   <a class="btn btn-gold" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
   <a class="btn btn-outline" href="tel:+8224311525">전화 02-431-1525</a>
-</div>
+</nav>
 
 <script>
 (function(){
