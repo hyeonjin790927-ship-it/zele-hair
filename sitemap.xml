@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hyeonjin790927-ship-it.github.io/zele-hair/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -25,6 +25,30 @@
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/gallery-bangs-direction.jpg</image:loc>
       <image:title>앞머리 모류교정·아이롱펌</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-cutting.jpg</image:loc>
+      <image:title>원장님 스토리 — 20년차 1:1 전담 시술·커트</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-salon-ireland.jpg</image:loc>
+      <image:title>원장님 스토리 — 아일랜드 현지 살롱 Ze'le Coiffure</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-wicklow.jpg</image:loc>
+      <image:title>원장님 스토리 — 아일랜드 위클로</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-london.jpg</image:loc>
+      <image:title>원장님 스토리 — 런던 빅벤</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-hockey.jpg</image:loc>
+      <image:title>원장님 스토리 — 하키</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-scuba.jpg</image:loc>
+      <image:title>원장님 스토리 — 스쿠버 다이빙</image:title>
     </image:image>
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/og-image.jpg</image:loc>

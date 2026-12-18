@@ -360,6 +360,26 @@ button{font:inherit}
 .g-tag{font-size:.7rem;letter-spacing:.14em;color:var(--gold-2);font-weight:600}
 .styles-note{margin-top:8px;font-size:.82rem;color:#b9ad9c}
 
+/* Director's story */
+.story{background:radial-gradient(1100px 520px at 12% 0%,rgba(201,169,106,.15),transparent 62%),var(--ink);color:var(--ivory);border-top:1px solid var(--line)}
+.story .section-head h2{color:var(--ivory)}
+.story .section-desc{color:#cfc4b2;max-width:47em}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.story-card{background:var(--ink-2);border:1px solid rgba(201,169,106,.22);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s}
+.story-card:hover{border-color:rgba(201,169,106,.55);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.story-photo{position:relative;overflow:hidden;background:#2a231c}
+.story-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block;transition:transform .55s cubic-bezier(.2,.6,.2,1)}
+.story-card:hover img{transform:scale(1.045)}
+.story-pos-salon img{object-position:50% 15%}
+.story-pos-wicklow img{object-position:22% 50%}
+.story-pos-london img{object-position:50% 50%}
+.story-card figcaption{padding:15px 18px 17px;display:flex;flex-direction:column;gap:5px;line-height:1.55}
+.story-card .g-tag{display:flex;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.16em}
+.story-card .g-tag::before{content:"";width:16px;height:1px;background:var(--gold);flex-shrink:0}
+.story-cap{font-size:.93rem;color:#e9dfcf;font-weight:500;letter-spacing:-.01em}
+.story-note{margin-top:18px;font-size:.82rem;color:#b9ad9c}
+@media (prefers-reduced-motion:reduce){.story-card img{transition:none}.story-card:hover img{transform:none}}
+
 /* Stylists */
 .stylists{background:var(--ivory)}
 .stylist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3.5vw,36px)}
@@ -450,6 +470,7 @@ button{font:inherit}
 @media (max-width:1024px){
   .service-cards{grid-template-columns:repeat(3,1fr)}
   .gallery{columns:3}
+  .story-grid{gap:16px}
   .stylist-card{grid-template-columns:42% 58%}
   .en-facts div{grid-template-columns:130px 1fr}
 }
@@ -467,6 +488,7 @@ button{font:inherit}
   .fact:nth-child(n+3){border-top:1px solid rgba(201,169,106,.18)}
   .about-grid{grid-template-columns:1fr}
   .about-media{order:-1}
+  .story-grid{grid-template-columns:repeat(2,1fr)}
   .service-cards{grid-template-columns:repeat(2,1fr)}
   .stylist-grid{grid-template-columns:1fr}
   .english-grid{grid-template-columns:1fr}
@@ -493,6 +515,12 @@ button{font:inherit}
   .gallery{columns:2;column-gap:12px}
   .gallery figure{margin-bottom:12px;border-radius:12px}
   .gallery figcaption{padding:9px 10px;font-size:.76rem}
+  .story-grid{gap:12px}
+  .story-card{border-radius:14px}
+  .story-card figcaption{padding:11px 12px 13px;gap:3px}
+  .story-card .g-tag{font-size:.6rem;letter-spacing:.12em;gap:6px}
+  .story-card .g-tag::before{width:10px}
+  .story-cap{font-size:.82rem;line-height:1.5}
   .stylist-card{grid-template-columns:1fr}
   .stylist-photo img{aspect-ratio:4/5;height:auto;object-position:50% 15%}
   .en-facts div{grid-template-columns:1fr;gap:2px}
@@ -523,6 +551,7 @@ button{font:inherit}
       <a href="#english" lang="en">English</a>
       <a href="#faq">FAQ</a>
       <a href="#visit">오시는 길</a>
+      <a href="#story">스토리</a>
     </nav>
     <a class="btn btn-gold header-cta" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="메뉴 열기">
@@ -913,6 +942,74 @@ button{font:inherit}
         <p class="map-note">지도가 표시되지 않으면 <a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">네이버 플레이스</a>에서 확인하세요.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- DIRECTOR'S STORY -->
+<section class="section story" id="story" aria-labelledby="story-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">DIRECTOR'S STORY</p>
+      <h2 id="story-title">원장님 스토리<br>해외 5년 &amp; 라이프</h2>
+      <p class="section-desc">아일랜드 현지 살롱 근무를 포함해 해외에서 보낸 5년, 유럽 곳곳에서의 여행, 그리고 하키와 스쿠버 다이빙. 20년차 조현진 원장의 또 다른 얼굴입니다.</p>
+    </div>
+    <div class="story-grid">
+      <figure class="story-card reveal">
+        <div class="story-photo">
+          <img src="assets/story-cutting.jpg" width="400" height="600" loading="lazy" decoding="async" alt="고객의 머리를 가위로 섬세하게 커트하고 있는 조현진 원장">
+        </div>
+        <figcaption>
+          <span class="g-tag">SIGNATURE CUT</span>
+          <p class="story-cap">20년차 1:1 전담 시술 · 섬세한 커트 라인</p>
+        </figcaption>
+      </figure>
+      <figure class="story-card story-pos-salon reveal">
+        <div class="story-photo">
+          <img src="assets/story-salon-ireland.jpg" width="900" height="1349" loading="lazy" decoding="async" alt="아일랜드 현지 살롱 Ze'le Coiffure에서 외국인 고객과 함께한 조현진 원장">
+        </div>
+        <figcaption>
+          <span class="g-tag">ZE'LE COIFFURE · IRELAND</span>
+          <p class="story-cap">아일랜드 현지 살롱 경력 · <span lang="en">English Consultation</span></p>
+        </figcaption>
+      </figure>
+      <figure class="story-card story-pos-wicklow reveal">
+        <div class="story-photo">
+          <img src="assets/story-wicklow.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="아일랜드 위클로 글렌달로 계곡에서 촬영한 조현진 원장">
+        </div>
+        <figcaption>
+          <span class="g-tag">WICKLOW · IRELAND</span>
+          <p class="story-cap">아일랜드 위클로 · 5년간의 해외 생활</p>
+        </figcaption>
+      </figure>
+      <figure class="story-card story-pos-london reveal">
+        <div class="story-photo">
+          <img src="assets/story-london.jpg" width="720" height="720" loading="lazy" decoding="async" alt="런던 빅벤을 배경으로 카메라를 들고 있는 조현진 원장">
+        </div>
+        <figcaption>
+          <span class="g-tag">LONDON · BIG BEN</span>
+          <p class="story-cap">유럽 곳곳에서 쌓은 컬러·스타일 감각</p>
+        </figcaption>
+      </figure>
+      <figure class="story-card reveal">
+        <div class="story-photo">
+          <img src="assets/story-hockey.jpg" width="400" height="600" loading="lazy" decoding="async" alt="하키 헬멧과 스틱을 들고 서 있는 조현진 원장">
+        </div>
+        <figcaption>
+          <span class="g-tag">HOBBY · HOCKEY</span>
+          <p class="story-cap">취미 · 에너지 넘치는 하키 라이프</p>
+        </figcaption>
+      </figure>
+      <figure class="story-card reveal">
+        <div class="story-photo">
+          <img src="assets/story-scuba.jpg" width="400" height="533" loading="lazy" decoding="async" alt="스쿠버 장비를 갖추고 바다를 배경으로 서 있는 조현진 원장">
+        </div>
+        <figcaption>
+          <span class="g-tag">HOBBY · SCUBA DIVING</span>
+          <p class="story-cap">취미 · 스쿠버 다이빙</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="story-note">사진은 조현진 원장의 실제 시술 현장과 해외 생활·취미입니다.</p>
   </div>
 </section>
 </main>
