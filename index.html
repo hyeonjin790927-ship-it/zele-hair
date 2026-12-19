@@ -371,13 +371,16 @@ button{font:inherit}
 .story-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block;transition:transform .55s cubic-bezier(.2,.6,.2,1)}
 .story-card:hover img{transform:scale(1.045)}
 .story-pos-salon img{object-position:50% 15%}
-.story-pos-wicklow img{object-position:22% 50%}
+.story-pos-paris img{object-position:50% 20%}
 .story-pos-london img{object-position:50% 50%}
 .story-card figcaption{padding:15px 18px 17px;display:flex;flex-direction:column;gap:5px;line-height:1.55}
 .story-card .g-tag{display:flex;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.16em}
 .story-card .g-tag::before{content:"";width:16px;height:1px;background:var(--gold);flex-shrink:0}
 .story-cap{font-size:.93rem;color:#e9dfcf;font-weight:500;letter-spacing:-.01em}
 .story-note{margin-top:18px;font-size:.82rem;color:#b9ad9c}
+.story-more-wrap{margin-top:28px;display:flex;justify-content:center}
+.story-more{gap:.55em}
+.story-more span[lang="en"]{font-family:var(--serif);font-weight:600;letter-spacing:.08em;font-size:.92em;color:var(--gold-2)}
 @media (prefers-reduced-motion:reduce){.story-card img{transition:none}.story-card:hover img{transform:none}}
 
 /* Stylists */
@@ -951,7 +954,7 @@ button{font:inherit}
     <div class="section-head reveal">
       <p class="eyebrow">DIRECTOR'S STORY</p>
       <h2 id="story-title">원장님 스토리<br>해외 5년 &amp; 라이프</h2>
-      <p class="section-desc">아일랜드 현지 살롱 근무를 포함해 해외에서 보낸 5년, 유럽 곳곳에서의 여행, 그리고 하키와 스쿠버 다이빙. 20년차 조현진 원장의 또 다른 얼굴입니다.</p>
+      <p class="section-desc">아일랜드 3년 · 뉴질랜드 1년 · 호주 1년 (총 5년)의 해외 생활, 유럽 곳곳의 여행, 그리고 하키와 스쿠버 다이빙. 20년차 조현진 원장의 또 다른 얼굴입니다.</p>
     </div>
     <div class="story-grid">
       <figure class="story-card reveal">
@@ -972,13 +975,13 @@ button{font:inherit}
           <p class="story-cap">아일랜드 현지 살롱 경력 · <span lang="en">English Consultation</span></p>
         </figcaption>
       </figure>
-      <figure class="story-card story-pos-wicklow reveal">
+      <figure class="story-card story-pos-paris reveal">
         <div class="story-photo">
-          <img src="assets/story-wicklow.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="아일랜드 위클로 글렌달로 계곡에서 촬영한 조현진 원장">
+          <img src="assets/story-paris.jpg" width="1100" height="1375" loading="lazy" decoding="async" alt="프랑스 파리 에펠탑 앞에서 손을 뻗어 포즈를 취하고 있는 조현진 원장">
         </div>
         <figcaption>
-          <span class="g-tag">WICKLOW · IRELAND</span>
-          <p class="story-cap">아일랜드 위클로 · 5년간의 해외 생활</p>
+          <span class="g-tag">PARIS · EIFFEL TOWER</span>
+          <p class="story-cap">아일랜드 3년 · 뉴질랜드 1년 · 호주 1년 · 유럽 여행</p>
         </figcaption>
       </figure>
       <figure class="story-card story-pos-london reveal">
@@ -1008,6 +1011,9 @@ button{font:inherit}
           <p class="story-cap">취미 · 스쿠버 다이빙</p>
         </figcaption>
       </figure>
+    </div>
+    <div class="story-more-wrap">
+      <a class="btn btn-outline btn-lg story-more" href="story.html">더 많은 스토리 보기 <span lang="en">View Full Story</span> <span aria-hidden="true">→</span></a>
     </div>
     <p class="story-note">사진은 조현진 원장의 실제 시술 현장과 해외 생활·취미입니다.</p>
   </div>
