@@ -35,8 +35,8 @@
       <image:title>원장님 스토리 — 아일랜드 현지 살롱 Ze'le Coiffure</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-wicklow.jpg</image:loc>
-      <image:title>원장님 스토리 — 아일랜드 위클로</image:title>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-paris.jpg</image:loc>
+      <image:title>원장님 스토리 — 파리 에펠탑</image:title>
     </image:image>
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-london.jpg</image:loc>
@@ -53,6 +53,108 @@
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/og-image.jpg</image:loc>
       <image:title>젤르헤어 ZELE HAIR</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hyeonjin790927-ship-it.github.io/zele-hair/story.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-paris.jpg</image:loc>
+      <image:title>조현진 원장 — 파리 에펠탑</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-expo.jpg</image:loc>
+      <image:title>조현진 원장 — 해외 뷰티 박람회</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-salon-ireland.jpg</image:loc>
+      <image:title>조현진 원장 — 아일랜드 현지 살롱 Ze'le Coiffure</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-cutting.jpg</image:loc>
+      <image:title>조현진 원장 — 20년차 커트</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-arc-de-triomphe.jpg</image:loc>
+      <image:title>조현진 원장 — 파리 개선문</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-louvre.jpg</image:loc>
+      <image:title>조현진 원장 — 루브르 박물관</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-london.jpg</image:loc>
+      <image:title>조현진 원장 — 런던 빅벤</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-trafalgar.jpg</image:loc>
+      <image:title>조현진 원장 — 런던 트라팔가 광장</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-istanbul-mosque.jpg</image:loc>
+      <image:title>조현진 원장 — 이스탄불 블루모스크</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-istanbul-fountain.jpg</image:loc>
+      <image:title>조현진 원장 — 이스탄불 술탄아흐메트 광장</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-istanbul-galata.jpg</image:loc>
+      <image:title>조현진 원장 — 이스탄불 갈라타 타워</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-norway-ferry.jpg</image:loc>
+      <image:title>조현진 원장 — 노르웨이 페리</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-norway-ski.jpg</image:loc>
+      <image:title>조현진 원장 — 노르웨이 스키</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-oslo-winter.jpg</image:loc>
+      <image:title>조현진 원장 — 오슬로 겨울 거리</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-glendalough-view.jpg</image:loc>
+      <image:title>조현진 원장 — 아일랜드 글렌달로 계곡</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-glendalough-valley.jpg</image:loc>
+      <image:title>조현진 원장 — 글렌달로 계곡 산책</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-rome-truth.jpg</image:loc>
+      <image:title>조현진 원장 — 로마 진리의 입</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-vatican-gallery.jpg</image:loc>
+      <image:title>조현진 원장 — 바티칸 미술관</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-sagrada.jpg</image:loc>
+      <image:title>조현진 원장 — 바르셀로나 사그라다 파밀리아</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-sagrada-night.jpg</image:loc>
+      <image:title>조현진 원장 — 사그라다 파밀리아 야경</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-camp-nou.jpg</image:loc>
+      <image:title>조현진 원장 — 캄프 누 스타디움</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-prague.jpg</image:loc>
+      <image:title>조현진 원장 — 프라하 구시가지 광장</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-hockey.jpg</image:loc>
+      <image:title>조현진 원장 — 하키</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/story-scuba.jpg</image:loc>
+      <image:title>조현진 원장 — 스쿠버 다이빙</image:title>
     </image:image>
   </url>
 </urlset>
