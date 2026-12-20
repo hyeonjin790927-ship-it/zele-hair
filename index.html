@@ -230,7 +230,7 @@
 :root{
   --ink:#1e1b18;
   --ink-2:#2b2723;
-  --ivory:#faf8f4;
+  --ivory:#ffffff;
   --paper:#ffffff;
   --white:#ffffff;
   --gold:#b8923e;
@@ -239,7 +239,7 @@
   --text:#1e1b18;
   --muted:#6e655b;
   --line:rgba(184,146,62,.30);
-  --line-soft:rgba(30,27,24,.10);
+  --line-soft:#ebe7df;
   --serif:'Cormorant Garamond','Noto Serif KR',Georgia,'Times New Roman',serif;
   --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
   --radius:18px;
@@ -353,23 +353,41 @@ button{font:inherit}
 .styles .section-head.center .section-desc{margin-left:auto;margin-right:auto}
 .gallery-card{margin:0;height:100%;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow .25s,border-color .25s}
 .gallery-card:hover{box-shadow:0 16px 36px rgba(30,27,24,.10);border-color:var(--line)}
-.gallery-card img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#f4f1ec;display:block}
+.gallery-card img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#f7f6f3;display:block}
 .gallery-card figcaption{padding:14px 16px 16px;font-size:.88rem;color:var(--ink);display:flex;flex-direction:column;gap:4px;line-height:1.55;font-weight:600}
 .g-tag{font-size:.68rem;letter-spacing:.14em;color:var(--gold-3);font-weight:700}
 .g-desc{font-size:.8rem;color:var(--muted);line-height:1.65;margin:2px 0 0;font-weight:400}
 .g-by{font-size:.72rem;color:#9a9187;font-weight:400}
 .styles-note{margin-top:14px;font-size:.82rem;color:var(--muted);text-align:center}
+.styles-yt-link{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-weight:700;color:var(--gold-3);text-decoration:underline;text-underline-offset:3px}
+.g-media{position:relative;display:block;width:100%;padding:0;border:0;background:#f7f6f3;cursor:pointer;overflow:hidden}
+.g-media img{transition:transform .4s ease}
+.g-media:hover img,.g-media:focus-visible img{transform:scale(1.03)}
+.g-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(30,27,24,.78);border:2px solid rgba(255,255,255,.85);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .2s,background .2s}
+.g-play svg{width:22px;height:22px;margin-left:3px}
+.g-media:hover .g-play,.g-media:focus-visible .g-play{transform:translate(-50%,-50%) scale(1.08);background:var(--gold-3)}
+.g-vtag{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(30,27,24,.8);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.04em;line-height:1.25}
+.g-yt{margin-top:8px;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-soft);background:var(--white);font-size:.74rem;font-weight:700;color:#5c4a2a;transition:border-color .18s,color .18s,background .18s}
+.g-yt:hover{border-color:var(--gold);color:var(--gold-3);background:#fffdf8}
+.g-yt .tri{font-size:.62em;line-height:1}
+@media (prefers-reduced-motion:reduce){.g-media img{transition:none}.g-media:hover img{transform:none}}
+
+/* YouTube video modal */
+.video-modal{width:min(400px,calc(100vw - 20px),calc((100dvh - 190px) * .5625));max-width:none;padding:0;border:1px solid var(--line-soft);border-radius:20px;background:var(--paper);color:var(--text);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.32)}
+.video-modal[open]{display:flex;flex-direction:column}
+.video-modal::backdrop{background:rgba(30,27,24,.72);backdrop-filter:blur(3px)}
+.video-modal-head{position:relative;flex:none;padding:14px 54px 12px 18px;background:var(--ivory);border-bottom:1px solid var(--line-soft)}
+.video-kicker{font-family:var(--serif);font-size:.68rem;font-weight:700;letter-spacing:.16em;color:var(--gold-3);margin-bottom:2px}
+.video-modal-head h3{font-family:'Noto Serif KR',serif;font-size:.98rem;font-weight:700;line-height:1.4;color:var(--ink)}
+.video-modal-head .perm-close{right:10px;top:50%;transform:translateY(-50%);width:36px;height:36px}
+.video-frame{position:relative;flex:1 1 auto;min-height:0;width:100%;aspect-ratio:9/16;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.video-modal-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ivory);border-top:1px solid var(--line-soft)}
+.video-modal-foot .btn{min-height:40px;padding:9px 14px;font-size:.8rem}
 
 /* Perm guide */
 .perm-guide{background:var(--white);border-top:1px solid var(--line-soft)}
 .perm-guide .section-head{max-width:840px}
-.perm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.perm-tab{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid rgba(30,27,24,.16);background:var(--ivory);color:#3f352b;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
-.perm-tab .num{font-family:var(--serif);font-weight:700;color:var(--gold-3)}
-.perm-tab:hover{border-color:var(--gold)}
-.perm-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--gold-2)}
-.perm-tab[aria-selected="true"] .num{color:var(--gold-2)}
-.perm-panel[hidden]{display:none}
 .perm-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:20px 20px 18px;border-radius:16px;border:1px solid var(--line-soft);background:var(--white);color:var(--text);font:inherit;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s,box-shadow .2s}
 .perm-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16px 34px rgba(30,27,24,.10)}
 .perm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-bottom:6px}
@@ -381,18 +399,7 @@ button{font:inherit}
 .perm-meta{font-size:.76rem;color:var(--muted);line-height:1.5}
 .perm-more{margin-top:auto;padding-top:14px;font-size:.82rem;font-weight:700;color:var(--gold-3);display:inline-flex;align-items:center;gap:6px}
 .perm-card:hover .perm-more{color:#6f5527}
-.perm-diagram .carousel-slide{border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--line-soft);box-shadow:var(--shadow-sm)}
-.diagram-card{margin:0;display:flex;flex-direction:column;height:100%}
-.d-media{position:relative;display:block;width:100%;padding:0;border:0;background:#f7f5f2;cursor:zoom-in;overflow:hidden}
-.d-media img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform .4s ease}
-.d-media:hover img{transform:scale(1.025)}
-.d-zoom{position:absolute;right:12px;top:12px;background:rgba(30,27,24,.82);color:#fff;font-size:.74rem;font-weight:600;padding:6px 12px;border-radius:999px;line-height:1.2}
-.diagram-card figcaption{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
-.diagram-card .g-tag{color:var(--gold-3)}
-.d-title{font-family:'Noto Serif KR',serif;font-size:1rem;font-weight:600;line-height:1.5;color:var(--text)}
-.d-desc{font-size:.84rem;color:var(--muted);line-height:1.65}
 .perm-note{margin-top:16px;font-size:.82rem;color:var(--muted);line-height:1.6}
-@media (prefers-reduced-motion:reduce){.d-media img{transition:none}.d-media:hover img{transform:none}}
 
 /* Perm detail modal */
 .perm-modal{width:min(960px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--text);box-shadow:0 40px 90px rgba(0,0,0,.28);overflow-y:auto;overscroll-behavior:contain}
@@ -430,19 +437,12 @@ button{font:inherit}
 .perm-modal-foot{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;padding:14px 28px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line-soft);backdrop-filter:blur(6px)}
 .perm-modal-foot .foot-note{margin-right:auto;font-size:.8rem;color:var(--muted)}
 
-/* Diagram lightbox */
-.perm-lightbox{width:min(820px,calc(100vw - 24px));max-width:none;max-height:94vh;max-height:94dvh;padding:10px;border:1px solid var(--line);border-radius:16px;background:#f7f5f2;overflow:auto;box-shadow:0 40px 90px rgba(0,0,0,.4)}
-.perm-lightbox::backdrop{background:rgba(30,27,24,.65)}
-.perm-lightbox img{width:100%;height:auto;display:block;border-radius:10px}
-.perm-lightbox .perm-close{position:fixed;right:18px;top:14px}
-
 /* Director's story — light */
 .story{background:var(--ivory);border-top:1px solid var(--line-soft)}
 .story .section-desc{max-width:47em}
-.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .story-card{background:var(--white);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:border-color .25s,box-shadow .25s,transform .25s}
 .story-card:hover{border-color:var(--line);box-shadow:0 18px 40px rgba(30,27,24,.10);transform:translateY(-3px)}
-.story-photo{position:relative;overflow:hidden;background:#f1ede6}
+.story-photo{position:relative;overflow:hidden;background:#f7f6f3}
 .story-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block;transition:transform .55s cubic-bezier(.2,.6,.2,1)}
 .story-card:hover img{transform:scale(1.045)}
 .story-pos-salon img{object-position:50% 15%}
@@ -453,19 +453,14 @@ button{font:inherit}
 .story-card .g-tag::before{content:"";width:16px;height:1px;background:var(--gold);flex-shrink:0}
 .story-cap{font-size:.93rem;color:var(--ink);font-weight:600;letter-spacing:-.01em}
 .story-note{margin-top:18px;font-size:.82rem;color:var(--muted);text-align:center}
-.story-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:center;background:var(--white);border:1px solid var(--line-soft);border-radius:22px;padding:clamp(22px,3.2vw,38px);margin-bottom:26px;box-shadow:var(--shadow-sm)}
-.story-feature-kicker{font-family:var(--serif);font-size:.76rem;font-weight:700;letter-spacing:.16em;color:var(--gold-3);margin-bottom:10px}
-.story-feature h3{font-family:'Noto Serif KR',var(--serif);font-size:clamp(1.35rem,2.4vw,1.85rem);font-weight:600;line-height:1.42;letter-spacing:-.01em;color:var(--ink);margin-bottom:14px}
-.story-feature-copy p{font-size:.94rem;line-height:1.85;color:#49423a}
-.story-feature-copy p + p{margin-top:12px}
-.story-feature-copy strong{color:var(--gold-3);font-weight:700}
-.story-facts{display:flex;flex-direction:column;gap:10px}
-.story-facts li{background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.story-facts strong{display:block;font-family:'Noto Serif KR',var(--serif);font-size:1.02rem;line-height:1.35;color:var(--gold-3);font-weight:700;margin-bottom:3px}
-.story-facts span{display:block;font-size:.82rem;line-height:1.55;color:var(--muted)}
-.story-more-wrap{margin-top:28px;display:flex;justify-content:center}
-.story-more{gap:.55em}
-.story-more span[lang="en"]{font-family:var(--serif);font-weight:700;letter-spacing:.08em;font-size:.92em;color:var(--gold-3)}
+.story-summary{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,32px);background:var(--white);border:1px solid var(--line-soft);border-radius:22px;padding:clamp(20px,3vw,32px) clamp(20px,3.2vw,38px);margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.story-summary-copy{min-width:0}
+.story-feature-kicker{font-family:var(--serif);font-size:.76rem;font-weight:700;letter-spacing:.16em;color:var(--gold-3);margin-bottom:8px}
+.story-summary h3{font-family:'Noto Serif KR',var(--serif);font-size:clamp(1.3rem,2.3vw,1.75rem);font-weight:600;line-height:1.42;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+.story-summary p{font-size:.94rem;line-height:1.8;color:#49423a;max-width:36em}
+.story-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.story-chips li{padding:6px 14px;border-radius:999px;border:1px solid var(--line-soft);background:var(--ivory);font-size:.82rem;font-weight:700;color:var(--gold-3);white-space:nowrap}
+.story-more-btn{flex-shrink:0;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.story-card{transition:none}.story-card:hover{transform:none}.story-card img{transition:none}.story-card:hover img{transform:none}}
 
 /* ONLY ZELE — strengths + shop intro */
@@ -474,6 +469,8 @@ button{font:inherit}
 .about-copy .lead{font-size:clamp(1.06rem,1.7vw,1.2rem);font-weight:500;line-height:1.8;color:#2d2822;margin-bottom:18px}
 .about-copy p + p{margin-top:14px;color:#49423a}
 .about-copy strong{color:var(--gold-3)}
+.fold-btn{display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid var(--line-soft);background:var(--white);color:var(--gold-3);font-size:.82rem;font-weight:700;cursor:pointer;transition:border-color .18s,color .18s}
+.fold-btn:hover{border-color:var(--gold)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
 .stats div{background:var(--ivory);border:1px solid var(--line-soft);border-radius:14px;padding:16px 12px;text-align:center}
 .stats dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted)}
@@ -481,7 +478,9 @@ button{font:inherit}
 .about-media{position:relative}
 .about-media img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line-soft)}
 .about-media figcaption{position:absolute;right:18px;bottom:18px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line-soft);box-shadow:var(--shadow-sm)}
-.strength-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.strength-carousel{--sgap:16px}
+.strength-carousel .carousel-track{gap:var(--sgap)}
+.strength-carousel .carousel-slide{flex:0 0 calc((100% - 48px)/4)}
 .strength-card{background:var(--ivory);border:1px solid var(--line-soft);border-radius:18px;padding:26px 22px 24px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .strength-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-2),transparent)}
 .strength-card:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:var(--shadow)}
@@ -491,12 +490,18 @@ button{font:inherit}
 
 /* Services */
 .services{background:var(--ivory);border-top:1px solid var(--line-soft)}
-.service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+.svc-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 4px;margin-bottom:22px;scroll-snap-type:x proximity}
+.svc-tabs::-webkit-scrollbar{display:none}
+.svc-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;border:1px solid var(--line-soft);background:var(--white);color:#3f352b;font-weight:600;font-size:.92rem;cursor:pointer;scroll-snap-align:start;transition:background .18s,color .18s,border-color .18s}
+.svc-tab:hover{border-color:var(--gold)}
+.svc-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--gold-2)}
+.svc-panel[hidden]{display:none}
+.service-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:18px}
 .svc-card{border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px 22px;background:var(--white);box-shadow:var(--shadow-sm)}
 .svc-card h3{font-family:'Noto Serif KR',serif;font-size:1.12rem;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px;color:var(--ink)}
 .svc-card h3::before{content:"";width:7px;height:7px;background:var(--gold);border-radius:50%;flex-shrink:0}
 .svc-card p{font-size:.9rem;color:var(--muted);line-height:1.7}
-.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.price-grid{display:grid;grid-template-columns:minmax(0,720px);justify-content:center;gap:18px}
 .price-card{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow-sm)}
 .price-card h3{font-family:'Noto Serif KR',serif;font-size:1.08rem;font-weight:600;color:var(--ink);padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
 .price-card h3 span{font-family:var(--serif);font-size:.76rem;letter-spacing:.16em;color:var(--gold-3);font-weight:700}
@@ -510,9 +515,11 @@ button{font:inherit}
 
 /* Stylists */
 .stylists{background:var(--white);border-top:1px solid var(--line-soft)}
-.stylist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3.5vw,36px)}
+.stylist-carousel{--sgap:clamp(16px,2.6vw,30px)}
+.stylist-carousel .carousel-track{gap:var(--sgap)}
+.stylist-carousel .carousel-slide{flex:0 0 calc((100% - var(--sgap))/2)}
 .stylist-card{background:var(--white);border:1px solid var(--line-soft);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:44% 56%;box-shadow:var(--shadow-sm)}
-.stylist-photo{background:#efeae0;min-height:100%}
+.stylist-photo{background:#f7f6f3;min-height:100%}
 .stylist-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .stylist-info{padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;justify-content:center}
 .stylist-role{font-size:.76rem;letter-spacing:.16em;color:var(--gold-3);font-weight:700;margin-bottom:4px}
@@ -540,13 +547,19 @@ button{font:inherit}
 .en-facts a{color:var(--gold-3);text-decoration:underline;text-underline-offset:3px}
 .en-card{background:var(--white);border:1px solid var(--line-soft);border-radius:20px;padding:clamp(22px,3vw,32px);box-shadow:var(--shadow-sm)}
 .en-card h3{font-family:var(--serif);font-size:1.55rem;font-weight:600;letter-spacing:.02em;color:var(--ink);margin-bottom:16px}
-.en-card ul{display:grid;gap:18px}
-.en-card strong{display:block;font-size:.95rem;color:var(--gold-3);font-weight:700;margin-bottom:4px;line-height:1.5}
-.en-card p{font-size:.88rem;color:var(--muted);line-height:1.7}
+.en-faq{display:grid;gap:0}
+.en-faq-item{border-top:1px solid var(--line-soft)}
+.en-faq-item:first-child{border-top:0}
+.en-faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:12px 0;font-size:.95rem;font-weight:700;color:var(--gold-3);line-height:1.5}
+.en-faq-item summary::-webkit-details-marker{display:none}
+.en-faq-item summary::after{content:"+";margin-left:auto;color:var(--gold-3);font-size:1.3rem;line-height:1;font-weight:400;transition:transform .2s}
+.en-faq-item[open] summary::after{transform:rotate(45deg)}
+.en-faq-item p{font-size:.88rem;color:var(--muted);line-height:1.7;padding:0 0 14px}
 
 /* Channels · YouTube */
 .channels{background:var(--white);border-top:1px solid var(--line-soft)}
-.channel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.channel-carousel .carousel-track{gap:16px}
+.channel-carousel .carousel-slide{flex:0 0 calc((100% - 48px)/4)}
 .channel-card{display:flex;flex-direction:column;gap:8px;background:var(--ivory);border:1px solid var(--line-soft);border-radius:18px;padding:24px 22px;transition:transform .2s,border-color .2s,box-shadow .2s}
 .channel-card:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:var(--shadow)}
 .ch-icon{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:var(--white);border:1px solid var(--line);color:var(--gold-3);margin-bottom:4px}
@@ -570,43 +583,55 @@ button{font:inherit}
 .faq-item[open] summary::after{transform:rotate(45deg)}
 .faq-a{padding:0 22px 20px 62px;color:#4d4237;font-size:.93rem;line-height:1.8}
 .faq-a a{color:var(--gold-3);text-decoration:underline;text-underline-offset:2px}
+.faq-more-wrap{display:flex;justify-content:center;margin-top:18px}
+.faq-more-btn{min-height:46px}
 
-/* Visit */
+/* Visit — CS CENTER */
 .visit{background:var(--white);border-top:1px solid var(--line-soft)}
-.visit-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,48px);align-items:start}
-.visit-info{background:var(--ivory);border:1px solid var(--line-soft);border-radius:20px;padding:clamp(24px,3vw,36px)}
-.visit-info h3{font-family:var(--serif);font-size:1.9rem;font-weight:600;letter-spacing:.04em;color:var(--ink)}
-.visit-info h3 span{font-family:'Noto Serif KR',serif;font-size:1rem;color:var(--muted);margin-left:6px;letter-spacing:0}
-.nap{margin-top:18px;display:grid;gap:0;border-top:1px solid var(--line-soft)}
-.nap div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
-.nap dt{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--gold-3);padding-top:3px}
-.nap dd{font-size:.95rem;line-height:1.6;color:var(--ink)}
-.nap .sub{display:block;font-size:.83rem;color:var(--muted);margin-top:3px}
-.nap a{font-weight:700;font-size:1.06rem;text-decoration:underline;text-underline-offset:3px}
-.visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.map-stack{display:flex;flex-direction:column;gap:16px}
-.map-card{display:block;position:relative;background:var(--white);border:1px solid var(--line-soft);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s}
-.map-card:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(30,27,24,.10)}
-.map-card img{display:block;width:100%;height:auto}
-.map-card .map-zoom{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:4px;background:rgba(30,27,24,.82);color:#fff;font-size:.76rem;font-weight:600;letter-spacing:.02em;line-height:1.2;padding:7px 13px;border-radius:999px}
-.map-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--line-soft);background:#e8e2d8;position:relative;min-height:300px;display:flex;flex-direction:column}
-.map-wrap iframe{width:100%;flex:1;min-height:260px;border:0;filter:saturate(.9) contrast(1.02)}
-.map-note{background:var(--ivory);font-size:.78rem;color:var(--muted);padding:8px 14px;text-align:center}
-.map-note a{text-decoration:underline;color:var(--gold-3)}
+.visit-cs{max-width:720px}
+.visit-kicker{font-family:var(--serif);font-size:.86rem;font-weight:700;letter-spacing:.2em;color:var(--gold-3);text-transform:uppercase}
+.visit-tel{margin:10px 0 6px;line-height:1.1}
+.visit-tel a{font-family:'Noto Serif KR',var(--serif);font-size:clamp(1.9rem,4.2vw,2.6rem);font-weight:700;letter-spacing:.01em;color:var(--gold-3);text-decoration:none}
+.visit-tel a:hover{color:#6f5527}
+.visit-block{margin-top:26px}
+.visit-label{font-family:'Noto Serif KR',serif;font-size:1.12rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.visit-addr{font-size:1rem;font-weight:600;line-height:1.6;color:var(--ink)}
+.visit-addr a{display:inline-flex;align-items:flex-start;gap:6px;text-decoration:underline;text-decoration-color:rgba(184,146,62,.5);text-underline-offset:4px}
+.visit-addr a:hover{color:var(--gold-3)}
+.visit-addr .arr{flex-shrink:0;color:var(--gold-3);text-decoration:none}
+.visit-sub{font-size:.9rem;color:var(--muted);line-height:1.7;margin-top:4px}
+.visit-map-btn{margin-top:10px;min-height:42px;padding:10px 18px;font-size:.86rem}
+.visit-hours{display:grid;gap:6px;margin-top:2px}
+.visit-hours div{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:baseline}
+.visit-hours dt{font-size:.9rem;font-weight:600;color:#4a433b}
+.visit-hours dd{font-size:.98rem;font-weight:600;color:var(--ink);line-height:1.5}
+.visit-sns{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:2px}
+.visit-sns a{display:inline-flex;align-items:center;gap:7px;font-family:var(--serif);font-size:.86rem;font-weight:700;letter-spacing:.1em;color:var(--ink);padding:6px 2px}
+.visit-sns a:hover{color:var(--gold-3)}
+.visit-sns .sns-ico{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--gold-2);flex-shrink:0}
+.visit-sns .sns-ico svg{width:15px;height:15px}
+.visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.map-modal{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line-soft);border-radius:20px;background:var(--paper);color:var(--text);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.32)}
+.map-modal[open]{display:flex;flex-direction:column}
+.map-modal::backdrop{background:rgba(30,27,24,.72);backdrop-filter:blur(3px)}
+.map-modal-head{position:relative;flex:none;padding:14px 54px 12px 18px;background:var(--ivory);border-bottom:1px solid var(--line-soft)}
+.map-modal-head h3{font-family:'Noto Serif KR',serif;font-size:1rem;font-weight:700;line-height:1.4;color:var(--ink)}
+.map-modal-head .perm-close{right:10px;top:50%;transform:translateY(-50%);width:36px;height:36px}
+.map-modal-body{flex:1 1 auto;min-height:0;overflow:auto;padding:12px;background:#f7f6f3;display:flex;justify-content:center}
+.map-modal-body img{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 210px);border-radius:12px;display:block}
+.map-modal-foot{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ivory);border-top:1px solid var(--line-soft)}
+.map-modal-foot .btn{min-height:42px;padding:10px 16px;font-size:.86rem}
 
 /* Footer — light */
-.site-footer{background:var(--ivory);color:#4a433b;border-top:1px solid var(--line-soft);padding:44px 0 30px}
-.footer-grid{display:grid;grid-template-columns:auto 1fr;gap:24px 48px;align-items:start}
+.site-footer{background:var(--ivory);color:#4a433b;border-top:1px solid var(--line-soft);padding:30px 0 24px}
+.footer-grid{display:grid;grid-template-columns:auto 1fr;gap:10px 36px;align-items:center}
 .footer-brand{display:flex;align-items:center;gap:12px}
-.footer-brand img{width:52px;height:52px}
+.footer-brand img{width:46px;height:46px}
 .footer-brand .f-en{font-family:var(--serif);font-size:1.5rem;font-weight:700;letter-spacing:.16em;color:var(--ink);line-height:1.1}
 .footer-brand .f-kr{font-size:.78rem;letter-spacing:.24em;color:var(--gold-3);margin-top:3px;font-weight:600}
-.footer-info{font-size:.88rem;line-height:1.8}
+.footer-info{font-size:.86rem;line-height:1.7;text-align:right}
 .footer-info a{color:var(--gold-3);font-weight:600}
-.footer-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 6px;padding-top:20px;border-top:1px solid var(--line-soft)}
-.footer-links a{display:inline-block;font-size:.84rem;color:#4a433b;background:var(--white);padding:6px 12px;border:1px solid var(--line-soft);border-radius:999px;transition:border-color .18s,color .18s}
-.footer-links a:hover{color:var(--gold-3);border-color:var(--gold)}
-.copyright{grid-column:1/-1;font-size:.76rem;color:#9a9187;margin-top:6px}
+.copyright{grid-column:1/-1;font-size:.76rem;color:#9a9187;margin-top:2px}
 
 /* Fixed bottom quick bar — mobile first, clean floating pill on desktop */
 .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line-soft);box-shadow:0 -8px 24px rgba(30,27,24,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
@@ -638,15 +663,13 @@ button{font:inherit}
   .main-nav a{padding:9px 7px;font-size:.84rem}
 }
 @media (max-width:1024px){
-  .service-cards{grid-template-columns:repeat(3,1fr)}
   .main-nav a{padding:9px 7px;font-size:.84rem}
-  .story-grid{gap:16px}
   .stylist-card{grid-template-columns:42% 58%}
   .pm-figure{position:static}
   .perm-modal-body{grid-template-columns:260px 1fr;gap:20px}
   .en-facts div{grid-template-columns:130px 1fr}
-  .strength-grid{grid-template-columns:repeat(2,1fr)}
-  .channel-grid{grid-template-columns:repeat(2,1fr)}
+  .strength-carousel .carousel-slide{flex:0 0 calc((100% - 16px)/2)}
+  .channel-carousel .carousel-slide{flex:0 0 calc((100% - 16px)/2)}
 }
 @media (max-width:900px){
   .main-nav{position:fixed;top:var(--header-h);left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;background:rgba(255,255,255,.985);border-bottom:1px solid var(--line-soft);padding:8px 16px 18px;box-shadow:0 20px 40px rgba(30,27,24,.12)}
@@ -662,14 +685,9 @@ button{font:inherit}
   .fact:nth-child(n+3){border-top:1px solid var(--line-soft)}
   .about-grid,.zele-intro{grid-template-columns:1fr}
   .about-media{order:-1}
-  .story-feature{grid-template-columns:1fr}
-  .story-grid{grid-template-columns:repeat(2,1fr)}
-  .service-cards{grid-template-columns:repeat(2,1fr)}
-  .stylist-grid{grid-template-columns:1fr}
   .english-grid{grid-template-columns:1fr}
-  .visit-grid{grid-template-columns:1fr}
-  .map-wrap{min-height:280px}
-  .footer-grid{grid-template-columns:1fr;gap:18px}
+  .footer-grid{grid-template-columns:1fr;gap:8px}
+  .footer-info{text-align:left}
   .carousel-slide{flex:0 0 calc((100% - 18px)/2)}
   .carousel-track{gap:18px}
   body{padding-bottom:86px}
@@ -677,50 +695,128 @@ button{font:inherit}
 @media (max-width:640px){
   :root{--header-h:60px}
   html{scroll-padding-top:74px}
+  body{padding-bottom:82px;line-height:1.66}
   .container{padding:0 18px}
+  .section{padding:32px 0}
+  .section-head{margin-bottom:18px}
+  .section-head h2{font-size:1.5rem}
+  .section-desc{font-size:.9rem;margin-top:10px}
   .brand img{width:34px;height:34px}
   .brand-en{font-size:1.1rem}
-  .hero{padding-top:36px}
-  .hero-actions .btn{flex:1 1 100%}
-  .hero-badge{left:-6px;bottom:16px;padding:8px 14px 8px 9px}
-  .facts-grid{grid-template-columns:1fr}
-  .fact{border-left:0;padding:18px 4px}
-  .fact + .fact{border-top:1px solid var(--line-soft)}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .strength-grid{grid-template-columns:1fr;gap:12px}
-  .channel-grid{grid-template-columns:1fr;gap:12px}
-  .service-cards{grid-template-columns:1fr}
-  .price-grid{grid-template-columns:1fr}
+  .hero{padding-top:26px;padding-bottom:30px}
+  .hero-grid{gap:26px}
+  .hero-lead{margin-top:16px;font-size:.98rem;line-height:1.7}
+  .hero-actions{margin-top:20px;gap:10px}
+  .hero-actions .btn{flex:1 1 100%;min-height:48px;padding:12px 18px;font-size:.94rem}
+  .hero-chips{margin-top:16px;gap:6px}
+  .hero-chips li{font-size:.78rem;padding:6px 11px}
+  .hero-visual{width:min(100%,300px)}
+  .hero-badge{left:-6px;bottom:14px;padding:8px 14px 8px 9px}
+  .facts-grid{grid-template-columns:repeat(2,1fr)}
+  .fact{border-left:0;padding:13px 12px}
+  .fact:nth-child(even){border-left:1px solid var(--line-soft)}
+  .fact:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .fact h3{font-size:.68rem}
+  .fact p{font-size:.86rem;line-height:1.45}
+  .fact .sub{font-size:.74rem;line-height:1.4;margin-top:2px}
   .carousel-slide{flex:0 0 84%}
-  .carousel-track{gap:12px}
+  .carousel-track{gap:12px;padding:4px 2px 8px}
+  .carousel-controls{margin-top:12px}
   .gallery-card{border-radius:14px}
   .gallery-card figcaption{padding:11px 12px 13px;font-size:.82rem}
+  .g-desc{-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .g-play{width:50px;height:50px}
   .perm-card{padding:16px 16px 14px}
   .perm-name{font-size:1.14rem}
-  .d-zoom{font-size:.68rem;padding:5px 10px}
   .perm-modal-head{padding:20px 18px 14px}
   .perm-modal-body{grid-template-columns:1fr;padding:18px 16px 20px;gap:18px}
   .pm-figure{max-width:320px;margin:0 auto}
   .perm-modal-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
   .perm-modal-foot .foot-note{flex-basis:100%;margin-right:0;text-align:center}
   .perm-modal-foot .btn{flex:1 1 40%}
-  .story-feature{padding:20px 18px;border-radius:16px;margin-bottom:20px}
-  .story-feature h3{font-size:1.28rem}
-  .story-feature-copy p{font-size:.9rem;line-height:1.8}
-  .story-facts li{padding:12px 14px}
-  .story-grid{gap:12px}
+  .story-summary{flex-direction:column;align-items:stretch;gap:12px;padding:18px 16px;border-radius:16px;margin-bottom:16px}
+  .story-summary h3{font-size:1.18rem;margin-bottom:8px}
+  .story-summary p{font-size:.9rem;line-height:1.68}
+  .story-chips{margin-top:10px;gap:6px}
+  .story-chips li{padding:5px 11px;font-size:.78rem}
+  .story-more-btn{width:100%;min-height:46px}
   .story-card{border-radius:14px}
   .story-card figcaption{padding:11px 12px 13px;gap:3px}
   .story-card .g-tag{font-size:.6rem;letter-spacing:.12em;gap:6px}
   .story-card .g-tag::before{width:10px}
   .story-cap{font-size:.82rem;line-height:1.5}
-  .stylist-card{grid-template-columns:1fr}
+  .story-note{margin-top:12px;font-size:.76rem}
+  .zele-intro{gap:20px;margin-top:26px;padding-top:24px}
+  .about-copy .lead{font-size:1rem;line-height:1.7;margin-bottom:12px}
+  .about-copy:not(.is-open) .about-more{display:none}
+  .about-toggle{display:inline-flex}
+  .about-more p{font-size:.9rem;line-height:1.7}
+  .about-media img{border-radius:16px}
+  .stats{gap:8px;margin-top:18px}
+  .stats div{padding:10px 8px}
+  .stats dd{font-size:1rem}
+  .strength-carousel .carousel-slide{flex:0 0 80%}
+  .strength-carousel .carousel-track{gap:12px}
+  .strength-card{padding:18px 18px 16px;border-radius:16px}
+  .s-num{font-size:1.7rem}
+  .s-desc{font-size:.84rem;line-height:1.6}
+  .svc-tabs{margin-bottom:14px;gap:6px}
+  .svc-tab{padding:9px 15px;font-size:.86rem}
+  .service-cards{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+  .svc-card{padding:18px 16px}
+  .svc-card p{font-size:.88rem;line-height:1.65}
+  .price-grid{grid-template-columns:1fr}
+  .price-card{padding:18px 16px}
+  .price-list li{padding:10px 0}
+  .p-name{font-size:.9rem}
+  .p-price{font-size:.94rem}
+  .stylist-carousel{--sgap:12px}
+  .stylist-carousel .carousel-slide{flex:0 0 84%}
+  .stylist-card{grid-template-columns:1fr;border-radius:16px}
   .stylist-photo img{aspect-ratio:4/5;height:auto;object-position:50% 15%}
-  .en-facts div{grid-template-columns:1fr;gap:2px}
-  .faq-item summary{padding:16px 16px;font-size:.95rem;gap:10px}
-  .faq-a{padding:0 16px 16px 52px;font-size:.9rem}
-  .nap div{grid-template-columns:80px 1fr;gap:10px}
-  .visit-actions .btn{flex:1 1 100%}
+  .stylist-info{padding:16px}
+  .stylist-info h3{font-size:1.32rem}
+  .chips{margin:10px 0}
+  .cred-toggle{display:inline-flex;margin-top:10px}
+  .cred-list:not(.is-open) .cred-extra{display:none}
+  .english-grid{gap:22px}
+  .english h2{font-size:1.7rem}
+  .english h2 .kr{font-size:1.08rem;margin-top:8px}
+  .lead-en{margin-top:12px;font-size:.9rem;line-height:1.7}
+  .en-facts{margin-top:16px}
+  .en-facts div{grid-template-columns:1fr;gap:2px;padding:9px 0}
+  .en-facts dd{font-size:.86rem;line-height:1.6}
+  .en-card{padding:18px 16px;border-radius:16px}
+  .en-card h3{font-size:1.3rem;margin-bottom:8px}
+  .en-faq-item summary{padding:10px 0;font-size:.9rem}
+  .en-faq-item p{font-size:.84rem;padding:0 0 12px}
+  .channel-carousel .carousel-slide{flex:0 0 80%}
+  .channel-carousel .carousel-track{gap:12px}
+  .channel-card{padding:18px 16px;border-radius:16px}
+  .ch-links{margin-top:14px;gap:6px}
+  .ch-links a{font-size:.78rem;padding:6px 11px}
+  .faq-list{gap:8px}
+  .faq-item summary{padding:14px 14px;font-size:.92rem;gap:10px}
+  .faq-q{width:24px;height:24px;font-size:.88rem}
+  .faq-a{padding:0 14px 14px 48px;font-size:.88rem;line-height:1.7}
+  .faq-more-wrap{margin-top:12px}
+  .visit-cs{max-width:none}
+  .visit-kicker{font-size:.78rem}
+  .visit-tel a{font-size:2rem}
+  .visit-block{margin-top:20px}
+  .visit-label{font-size:1.04rem;margin-bottom:6px}
+  .visit-addr{font-size:.95rem}
+  .visit-sub{font-size:.86rem}
+  .visit-hours div{grid-template-columns:104px 1fr;gap:10px}
+  .visit-hours dt{font-size:.86rem}
+  .visit-hours dd{font-size:.92rem}
+  .visit-sns{gap:8px 10px}
+  .visit-sns a{font-size:.82rem}
+  .visit-actions{margin-top:22px;gap:8px}
+  .visit-actions .btn{flex:1 1 calc(50% - 4px);min-height:44px;padding:10px 12px;font-size:.88rem}
+  .visit-actions .btn-gold{flex:1 1 100%}
+  .footer-grid{grid-template-columns:1fr;gap:8px}
+  .footer-info{text-align:left;font-size:.82rem}
   .bb-item{font-size:.72rem;padding:7px 2px}
   .bb-ico{width:34px;height:34px}
   .bb-ico svg{width:20px;height:20px}
@@ -823,33 +919,90 @@ button{font:inherit}
     <div class="section-head center reveal">
       <p class="eyebrow dark">REAL STYLES · ZELE HAIR</p>
       <h2>문정동 레이어드컷 · 셋팅펌 · 다운펌<br>실제 시술 스타일</h2>
-      <p class="section-desc">매장에서 실제로 시술한 비포·애프터와 스타일 사진 7장입니다. 가로로 넘겨 보거나, 하단의 점과 화살표를 눌러 원하는 위치로 바로 이동하세요.</p>
+      <p class="section-desc">매장에서 실제로 시술한 비포·애프터를 사진과 유튜브 영상으로 만나보세요. ▶ 재생 배지가 있는 카드를 누르면 영상이 바로 재생되고, ‘유튜브에서 보기’로 채널의 같은 영상을 열 수 있습니다.</p>
     </div>
-    <div class="carousel styles-carousel reveal" data-carousel data-label="스타일">
-      <div class="carousel-track" tabindex="0" role="group" aria-label="최근 시술 스타일 — 좌우로 넘겨 보세요">
+    <div class="carousel styles-carousel reveal" data-carousel data-label="스타일" data-autoplay="2800">
+      <div class="carousel-track" tabindex="0" role="group" aria-label="최근 시술 스타일 — 좌우로 넘겨 보거나 자동으로 넘어갑니다">
         <figure class="carousel-slide gallery-card">
-          <img src="assets/gallery-mens-gray-partstyle.jpg" width="720" height="900" loading="lazy" decoding="async" alt="새치와 휘는 앞머리를 커트·새치염색·드라이로 정리해 자연스러운 톤의 가르마 스타일을 완성한 비포·애프터 사진">
-          <figcaption><span class="g-tag">GRAY COVER + PART STYLE</span>남자 새치염색 + 가르마 스타일링<p class="g-desc">까맣게 덮는 대신 멋내기처럼 자연스러운 톤으로 새치를 커버하고, 커트로 결을 다듬은 뒤 드라이로 휘는 앞머리를 펴 주고 볼륨을 살려 깔끔한 가르마 스타일로 마무리했습니다. ① 커트 → ② 영양 첨가 · 손상 없는 새치염색 → ③ 드라이(가르마 스타일링) 순서입니다.</p><span class="g-by">조현진 원장 · 20년차 1:1 시술</span></figcaption>
+          <a class="g-media" href="https://www.youtube.com/shorts/AhR-hrp238k" target="_blank" rel="noopener" data-video="AhR-hrp238k" data-video-title="문정동 남자 새치염색+가르마 스타일링">
+            <img src="assets/gallery-mens-gray-partstyle.jpg" width="720" height="900" loading="lazy" decoding="async" alt="새치와 휘는 앞머리를 커트·새치염색·드라이로 정리해 자연스러운 톤의 가르마 스타일을 완성한 비포·애프터 사진">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">GRAY COVER + PART STYLE</span>남자 새치염색 + 가르마 스타일링<p class="g-desc">까맣게 덮는 대신 멋내기처럼 자연스러운 톤으로 새치를 커버하고, 커트로 결을 다듬은 뒤 드라이로 휘는 앞머리를 펴 주고 볼륨을 살려 깔끔한 가르마 스타일로 마무리했습니다. ① 커트 → ② 영양 첨가 · 손상 없는 새치염색 → ③ 드라이(가르마 스타일링) 순서입니다.</p><span class="g-by">조현진 원장 · 20년차 1:1 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/AhR-hrp238k" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
         </figure>
         <figure class="carousel-slide gallery-card">
-          <img src="assets/gallery-seethrough-asperm.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="자라서 뭉친 머리를 투블럭 커트와 볼륨펌으로 정리해 시스루 애즈펌을 완성한 시술 후 모습">
-          <figcaption><span class="g-tag">SEE-THROUGH AS PERM</span>시스루 애즈펌 · 투블럭 커트 + 볼륨펌<p class="g-desc">자라서 뭉친 머리는 투블럭 커트로 옆·뒤를 깔끔하게 정리하고, 윗머리는 볼륨펌으로 살렸습니다. 이마가 살짝 비치는 시스루 앞머리까지 — 요즘 남성분들이 가장 많이 찾는 스타일입니다.</p><span class="g-by">현 실장 · 1:1 전담 시술</span></figcaption>
+          <a class="g-media" href="https://www.youtube.com/shorts/LfGzuRkqT8E" target="_blank" rel="noopener" data-video="LfGzuRkqT8E" data-video-title="자라서 뭉친 남자 머리, 시스루 애즈펌으로 변신">
+            <img src="assets/gallery-seethrough-asperm.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="자라서 뭉친 머리를 투블럭 커트와 볼륨펌으로 정리해 시스루 애즈펌을 완성한 시술 후 모습">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">SEE-THROUGH AS PERM</span>시스루 애즈펌 · 투블럭 커트 + 볼륨펌<p class="g-desc">자라서 뭉친 머리는 투블럭 커트로 옆·뒤를 깔끔하게 정리하고, 윗머리는 볼륨펌으로 살렸습니다. 이마가 살짝 비치는 시스루 앞머리까지 — 요즘 남성분들이 가장 많이 찾는 스타일입니다.</p><span class="g-by">현 실장 · 1:1 전담 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/LfGzuRkqT8E" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
         </figure>
         <figure class="carousel-slide gallery-card">
-          <img src="assets/gallery-secret-twotone.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="겉머리는 차분한 브라운, 안쪽 레이어는 핑크로 반전된 시크릿 투톤 시술 후 옆모습 사진">
-          <figcaption><span class="g-tag">SECRET TWO-TONE</span>시크릿 투톤 · 겉은 차분, 안은 핑크<p class="g-desc">겉머리는 차분한 어두운 브라운으로 두고, 안쪽 레이어만 탈색해 핑크 컬러를 입혔습니다. 머리를 내리면 차분한 브라운, 묶거나 넘기면 핑크가 드러납니다.</p><span class="g-by">조현진 원장 · 20년차 1:1 시술</span></figcaption>
+          <a class="g-media" href="https://www.youtube.com/shorts/ri1_lSyrZoY" target="_blank" rel="noopener" data-video="ri1_lSyrZoY" data-video-title="문정동 시크릿 투톤 · 겉은 차분, 안은 핑크">
+            <img src="assets/gallery-secret-twotone.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="겉머리는 차분한 브라운, 안쪽 레이어는 핑크로 반전된 시크릿 투톤 시술 후 옆모습 사진">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">SECRET TWO-TONE</span>시크릿 투톤 · 겉은 차분, 안은 핑크<p class="g-desc">겉머리는 차분한 어두운 브라운으로 두고, 안쪽 레이어만 탈색해 핑크 컬러를 입혔습니다. 머리를 내리면 차분한 브라운, 묶거나 넘기면 핑크가 드러납니다.</p><span class="g-by">조현진 원장 · 20년차 1:1 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/ri1_lSyrZoY" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
         </figure>
         <figure class="carousel-slide gallery-card">
-          <img src="assets/gallery-before-after.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="한 길이로 무겁던 머리를 가위로 결을 살린 레이어드컷 비포·애프터 사진">
-          <figcaption><span class="g-tag">LAYERED CUT</span>레이어드컷 비포 · 애프터</figcaption>
+          <a class="g-media" href="https://www.youtube.com/shorts/9AEOLc863_w" target="_blank" rel="noopener" data-video="9AEOLc863_w" data-video-title="가르마 하나로 달라지는 남자 머리 · 가르마펌 6:4">
+            <img src="assets/yt-part-perm-64.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="가르마펌 6:4로 앞머리 볼륨과 뒤통수 라인을 잡은 남자 가르마 스타일 영상 썸네일">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">PART PERM 6:4</span>가르마펌 6:4 · 애즈펌 앞머리 볼륨<p class="g-desc">가르마펌 6:4로 뿌리부터 세워 볼륨을 살리고, 옆 라인과 애즈펌 앞머리, 뒤통수 라인까지 정돈했습니다. 손으로 한 번만 털어도 결이 잡히는 남자 가르마 스타일입니다.</p><span class="g-by">조현진 원장 · 20년차 1:1 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/9AEOLc863_w" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
         </figure>
         <figure class="carousel-slide gallery-card">
-          <img src="assets/gallery-iron-root-bob.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="아이롱 뿌리펌으로 볼륨을 살린 보브 단발 뒤모습 사진">
-          <figcaption><span class="g-tag">IRON ROOT PERM</span>아이롱 뿌리펌 · 보브단발</figcaption>
+          <a class="g-media" href="https://www.youtube.com/shorts/TAWWDJ3v8mU" target="_blank" rel="noopener" data-video="TAWWDJ3v8mU" data-video-title="말리기만 해도 살아나는 보브컷 볼륨펌">
+            <img src="assets/yt-bob-volume-perm.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="매직 아이롱으로 보브 단발 끝선을 정리하는 보브컷 볼륨펌 시술 영상 썸네일">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">BOB VOLUME PERM</span>보브컷 볼륨펌 · 말리기만 해도 살아나는<p class="g-desc">20년 경력 현 실장의 실제 시술 과정입니다. 보브 단발에 볼륨펌을 더해 말리기만 해도 살아나는 손질 편한 단발을 완성했습니다.</p><span class="g-by">현 실장 · 1:1 전담 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/TAWWDJ3v8mU" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
         </figure>
         <figure class="carousel-slide gallery-card">
-          <img src="assets/gallery-bangs-direction.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="아이롱으로 앞머리 모류를 교정하는 시술 과정 사진">
-          <figcaption><span class="g-tag">BANGS PERM</span>앞머리 모류교정 · 아이롱펌</figcaption>
+          <a class="g-media" href="https://www.youtube.com/shorts/-qea-tCNGVI" target="_blank" rel="noopener" data-video="-qea-tCNGVI" data-video-title="문정동 앞머리 모류교정 아이롱펌">
+            <img src="assets/gallery-bangs-direction.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="아이롱으로 앞머리 모류를 교정하는 시술 과정 사진">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">BANGS PERM</span>앞머리 모류교정 · 아이롱펌<p class="g-desc">M자 이마와 휘고 눕는 앞머리를 아이롱으로 뿌리 방향만 잡아 주어 개방감까지 살린 앞머리 모류교정 시술입니다.</p><span class="g-by">조현진 원장 · 20년차 1:1 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/-qea-tCNGVI" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
+        </figure>
+        <figure class="carousel-slide gallery-card">
+          <a class="g-media" href="https://www.youtube.com/shorts/JiJFeZVe4BU" target="_blank" rel="noopener" data-video="JiJFeZVe4BU" data-video-title="아이롱 뿌리펌 보브단발 · 축 처진 정수리 볼륨">
+            <img src="assets/gallery-iron-root-bob.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="아이롱 뿌리펌으로 볼륨을 살린 보브 단발 뒤모습 사진">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">IRON ROOT PERM</span>아이롱 뿌리펌 · 보브단발<p class="g-desc">축 처진 단발 정수리에 아이롱 뿌리펌으로 볼륨을 살린 보브단발 시술입니다.</p><span class="g-by">조현진 원장 · 20년차 1:1 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/JiJFeZVe4BU" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
+        </figure>
+        <figure class="carousel-slide gallery-card">
+          <a class="g-media" href="https://www.youtube.com/shorts/ee78M0cBKUY" target="_blank" rel="noopener" data-video="ee78M0cBKUY" data-video-title="긴머리 레이어드컷 · 가위 하나로 얼굴선 정리">
+            <img src="assets/gallery-before-after.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="한 길이로 무겁던 머리를 가위로 결을 살린 레이어드컷 비포·애프터 사진">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">LAYERED CUT</span>레이어드컷 비포 · 애프터<p class="g-desc">한 길이로 무겁게 떨어지던 긴머리를, 결은 살리고 무게는 덜어내는 레이어드컷으로 정리했습니다. 가위로 층의 위치를 바꾸는 시술 과정을 영상에 담았습니다.</p><span class="g-by">조현진 원장 · 20년차 1:1 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/ee78M0cBKUY" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
+        </figure>
+        <figure class="carousel-slide gallery-card">
+          <a class="g-media" href="https://www.youtube.com/shorts/I5rce5ts5DQ" target="_blank" rel="noopener" data-video="I5rce5ts5DQ" data-video-title="미디엄 레이어드 셋팅 C컬펌 · 어깨 닿는 머리 볼륨">
+            <img src="assets/yt-medium-c-curl.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="어깨에 닿는 미디엄 기장의 머리를 로드에 감아 셋팅 C컬펌을 시술하는 과정 영상 썸네일">
+            <span class="g-vtag" aria-hidden="true">▶ 영상</span>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="sr-only">영상 재생</span>
+          </a>
+          <figcaption><span class="g-tag">SETTING C-CURL PERM</span>미디엄 레이어드 셋팅 C컬펌<p class="g-desc">어깨에 닿는 미디엄 기장에 겉볼륨을 살리는 레이어드 컷과 셋팅 C컬펌을 더했습니다. 샴푸 후 말리기만 해도 어깨라인 C컬이 완성됩니다.</p><span class="g-by">젤르헤어 문정동 · 1:1 전담 시술</span><a class="g-yt" href="https://www.youtube.com/shorts/I5rce5ts5DQ" target="_blank" rel="noopener">유튜브에서 보기 <span class="tri" aria-hidden="true">▶</span></a></figcaption>
         </figure>
         <figure class="carousel-slide gallery-card">
           <img src="assets/gallery-layered-process.jpg" width="720" height="900" loading="lazy" decoding="async" alt="층의 위치를 잡으며 가위로 레이어드컷을 시술하는 과정 사진">
@@ -862,7 +1015,7 @@ button{font:inherit}
         <button type="button" class="carousel-btn next" aria-label="다음 스타일"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-    <p class="styles-note">모든 사진은 젤르헤어에서 실제로 시술한 사례입니다. 점을 누르거나 좌우 화살표로 이동하세요.</p>
+    <p class="styles-note">모든 사진과 영상은 젤르헤어에서 실제로 시술한 사례입니다. 점을 누르거나 좌우 화살표로 이동하세요.<br><a class="styles-yt-link" href="https://www.youtube.com/@zelehair/shorts" target="_blank" rel="noopener">유튜브 @zelehair 시술 영상 더 보기 <span aria-hidden="true">▶</span></a></p>
   </div>
 </section>
 
@@ -872,23 +1025,24 @@ button{font:inherit}
     <div class="section-head reveal">
       <p class="eyebrow">DIRECTOR'S STORY</p>
       <h2 id="story-title">원장님 스토리<br>해외 5년 &amp; 라이프</h2>
-      <p class="section-desc">아일랜드 3년 · 뉴질랜드 1년 · 호주 1년, 총 5년의 해외 살롱 경력. 유럽 곳곳의 여행과 하키·스쿠버 다이빙까지, 20년차 조현진 원장의 이야기를 사진과 함께 담았습니다.</p>
+      <p class="section-desc">20년차 조현진 원장의 해외 5년과 라이프를 사진으로 담았습니다. 전체 이야기는 ‘더보기’에서 이어집니다.</p>
     </div>
-    <div class="story-feature reveal">
-      <div class="story-feature-copy">
+    <div class="story-summary reveal">
+      <div class="story-summary-copy">
         <p class="story-feature-kicker">ONE PLACE, 10 YEARS · OVERSEAS 5 YEARS</p>
-        <h3>한 자리에서 10년,<br>해외에서 쌓은 넓은 시선</h3>
-        <p>조현진 원장은 국내 살롱에서 일하는 데서 멈추지 않고, <strong>해외에서 5년</strong>을 보냈습니다. 아일랜드 3년, 뉴질랜드 1년, 호주 1년 — 낯선 현장에서 다양한 모질과 문화를 직접 만나며 생각의 폭을 넓혔습니다. 그렇게 쌓인 넓고 풍부한 시선은 상담의 첫 질문부터 마무리 스타일링까지 고스란히 묻어납니다.</p>
-        <p>그리고 문정동 한 자리에서 <strong>10년</strong>. 매장에서 보내는 시간이 긴 만큼, 예약 상담부터 마지막 마무리까지 대부분의 고객을 조현진 원장이 1:1로 전담합니다. 한 사람이 처음부터 끝까지 책임지기에 손님의 모질과 일상까지 세심하게 이어서 살필 수 있습니다.</p>
+        <h3>한 자리에서 10년, 해외에서 쌓은 넓은 시선</h3>
+        <p>아일랜드 3년·뉴질랜드 1년·호주 1년, 해외 5년의 넓은 시선으로 문정동 한 자리에서 10년째 고객 한 분 한 분을 1:1 전담합니다.</p>
+        <ul class="story-chips" aria-label="조현진 원장 경력 요약">
+          <li>해외 5년</li>
+          <li>한 자리 10년</li>
+          <li>1:1 전담</li>
+        </ul>
       </div>
-      <ul class="story-facts" aria-label="조현진 원장의 경력 요약">
-        <li><strong>해외 5년</strong><span>아일랜드 3년 · 뉴질랜드 1년 · 호주 1년</span></li>
-        <li><strong>한 자리 10년</strong><span>문정동 젤르헤어를 지켜온 시간</span></li>
-        <li><strong>1:1 전담</strong><span>상담부터 마무리까지 원장이 직접</span></li>
-      </ul>
+      <a class="btn btn-gold story-more-btn" href="story.html">더보기 <span class="sr-only">— 조현진 원장 전체 스토리</span> <span aria-hidden="true">→</span></a>
     </div>
-    <div class="story-grid">
-      <figure class="story-card reveal">
+    <div class="carousel story-carousel reveal" data-carousel data-label="원장님 스토리">
+      <div class="carousel-track story-grid" tabindex="0" role="group" aria-label="원장님 스토리 사진 6장 — 좌우로 넘겨 보세요">
+      <figure class="carousel-slide story-card">
         <div class="story-photo">
           <img src="assets/story-cutting.jpg" width="400" height="600" loading="lazy" decoding="async" alt="고객의 머리를 가위로 섬세하게 커트하고 있는 조현진 원장">
         </div>
@@ -897,7 +1051,7 @@ button{font:inherit}
           <p class="story-cap">20년차 1:1 전담 시술 · 섬세한 커트 라인</p>
         </figcaption>
       </figure>
-      <figure class="story-card story-pos-salon reveal">
+      <figure class="carousel-slide story-card story-pos-salon">
         <div class="story-photo">
           <img src="assets/story-salon-ireland.jpg" width="900" height="1349" loading="lazy" decoding="async" alt="아일랜드 현지 살롱 Ze'le Coiffure에서 외국인 고객과 함께한 조현진 원장">
         </div>
@@ -906,7 +1060,7 @@ button{font:inherit}
           <p class="story-cap">아일랜드 현지 살롱 경력 · <span lang="en">English Consultation</span></p>
         </figcaption>
       </figure>
-      <figure class="story-card story-pos-paris reveal">
+      <figure class="carousel-slide story-card story-pos-paris">
         <div class="story-photo">
           <img src="assets/story-paris.jpg" width="1100" height="1375" loading="lazy" decoding="async" alt="프랑스 파리 에펠탑 앞에서 손을 뻗어 포즈를 취하고 있는 조현진 원장">
         </div>
@@ -915,7 +1069,7 @@ button{font:inherit}
           <p class="story-cap">아일랜드 3년 · 뉴질랜드 1년 · 호주 1년 · 유럽 여행</p>
         </figcaption>
       </figure>
-      <figure class="story-card story-pos-london reveal">
+      <figure class="carousel-slide story-card story-pos-london">
         <div class="story-photo">
           <img src="assets/story-london.jpg" width="720" height="720" loading="lazy" decoding="async" alt="런던 빅벤을 배경으로 카메라를 들고 있는 조현진 원장">
         </div>
@@ -924,7 +1078,7 @@ button{font:inherit}
           <p class="story-cap">유럽 곳곳에서 쌓은 컬러·스타일 감각</p>
         </figcaption>
       </figure>
-      <figure class="story-card reveal">
+      <figure class="carousel-slide story-card">
         <div class="story-photo">
           <img src="assets/story-hockey.jpg" width="400" height="600" loading="lazy" decoding="async" alt="하키 헬멧과 스틱을 들고 서 있는 조현진 원장">
         </div>
@@ -933,7 +1087,7 @@ button{font:inherit}
           <p class="story-cap">취미 · 에너지 넘치는 하키 라이프</p>
         </figcaption>
       </figure>
-      <figure class="story-card reveal">
+      <figure class="carousel-slide story-card">
         <div class="story-photo">
           <img src="assets/story-scuba.jpg" width="400" height="533" loading="lazy" decoding="async" alt="스쿠버 장비를 갖추고 바다를 배경으로 서 있는 조현진 원장">
         </div>
@@ -942,9 +1096,12 @@ button{font:inherit}
           <p class="story-cap">취미 · 스쿠버 다이빙</p>
         </figcaption>
       </figure>
-    </div>
-    <div class="story-more-wrap">
-      <a class="btn btn-outline btn-lg story-more" href="story.html">더 많은 스토리 보기 <span lang="en">View Full Story</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="carousel-controls" hidden>
+        <button type="button" class="carousel-btn prev" aria-label="이전 스토리 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="carousel-dots" role="group" aria-label="원장님 스토리 페이지"></div>
+        <button type="button" class="carousel-btn next" aria-label="다음 스토리 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
     <p class="story-note">사진은 조현진 원장의 실제 시술 현장과 해외 생활·취미입니다.</p>
   </div>
@@ -959,13 +1116,7 @@ button{font:inherit}
       <p class="section-desc">20년 경력 조현진 원장 · 현 실장이 미용학 개론의 과학적 원리와 현장 데이터로 정리한 젤르헤어 펌 가이드입니다. 펌 8종 카드를 누르면 원리·시술 순서·열과 약제 기준·젤르헤어 시술 포인트까지 자세히 볼 수 있습니다.</p>
     </div>
 
-    <div class="perm-tabs reveal" role="tablist" aria-label="펌 가이드 보기 방식">
-      <button type="button" class="perm-tab" id="tab-perm-types" role="tab" aria-selected="true" aria-controls="panel-perm-types"><span class="num">①</span> 펌 8종</button>
-      <button type="button" class="perm-tab" id="tab-perm-diagrams" role="tab" aria-selected="false" aria-controls="panel-perm-diagrams" tabindex="-1"><span class="num">②</span> 도해도 3장</button>
-    </div>
-
-    <div class="perm-panel" id="panel-perm-types" role="tabpanel" aria-labelledby="tab-perm-types">
-      <div class="carousel perm-types" data-carousel data-label="펌 종류">
+    <div class="carousel perm-types" data-carousel data-label="펌 종류">
         <div class="carousel-track" tabindex="0" role="group" aria-label="펌 8종 카드 — 좌우로 넘겨 보세요">
           <button type="button" class="carousel-slide perm-card" data-perm="straight" aria-haspopup="dialog">
             <span class="perm-top"><span class="perm-num">01</span><span class="perm-kind">열펌 · 직모</span></span>
@@ -1037,52 +1188,6 @@ button{font:inherit}
           <div class="carousel-dots" role="group" aria-label="펌 종류 페이지"></div>
           <button type="button" class="carousel-btn next" aria-label="다음 펌 종류"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-      </div>
-    </div>
-
-    <div class="perm-panel perm-diagram" id="panel-perm-diagrams" role="tabpanel" aria-labelledby="tab-perm-diagrams" hidden>
-      <div class="carousel" data-carousel data-label="도해도">
-        <div class="carousel-track" tabindex="0" role="group" aria-label="펌 도해도 3장 — 좌우로 넘겨 보세요">
-          <figure class="carousel-slide diagram-card">
-            <button type="button" class="d-media" data-lightbox="assets/perm-diagram-1.png" aria-label="도해도 ① 펌의 원리 크게 보기">
-              <img src="assets/perm-diagram-1.png" width="1080" height="1350" loading="lazy" decoding="async" alt="펌의 과학 ① — 모발 단면(큐티클·모피질·모수질)과 시스틴 결합(-S-S-), 1제 환원·와인딩·열·2제 고정 4단계 도해도">
-              <span class="d-zoom" aria-hidden="true">크게 보기 ↗</span>
-            </button>
-            <figcaption>
-              <span class="g-tag">01 · 원리</span>
-              <span class="d-title">펌은 결합을 풀고, 다시 잠그는 일</span>
-              <span class="d-desc">모발 단면과 시스틴 결합(-S-S-), 1제 환원 → 와인딩 → 열 → 2제 고정의 4단계를 담았습니다.</span>
-            </figcaption>
-          </figure>
-          <figure class="carousel-slide diagram-card">
-            <button type="button" class="d-media" data-lightbox="assets/perm-diagram-2.png" aria-label="도해도 ② 모발 상태별 약제·시간·열 선별 기준 크게 보기">
-              <img src="assets/perm-diagram-2.png" width="1080" height="1350" loading="lazy" decoding="async" alt="펌의 과학 ② — 건강모·손상모·극손상모 3열 비교: 약제 선택, 방치 시간, 열 온도, 수분·팽윤, 모발의 신호, 젤르헤어 설계 도해도">
-              <span class="d-zoom" aria-hidden="true">크게 보기 ↗</span>
-            </button>
-            <figcaption>
-              <span class="g-tag">02 · 선별 기준</span>
-              <span class="d-title">모발이 약할수록 약제·시간·열은 낮춥니다</span>
-              <span class="d-desc">건강모·손상모·극손상모로 나눠 약제 선택, 방치 시간, 열 온도, 수분·팽윤, 모발의 신호, 젤르헤어 설계를 비교합니다.</span>
-            </figcaption>
-          </figure>
-          <figure class="carousel-slide diagram-card">
-            <button type="button" class="d-media" data-lightbox="assets/perm-diagram-3.png" aria-label="도해도 ③ 펌 8종 비교 크게 보기">
-              <img src="assets/perm-diagram-3.png" width="1080" height="1350" loading="lazy" decoding="async" alt="펌의 과학 ③ — 스트레이트·일반 매직·볼륨매직·디지털펌·셋팅펌·빅펌·아이롱펌·뿌리펌·다운펌 8종의 원리·열과 온도·모발 적합도·결과 컬 비교 도해도">
-              <span class="d-zoom" aria-hidden="true">크게 보기 ↗</span>
-            </button>
-            <figcaption>
-              <span class="g-tag">03 · 8종 비교</span>
-              <span class="d-title">펌은 8가지, 원리·열·적합·결과로 구분합니다</span>
-              <span class="d-desc">스트레이트부터 다운펌까지 8가지 펌의 원리·열과 온도·모발 적합도·결과 컬을 한눈에 비교합니다.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="carousel-controls" hidden>
-          <button type="button" class="carousel-btn prev" aria-label="이전 도해도"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <div class="carousel-dots" role="group" aria-label="도해도 페이지"></div>
-          <button type="button" class="carousel-btn next" aria-label="다음 도해도"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
     </div>
     <p class="perm-note">※ 약제 종류·방치 시간·열 온도는 제품과 모발의 탄력·흡수도에 따라 현장에서 조정합니다. 위 수치는 기준 예시이며, 매장마다 시술 이름과 범위가 조금씩 다를 수 있습니다.</p>
   </div>
@@ -1096,33 +1201,43 @@ button{font:inherit}
       <h2 id="only-zele-title">왜 젤르헤어일까요</h2>
       <p class="section-desc">해외 5년 · 문정동 한 자리 10년 · 20년 경력 1:1 전담 — 숫자로 보는 젤르헤어의 강점입니다.</p>
     </div>
-    <div class="strength-grid">
-      <article class="strength-card reveal">
+    <div class="carousel strength-carousel reveal" data-carousel data-label="젤르헤어의 강점">
+      <div class="carousel-track strength-grid" tabindex="0" role="group" aria-label="젤르헤어의 강점 네 가지 — 좌우로 넘겨 보세요">
+      <article class="carousel-slide strength-card">
         <p class="s-num">5년</p>
         <h3 class="s-title">해외 살롱 경력</h3>
         <p class="s-desc">아일랜드 3년 · 뉴질랜드 1년 · 호주 1년. 낯선 현장에서 다양한 모질과 문화를 직접 만났습니다. <span lang="en">English consultation available</span></p>
       </article>
-      <article class="strength-card reveal">
+      <article class="carousel-slide strength-card">
         <p class="s-num">10년</p>
         <h3 class="s-title">문정동 한 자리</h3>
         <p class="s-desc">문정동에서 10년. 한 자리에서 이어 온 만큼 손님 한 분 한 분의 모질과 일상을 기억합니다.</p>
       </article>
-      <article class="strength-card reveal">
+      <article class="carousel-slide strength-card">
         <p class="s-num">20년</p>
         <h3 class="s-title">경력 1:1 전담</h3>
         <p class="s-desc">20년차 원장과 실장이 상담부터 시술, 마무리까지 한 사람이 끝까지 맡습니다.</p>
       </article>
-      <article class="strength-card reveal">
+      <article class="carousel-slide strength-card">
         <p class="s-num">맞춤</p>
         <h3 class="s-title">모질·큐티클 맞춤 제어</h3>
         <p class="s-desc">모발 굵기·탄력·큐티클·시술 이력을 확인해 약제·방치 시간·열 온도를 달리합니다.</p>
       </article>
+      </div>
+      <div class="carousel-controls" hidden>
+        <button type="button" class="carousel-btn prev" aria-label="이전 강점"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="carousel-dots" role="group" aria-label="젤르헤어의 강점 페이지"></div>
+        <button type="button" class="carousel-btn next" aria-label="다음 강점"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
     <div class="zele-intro" id="about">
       <div class="about-copy reveal">
         <p class="lead">문정동 젤르헤어는 서울 송파구 송이로36길 62-19 1층에 있는 헤어살롱으로, 20년차 원장과 실장이 상담부터 시술까지 1:1로 전담합니다.</p>
-        <p>얼굴형·두상·모질·모류를 먼저 진단하고, 집에서 손질이 편한 머리로 마무리합니다. 여성 레이어드컷·허쉬컷·셋팅펌·C컬펌·볼륨매직부터 남성컷·다운펌·아이롱펌·댄디컷·가르마펌, 두피 클리닉까지 한 자리에서 상담받으실 수 있습니다.</p>
-        <p>문정역 2번 출구에서 도보 약 8분(584m), 문정고등학교 후문 쪽이며 매장 앞 무료 주차가 가능합니다. 해외 5년 근무 경력의 조현진 원장이 <strong lang="en">English consultation available</strong> — 외국인 고객님도 영어로 시술 상담을 받으실 수 있습니다.</p>
+        <div class="about-more" id="about-more">
+          <p>얼굴형·두상·모질·모류를 먼저 진단하고, 집에서 손질이 편한 머리로 마무리합니다. 여성 레이어드컷·허쉬컷·셋팅펌·C컬펌·볼륨매직부터 남성컷·다운펌·아이롱펌·댄디컷·가르마펌, 두피 클리닉까지 한 자리에서 상담받으실 수 있습니다.</p>
+          <p>문정역 2번 출구에서 도보 약 8분(584m), 문정고등학교 후문 쪽이며 매장 앞 무료 주차가 가능합니다. 해외 5년 근무 경력의 조현진 원장이 <strong lang="en">English consultation available</strong> — 외국인 고객님도 영어로 시술 상담을 받으실 수 있습니다.</p>
+        </div>
+        <button type="button" class="fold-btn about-toggle" aria-expanded="false" aria-controls="about-more" data-about-toggle><span class="fold-label">매장 안내 더보기</span> <span class="fold-ico" aria-hidden="true">▾</span></button>
         <dl class="stats">
           <div><dt>경력</dt><dd>20년차</dd></div>
           <div><dt>해외 근무</dt><dd>5년</dd></div>
@@ -1147,70 +1262,120 @@ button{font:inherit}
       <p class="section-desc">가격은 2026년 12월 기준이며, 모발 상태·기장에 따라 달라질 수 있습니다. 정확한 금액은 상담 시 안내합니다.</p>
     </div>
 
-    <div class="service-cards">
-      <article class="svc-card reveal">
-        <h3>레이어드컷</h3>
-        <p>머리 길이를 한 줄로 자르지 않고 층(layer)을 넣어, 무게는 줄이고 결은 살리는 커트입니다. 얼굴형·두상·모질·모류를 먼저 보고 층의 위치와 끝 처리(포인트컷)를 정합니다.</p>
-      </article>
-      <article class="svc-card reveal">
-        <h3>셋팅펌</h3>
-        <p>열로 모양을 고정하는 펌이 아니라, 롯드에 말아 말리는 방향을 설계해 두면 집에서 드라이만 해도 C컬이 나오게 만드는 펌입니다. 어깨에 닿는 중단발에서 볼륨이 죽는 것을 막아 줍니다.</p>
-      </article>
-      <article class="svc-card reveal">
-        <h3>다운펌</h3>
-        <p>옆머리와 구레나룻이 위로 뜨는 모류를 아래로 눌러 주는 시술입니다. 아침 손질 시간을 줄이는 것이 목적이며, 남성컷과 함께 45,000원~75,000원까지 5가지 패키지로 선택하실 수 있습니다. 옆머리만(45,000원), 두피보호제 추가(50,000원), 옆+윗머리(60,000원), 옆 다운펌+앞 모류교정(60,000원), 앞머리펌까지(75,000원)입니다.</p>
-      </article>
-      <article class="svc-card reveal">
-        <h3>볼륨매직</h3>
-        <p>곱슬을 펴면서 뿌리 볼륨을 살리는 시술입니다. 기장에 따라 턱선 132,000원, 쇠골선 165,000원, 가슴선 198,000원이며 커트·스타일링이 포함됩니다.</p>
-      </article>
-      <article class="svc-card reveal">
-        <h3>아이롱펌 · 뿌리펌</h3>
-        <p>아이롱으로 뿌리와 앞머리 모류를 교정하고 볼륨을 살리는 펌입니다. 뿌리펌 99,000원, 아이롱펌 165,000원, 가르마펌 77,000원입니다.</p>
-      </article>
-      <article class="svc-card reveal">
-        <h3>두피 디톡스 케어</h3>
-        <p>펌·염색 후 두피에 남은 잔여 알칼리를 씻어내는 마무리 케어입니다. 시술 직후 두피가 따갑거나 약 냄새가 남는 느낌을 줄이는 것이 목적이며 33,000원입니다.</p>
-      </article>
+    <div class="svc-tabs reveal" role="tablist" aria-label="시술 카테고리">
+      <button type="button" class="svc-tab" id="svc-tab-cut" role="tab" aria-selected="true" aria-controls="svc-panel-cut">컷</button>
+      <button type="button" class="svc-tab" id="svc-tab-perm" role="tab" aria-selected="false" aria-controls="svc-panel-perm" tabindex="-1">펌</button>
+      <button type="button" class="svc-tab" id="svc-tab-color" role="tab" aria-selected="false" aria-controls="svc-panel-color" tabindex="-1">염색</button>
+      <button type="button" class="svc-tab" id="svc-tab-clinic" role="tab" aria-selected="false" aria-controls="svc-panel-clinic" tabindex="-1">클리닉</button>
+      <button type="button" class="svc-tab" id="svc-tab-mens" role="tab" aria-selected="false" aria-controls="svc-panel-mens" tabindex="-1">남성 다운펌</button>
     </div>
 
-    <div class="price-grid">
-      <div class="price-card reveal">
-        <h3>컷 <span>CUT</span></h3>
-        <ul class="price-list">
-          <li><span class="p-name">여성 기본컷</span><span class="p-price">30,000원</span></li>
-          <li><span class="p-name">여성 디자인컷<small>레이어드컷·허쉬컷 등</small></span><span class="p-price">35,000원</span></li>
-          <li><span class="p-name">남성컷</span><span class="p-price">25,000원</span></li>
-          <li><span class="p-name">앞머리 컷</span><span class="p-price">7,000원</span></li>
-        </ul>
+    <div class="svc-panel" id="svc-panel-cut" role="tabpanel" aria-labelledby="svc-tab-cut">
+      <div class="service-cards">
+        <article class="svc-card">
+          <h3>레이어드컷</h3>
+          <p>머리 길이를 한 줄로 자르지 않고 층(layer)을 넣어, 무게는 줄이고 결은 살리는 커트입니다. 얼굴형·두상·모질·모류를 먼저 보고 층의 위치와 끝 처리(포인트컷)를 정합니다.</p>
+        </article>
       </div>
-      <div class="price-card reveal">
-        <h3>남성 <span>MEN'S</span></h3>
-        <ul class="price-list">
-          <li><span class="p-name">남성컷 + 다운펌(옆)<small>옆머리 기준</small></span><span class="p-price">45,000원</span></li>
-          <li><span class="p-name">남성컷 + 다운펌(옆) + 두피보호제<small>두피 보호제 추가</small></span><span class="p-price">50,000원</span></li>
-          <li><span class="p-name">남성컷 + 다운펌(옆+윗머리)<small>옆머리 + 윗머리</small></span><span class="p-price">60,000원</span></li>
-          <li><span class="p-name">남성컷 + 다운펌(옆) + 모류교정(앞)<small>옆머리 + 앞 모류교정</small></span><span class="p-price">60,000원</span></li>
-          <li><span class="p-name">남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌<small>앞머리펌까지</small></span><span class="p-price">75,000원</span></li>
-        </ul>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>컷 <span>CUT</span></h3>
+          <ul class="price-list">
+            <li><span class="p-name">여성 기본컷</span><span class="p-price">30,000원</span></li>
+            <li><span class="p-name">여성 디자인컷<small>레이어드컷·허쉬컷 등</small></span><span class="p-price">35,000원</span></li>
+            <li><span class="p-name">남성컷</span><span class="p-price">25,000원</span></li>
+            <li><span class="p-name">앞머리 컷</span><span class="p-price">7,000원</span></li>
+          </ul>
+        </div>
       </div>
-      <div class="price-card reveal">
-        <h3>펌 <span>PERM</span></h3>
-        <ul class="price-list">
-          <li><span class="p-name">디지털펌<small>턱선 132,000 · 쇠골선 165,000 · 가슴선 198,000원 (커트·스타일링 포함)</small></span><span class="p-price">132,000원~</span></li>
-          <li><span class="p-name">볼륨매직<small>턱선 132,000 · 쇠골선 165,000 · 가슴선 198,000원 (커트·스타일링 포함)</small></span><span class="p-price">132,000원~</span></li>
-          <li><span class="p-name">아이롱펌</span><span class="p-price">165,000원</span></li>
-          <li><span class="p-name">뿌리펌</span><span class="p-price">99,000원</span></li>
-          <li><span class="p-name">가르마펌</span><span class="p-price">77,000원</span></li>
-        </ul>
-        <p class="price-note"><a href="#perm-guide">펌 8종 원리와 시술 순서 · 펌의 과학 가이드 보기 →</a></p>
+    </div>
+
+    <div class="svc-panel" id="svc-panel-perm" role="tabpanel" aria-labelledby="svc-tab-perm" hidden>
+      <div class="service-cards">
+        <article class="svc-card">
+          <h3>셋팅펌</h3>
+          <p>열로 모양을 고정하는 펌이 아니라, 롯드에 말아 말리는 방향을 설계해 두면 집에서 드라이만 해도 C컬이 나오게 만드는 펌입니다. 어깨에 닿는 중단발에서 볼륨이 죽는 것을 막아 줍니다.</p>
+        </article>
+        <article class="svc-card">
+          <h3>볼륨매직</h3>
+          <p>곱슬을 펴면서 뿌리 볼륨을 살리는 시술입니다. 기장에 따라 턱선 132,000원, 쇠골선 165,000원, 가슴선 198,000원이며 커트·스타일링이 포함됩니다.</p>
+        </article>
+        <article class="svc-card">
+          <h3>아이롱펌 · 뿌리펌</h3>
+          <p>아이롱으로 뿌리와 앞머리 모류를 교정하고 볼륨을 살리는 펌입니다. 뿌리펌 99,000원, 아이롱펌 165,000원, 가르마펌 77,000원입니다.</p>
+        </article>
       </div>
-      <div class="price-card reveal">
-        <h3>클리닉 <span>CLINIC</span></h3>
-        <ul class="price-list">
-          <li><span class="p-name">두피 디톡스 케어</span><span class="p-price">33,000원</span></li>
-        </ul>
-        <p class="price-note">시술 전 상담에서 모발 상태와 기장을 확인한 뒤 최종 금액을 안내합니다.</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>펌 <span>PERM</span></h3>
+          <ul class="price-list">
+            <li><span class="p-name">디지털펌<small>턱선 132,000 · 쇠골선 165,000 · 가슴선 198,000원 (커트·스타일링 포함)</small></span><span class="p-price">132,000원~</span></li>
+            <li><span class="p-name">볼륨매직<small>턱선 132,000 · 쇠골선 165,000 · 가슴선 198,000원 (커트·스타일링 포함)</small></span><span class="p-price">132,000원~</span></li>
+            <li><span class="p-name">아이롱펌</span><span class="p-price">165,000원</span></li>
+            <li><span class="p-name">뿌리펌</span><span class="p-price">99,000원</span></li>
+            <li><span class="p-name">가르마펌</span><span class="p-price">77,000원</span></li>
+          </ul>
+          <p class="price-note"><a href="#perm-guide">펌 8종 원리와 시술 순서 · 펌의 과학 가이드 보기 →</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-panel" id="svc-panel-color" role="tabpanel" aria-labelledby="svc-tab-color" hidden>
+      <div class="service-cards">
+        <article class="svc-card">
+          <h3>염색 · 새치염색</h3>
+          <p>새치염색·전체염색·컬러 변화는 모발 길이와 상태, 원하는 컬러에 따라 약제와 시술 시간이 달라집니다. 상담에서 모발 상태를 확인한 뒤 정확한 금액과 가능한 컬러를 안내합니다.</p>
+        </article>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>염색 <span>COLOR</span></h3>
+          <ul class="price-list">
+            <li><span class="p-name">새치염색<small>자라난 새치 부위 커버</small></span><span class="p-price">상담 시 안내</span></li>
+            <li><span class="p-name">전체염색<small>기장·모발 상태에 따라</small></span><span class="p-price">상담 시 안내</span></li>
+            <li><span class="p-name">탈색 · 컬러<small>원하는 컬러에 따라</small></span><span class="p-price">상담 시 안내</span></li>
+          </ul>
+          <p class="price-note">모발 길이·상태에 따라 약제와 시간이 달라져 상담 후 정확한 금액을 안내합니다. 마지막 예약은 염색 18:30입니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-panel" id="svc-panel-clinic" role="tabpanel" aria-labelledby="svc-tab-clinic" hidden>
+      <div class="service-cards">
+        <article class="svc-card">
+          <h3>두피 디톡스 케어</h3>
+          <p>펌·염색 후 두피에 남은 잔여 알칼리를 씻어내는 마무리 케어입니다. 시술 직후 두피가 따갑거나 약 냄새가 남는 느낌을 줄이는 것이 목적이며 33,000원입니다.</p>
+        </article>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>클리닉 <span>CLINIC</span></h3>
+          <ul class="price-list">
+            <li><span class="p-name">두피 디톡스 케어</span><span class="p-price">33,000원</span></li>
+          </ul>
+          <p class="price-note">시술 전 상담에서 모발 상태와 기장을 확인한 뒤 최종 금액을 안내합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-panel" id="svc-panel-mens" role="tabpanel" aria-labelledby="svc-tab-mens" hidden>
+      <div class="service-cards">
+        <article class="svc-card">
+          <h3>다운펌</h3>
+          <p>옆머리와 구레나룻이 위로 뜨는 모류를 아래로 눌러 주는 시술입니다. 아침 손질 시간을 줄이는 것이 목적이며, 남성컷과 함께 45,000원~75,000원까지 5가지 패키지로 선택하실 수 있습니다. 옆머리만(45,000원), 두피보호제 추가(50,000원), 옆+윗머리(60,000원), 옆 다운펌+앞 모류교정(60,000원), 앞머리펌까지(75,000원)입니다.</p>
+        </article>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>남성 <span>MEN'S</span></h3>
+          <ul class="price-list">
+            <li><span class="p-name">남성컷 + 다운펌(옆)<small>옆머리 기준</small></span><span class="p-price">45,000원</span></li>
+            <li><span class="p-name">남성컷 + 다운펌(옆) + 두피보호제<small>두피 보호제 추가</small></span><span class="p-price">50,000원</span></li>
+            <li><span class="p-name">남성컷 + 다운펌(옆+윗머리)<small>옆머리 + 윗머리</small></span><span class="p-price">60,000원</span></li>
+            <li><span class="p-name">남성컷 + 다운펌(옆) + 모류교정(앞)<small>옆머리 + 앞 모류교정</small></span><span class="p-price">60,000원</span></li>
+            <li><span class="p-name">남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌<small>앞머리펌까지</small></span><span class="p-price">75,000원</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -1224,8 +1389,9 @@ button{font:inherit}
       <h2>20년차 원장과 실장, 1:1 전담 디자이너</h2>
       <p class="section-desc">상담부터 시술까지 한 분이 끝까지 맡습니다.</p>
     </div>
-    <div class="stylist-grid">
-      <article class="stylist-card reveal">
+    <div class="carousel stylist-carousel reveal" data-carousel data-label="디자이너">
+      <div class="carousel-track stylist-grid" tabindex="0" role="group" aria-label="원장과 실장 소개 — 좌우로 넘겨 보세요">
+      <article class="carousel-slide stylist-card">
         <figure class="stylist-photo">
           <img src="assets/stylist-director.jpg" width="685" height="912" loading="lazy" decoding="async" alt="젤르헤어 조현진 원장의 흑백 스튜디오 프로필 사진">
         </figure>
@@ -1242,7 +1408,7 @@ button{font:inherit}
           <p class="cred">Tony&amp;Guy Master Diploma (New Zealand)<br>Zone&amp;Section Designer Diploma<br>Wella &amp; L'Oréal Color Advance Diploma</p>
         </div>
       </article>
-      <article class="stylist-card reveal">
+      <article class="carousel-slide stylist-card">
         <figure class="stylist-photo">
           <img src="assets/stylist-hyun.jpg" width="900" height="967" loading="lazy" decoding="async" alt="젤르헤어 현 실장의 스튜디오 프로필 사진">
         </figure>
@@ -1256,22 +1422,29 @@ button{font:inherit}
             <li>단발·보브</li>
           </ul>
           <p>20년 경력의 손기술로 두상과 모질에 맞춰 실패 없는 커트와 열펌을 시술합니다.<br>예약 시간 10:30 ~ 13:00 (펌·염색 13:00까지)</p>
-          <ul class="cred-list" aria-label="현 실장 학력·경력·수상">
+          <ul class="cred-list" id="hyun-cred" aria-label="현 실장 학력·경력·수상">
             <li>을지대학교 뷰티종합예술학과 졸업</li>
             <li>미용사 면허(헤어·네일·메이크업)</li>
             <li>두피정보관리사 1·2급</li>
             <li class="cred-sep">압구정 박승철 헤어스튜디오</li>
-            <li>도곡 라뷰티코아</li>
-            <li>청담 로미오&amp;줄리엣</li>
-            <li class="cred-sep">Zone&amp;Section Master Cut 이수</li>
-            <li>하성기 Academy Master 이수</li>
-            <li>L'Oréal Color Therapy 이수</li>
-            <li class="cred-sep">롯데백화점 패션쇼 헤어 담당</li>
-            <li>BINAIL 그랜드 챔피언</li>
-            <li>고베 Nail Olympics 입상</li>
+            <li class="cred-extra">도곡 라뷰티코아</li>
+            <li class="cred-extra">청담 로미오&amp;줄리엣</li>
+            <li class="cred-sep cred-extra">Zone&amp;Section Master Cut 이수</li>
+            <li class="cred-extra">하성기 Academy Master 이수</li>
+            <li class="cred-extra">L'Oréal Color Therapy 이수</li>
+            <li class="cred-sep cred-extra">롯데백화점 패션쇼 헤어 담당</li>
+            <li class="cred-extra">BINAIL 그랜드 챔피언</li>
+            <li class="cred-extra">고베 Nail Olympics 입상</li>
           </ul>
+          <button type="button" class="fold-btn cred-toggle" aria-expanded="false" aria-controls="hyun-cred" data-cred-toggle><span class="fold-label">경력 전체 보기</span> <span class="fold-ico" aria-hidden="true">▾</span></button>
         </div>
       </article>
+      </div>
+      <div class="carousel-controls" hidden>
+        <button type="button" class="carousel-btn prev" aria-label="이전 디자이너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="carousel-dots" role="group" aria-label="디자이너 페이지"></div>
+        <button type="button" class="carousel-btn next" aria-label="다음 디자이너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -1312,24 +1485,24 @@ button{font:inherit}
     </div>
     <div class="en-card reveal">
       <h3>English FAQ</h3>
-      <ul>
-        <li>
-          <strong>Do you offer English consultation?</strong>
+      <div class="en-faq">
+        <details class="en-faq-item">
+          <summary>Do you offer English consultation?</summary>
           <p>Yes. Director Cho Hyun-jin, who worked abroad for 5 years, offers hair consultations in English.</p>
-        </li>
-        <li>
-          <strong>Is parking available?</strong>
+        </details>
+        <details class="en-faq-item">
+          <summary>Is parking available?</summary>
           <p>Yes. Free parking is available in front of the salon.</p>
-        </li>
-        <li>
-          <strong>How do I get there from Munjeong Station?</strong>
+        </details>
+        <details class="en-faq-item">
+          <summary>How do I get there from Munjeong Station?</summary>
           <p>About 8 minutes on foot (584m) from Exit 2. The salon is on the 1st floor near the back gate of Munjeong High School. By bus, get off at the Mundeok Elementary · Munjeong High School stop and walk down the alley on the south side of the school.</p>
-        </li>
-        <li>
-          <strong>How can I book an appointment?</strong>
+        </details>
+        <details class="en-faq-item">
+          <summary>How can I book an appointment?</summary>
           <p>Book online through Naver Booking or call +82 2-431-1525. You can also find us on Instagram at @zelehair._.official.</p>
-        </li>
-      </ul>
+        </details>
+      </div>
     </div>
   </div>
 </section>
@@ -1342,35 +1515,42 @@ button{font:inherit}
       <h2 id="channels-title">젤르헤어의 시술 영상과 소식</h2>
       <p class="section-desc">실제 시술 영상과 새 스타일 소식을 채널에서 만나보실 수 있습니다.</p>
     </div>
-    <div class="channel-grid">
-      <a class="channel-card reveal" href="https://www.youtube.com/@zelehair" target="_blank" rel="noopener">
+    <div class="carousel channel-carousel reveal" data-carousel data-label="채널">
+      <div class="carousel-track channel-grid" tabindex="0" role="group" aria-label="젤르헤어 채널 네 곳 — 좌우로 넘겨 보세요">
+      <a class="carousel-slide channel-card" href="https://www.youtube.com/@zelehair" target="_blank" rel="noopener">
         <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span>
         <span class="ch-tag">YOUTUBE SHORTS</span>
         <h3>유튜브 @zelehair</h3>
         <p>매장에서 촬영한 실제 시술 과정과 완성 스타일을 짧은 쇼츠 영상으로 보실 수 있습니다.</p>
         <span class="ch-go">유튜브 보기 <span aria-hidden="true">→</span></span>
       </a>
-      <a class="channel-card reveal" href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">
+      <a class="carousel-slide channel-card" href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">
         <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
         <span class="ch-tag">INSTAGRAM</span>
         <h3>인스타그램 · 릴스</h3>
         <p>새로 나온 시술과 스타일 사진, 짧은 영상을 가장 먼저 올립니다.</p>
         <span class="ch-go">@zelehair._.official <span aria-hidden="true">→</span></span>
       </a>
-      <a class="channel-card reveal" href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">
+      <a class="carousel-slide channel-card" href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">
         <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.3"/></svg></span>
         <span class="ch-tag">NAVER PLACE</span>
         <h3>네이버 플레이스</h3>
         <p>영업시간·위치·실제 이용 후기와 네이버 예약을 한곳에서 확인하세요.</p>
         <span class="ch-go">플레이스 보기 <span aria-hidden="true">→</span></span>
       </a>
-      <a class="channel-card reveal" href="https://blog.naver.com/nomari79" target="_blank" rel="noopener">
+      <a class="carousel-slide channel-card" href="https://blog.naver.com/nomari79" target="_blank" rel="noopener">
         <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4h13v16h-13z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4.5"/></svg></span>
         <span class="ch-tag">NAVER BLOG</span>
         <h3>네이버 블로그</h3>
         <p>커트·펌 공부 노트와 시술 스타일, 매장 소식을 글로 정리합니다.</p>
         <span class="ch-go">블로그 보기 <span aria-hidden="true">→</span></span>
       </a>
+      </div>
+      <div class="carousel-controls" hidden>
+        <button type="button" class="carousel-btn prev" aria-label="이전 채널"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="carousel-dots" role="group" aria-label="채널 페이지"></div>
+        <button type="button" class="carousel-btn next" aria-label="다음 채널"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
     <div class="ch-links reveal" aria-label="더 많은 채널">
       <a href="https://pf.kakao.com/_hsCdG" target="_blank" rel="noopener">카카오톡 채널</a>
@@ -1389,7 +1569,7 @@ button{font:inherit}
       <h2>자주 묻는 질문</h2>
       <p class="section-desc">위치·주차·시술 메뉴·가격·영어 상담에 대해 자주 묻는 질문입니다.</p>
     </div>
-    <div class="faq-list">
+    <div class="faq-list" id="faq-list">
       <details class="faq-item reveal">
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>문정역에서 걸어서 얼마나 걸리나요?</span></summary>
         <p class="faq-a">문정역 2번 출구에서 약 584m, 도보 8분입니다. 2번 출구에서 송파대로20길·문정로 남쪽으로 걸어오시면 문정고등학교 후문 쪽 1층이고 매장 앞에 바로 주차할 수 있습니다. 버스로 오시면 문덕초·문정고 정류장에서 내려 문정고등학교 남쪽 골목으로 들어오시면 됩니다.</p>
@@ -1406,93 +1586,74 @@ button{font:inherit}
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>여성 레이어드컷 가격은 얼마인가요?</span></summary>
         <p class="faq-a">여성 디자인컷 기준 35,000원입니다. 얼굴형·두상·모질을 먼저 보고 층의 위치를 정하는 레이어드컷을 주로 합니다.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item faq-extra" hidden>
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>남성 다운펌 가격은 얼마인가요?</span></summary>
         <p class="faq-a">남성컷과 함께 옆머리 다운펌 45,000원부터 시작하며, 5가지 패키지 중에서 선택하실 수 있습니다. 남성컷 + 다운펌(옆) 45,000원, + 두피보호제 50,000원, 옆+윗머리 다운펌 60,000원, 옆 다운펌 + 앞 모류교정 60,000원, 앞머리펌까지 더하면 75,000원입니다.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item faq-extra" hidden>
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>디지털펌 가격이 왜 기장별로 다른가요?</span></summary>
         <p class="faq-a">약제 양과 시술 시간이 기장에 따라 달라서입니다. 턱선 132,000원, 쇠골선 165,000원, 가슴선 198,000원이며 커트와 스타일링이 포함됩니다.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item faq-extra" hidden>
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>영어로 상담할 수 있나요?</span></summary>
         <p class="faq-a">네. 해외 5년 근무 경력의 조현진 원장이 English consultation available — 외국인 고객님도 영어로 시술 상담을 받으실 수 있습니다.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item faq-extra" hidden>
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>언제 쉬나요?</span></summary>
         <p class="faq-a">매주 수요일과 일요일이 휴무입니다. 월·화·목·금·토는 10:00~20:00이고, 마지막 예약은 커트 19:30 / 염색 18:30 / 펌 18:00입니다.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item faq-extra" hidden>
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>예약은 어떻게 하나요?</span></summary>
         <p class="faq-a"><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>으로 하시거나 매장으로 <a href="tel:+8224311525">전화(02-431-1525)</a> 주세요. 당일 빈 시간은 전화가 가장 빠릅니다.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item faq-extra" hidden>
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>펌하면 머리가 상하나요?</span></summary>
         <p class="faq-a">펌은 1제로 시스틴 결합을 풀고, 와인딩·열로 모양을 옮긴 뒤 2제로 다시 잠그는 과정입니다. 젤르헤어는 상담에서 모발 굵기·탄력·큐티클·시술 이력을 확인해 건강모는 기준대로, 손상모는 짧게·낮게, 극손상모는 최소로 — 약제·방치 시간·열 온도를 달리해 시술합니다. 펌 종류별 원리와 시술 순서는 <a href="#perm-guide">펌의 과학 · 젤르헤어 시술 가이드</a>에서 보실 수 있습니다.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item faq-extra" hidden>
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>매직과 디지털펌은 어떻게 다른가요?</span></summary>
         <p class="faq-a">스트레이트·매직 계열은 1제로 결합을 풀고 고열 아이롱으로 모발을 펴서 2제로 고정하는 열펌이고, 디지털펌은 로드에 감은 모발에 디지털 기기로 열을 전해 탄력 있는 C컬·S컬을 만드는 열펌입니다. 같은 열펌이라도 모발 상태와 원하는 결과에 따라 약제·시간·열 온도를 달리합니다.</p>
       </details>
     </div>
+    <div class="faq-more-wrap">
+      <button type="button" class="btn btn-outline-dark faq-more-btn" id="faq-more-btn" aria-expanded="false" aria-controls="faq-list"><span class="fold-label">질문 더보기 (7개)</span> <span class="fold-ico" aria-hidden="true">▾</span></button>
+    </div>
   </div>
 </section>
 
-<!-- VISIT -->
+<!-- VISIT · CS CENTER -->
 <section class="section visit" id="visit">
   <div class="container">
-    <div class="section-head center reveal">
-      <p class="eyebrow dark">VISIT</p>
-      <h2>오시는 길 · 매장 정보</h2>
-    </div>
-    <div class="visit-grid">
-      <div class="visit-info reveal">
-        <h3 lang="en">ZELE HAIR <span lang="ko">젤르헤어</span></h3>
-        <dl class="nap">
-          <div>
-            <dt>주소</dt>
-            <dd>서울 송파구 송이로36길 62-19 1층<span class="sub">문정동 89 · 문정고등학교 후문 · 매장 앞 무료 주차</span></dd>
-          </div>
-          <div>
-            <dt>지하철</dt>
-            <dd>8호선 문정역 2번 출구<span class="sub">도보 약 8분(584m) · 2번 출구에서 송파대로20길·문정로 남쪽으로 걸어 문정고 아래</span></dd>
-          </div>
-          <div>
-            <dt>버스</dt>
-            <dd>문덕초·문정고 정류장<span class="sub">하차 후 문정고등학교 남쪽 골목으로 도보 이동</span></dd>
-          </div>
-          <div>
-            <dt>주차</dt>
-            <dd>매장 앞 무료 주차<span class="sub">1층 매장 · 문정고 후문 쪽</span></dd>
-          </div>
-          <div>
-            <dt>전화</dt>
-            <dd><a href="tel:+8224311525">02-431-1525</a></dd>
-          </div>
-          <div>
-            <dt>영업시간</dt>
-            <dd>월·화·목·금·토 10:00 ~ 20:00<span class="sub">수·일 휴무</span></dd>
-          </div>
-          <div>
-            <dt>마지막 예약</dt>
-            <dd>커트 19:30 · 염색 18:30 · 펌 18:00</dd>
-          </div>
-        </dl>
-        <div class="visit-actions">
-          <a class="btn btn-gold" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
-          <a class="btn btn-outline-dark" href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">네이버 플레이스</a>
-          <a class="btn btn-outline-dark" href="https://www.google.com/maps/search/?api=1&amp;query=37.484283,127.126665" target="_blank" rel="noopener">구글 지도</a>
-        </div>
+    <div class="visit-cs reveal">
+      <p class="visit-kicker">CS CENTER · ZELE HAIR</p>
+      <p class="visit-tel"><a href="tel:+8224311525">02-431-1525</a></p>
+      <div class="visit-block">
+        <h2 class="visit-label">오시는 길</h2>
+        <p class="visit-addr"><a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">서울 송파구 송이로36길 62-19 1층 <span class="arr" aria-hidden="true">↗</span><span class="sr-only">네이버 지도에서 보기</span></a></p>
+        <p class="visit-sub">8호선 문정역 2번 출구 도보 8분(584m) · 문정고등학교 후문 쪽</p>
+        <button type="button" class="btn btn-outline-dark visit-map-btn" id="open-map-card" aria-haspopup="dialog" aria-controls="map-modal">약도 크게 보기</button>
       </div>
-      <div class="map-stack reveal">
-        <a class="map-card" href="assets/visit-map-card.png" target="_blank" rel="noopener" aria-label="젤르헤어 오시는 길 약도 크게 보기">
-          <img src="assets/visit-map-card.png" width="1000" height="1080" loading="lazy" decoding="async" alt="젤르헤어 오시는 길 약도 — 8호선 문정역 2번 출구에서 송파대로20길·문정로 남쪽을 지나 문정고등학교 아래 1층 젤르헤어까지 가는 도보 길 안내, 버스 문덕초·문정고 정류장, 주소 서울 송파구 송이로36길 62-19 1층">
-          <span class="map-zoom" aria-hidden="true">약도 크게 보기 ↗</span>
-        </a>
-        <div class="map-wrap">
-          <iframe title="젤르헤어 위치 지도 — 서울 송파구 송이로36길 62-19" src="https://www.openstreetmap.org/export/embed.html?bbox=127.1241%2C37.4825%2C127.1292%2C37.4861&amp;layer=mapnik&amp;marker=37.484283%2C127.126665" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <p class="map-note">지도가 표시되지 않으면 <a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">네이버 플레이스</a>에서 확인하세요.</p>
-        </div>
+      <div class="visit-block">
+        <h2 class="visit-label">영업시간</h2>
+        <dl class="visit-hours">
+          <div><dt>월·화·목·금·토</dt><dd>AM 10:00 - PM 8:00</dd></div>
+          <div><dt>수·일</dt><dd>휴무</dd></div>
+          <div><dt>주차</dt><dd>매장 앞 무료 주차</dd></div>
+        </dl>
+        <p class="visit-sub">마지막 예약 — 커트 19:30 · 염색 18:30 · 펌 18:00</p>
+      </div>
+      <div class="visit-block">
+        <h2 class="visit-label">SNS</h2>
+        <ul class="visit-sns" aria-label="공식 SNS">
+          <li><a href="https://pf.kakao.com/_hsCdG" target="_blank" rel="noopener"><span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.4 0 2.1 1.2 4 3.1 5.2L6 19.5l3.9-1.9c.7.1 1.4.2 2.1.2 4.4 0 8-2.9 8-6.4S16.4 4.5 12 4.5z"/></svg></span>KAKAOTALK</a></li>
+          <li><a href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener"><span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>INSTAGRAM</a></li>
+          <li><a href="https://www.youtube.com/@zelehair" target="_blank" rel="noopener"><span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></span>YOUTUBE</a></li>
+          <li><a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener"><span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6"/></svg></span>NAVER</a></li>
+        </ul>
+      </div>
+      <div class="visit-actions">
+        <a class="btn btn-gold" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn-outline-dark" href="https://www.google.com/maps/search/?api=1&amp;query=37.484283,127.126665" target="_blank" rel="noopener">구글 지도</a>
       </div>
     </div>
   </div>
@@ -1557,10 +1718,36 @@ button{font:inherit}
   </div>
 </dialog>
 
-<!-- DIAGRAM LIGHTBOX -->
-<dialog class="perm-lightbox" id="perm-lightbox" aria-label="도해도 크게 보기">
-  <button type="button" class="perm-close" aria-label="닫기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <img id="lb-img" src="assets/perm-diagram-1.png" alt="">
+<!-- MAP CARD MODAL -->
+<dialog class="map-modal" id="map-modal" aria-labelledby="map-modal-title">
+  <div class="map-modal-head">
+    <p class="video-kicker">ZELE HAIR · 오시는 길</p>
+    <h3 id="map-modal-title">젤르헤어 약도</h3>
+    <button type="button" class="perm-close" data-map-close aria-label="약도 닫기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="map-modal-body">
+    <img src="assets/visit-map-card.png" width="1000" height="1080" alt="젤르헤어 오시는 길 약도 — 8호선 문정역 2번 출구에서 송파대로20길·문정로 남쪽을 지나 문정고등학교 아래 1층 젤르헤어까지 가는 도보 길 안내, 버스 문덕초·문정고 정류장, 주소 서울 송파구 송이로36길 62-19 1층">
+  </div>
+  <div class="map-modal-foot">
+    <a class="btn btn-gold" href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">네이버 지도에서 보기 <span aria-hidden="true">↗</span></a>
+    <button type="button" class="btn btn-outline-dark" data-map-close>닫기</button>
+  </div>
+</dialog>
+
+<!-- YOUTUBE VIDEO MODAL -->
+<dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title">
+  <div class="video-modal-head">
+    <p class="video-kicker">ZELE HAIR · 시술 영상</p>
+    <h3 id="video-modal-title">시술 영상</h3>
+    <button type="button" class="perm-close" data-video-close aria-label="영상 닫기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="video-frame">
+    <iframe id="video-iframe" src="about:blank" title="젤르헤어 시술 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <div class="video-modal-foot">
+    <a class="btn btn-outline-dark" id="video-yt-link" href="https://www.youtube.com/@zelehair" target="_blank" rel="noopener">유튜브에서 보기 <span aria-hidden="true">▶</span></a>
+    <button type="button" class="btn btn-gold" data-video-close>닫기</button>
+  </div>
 </dialog>
 </main>
 
@@ -1577,16 +1764,6 @@ button{font:inherit}
       <p>서울 송파구 송이로36길 62-19 1층 (문정고 후문)</p>
       <p><a href="tel:+8224311525">02-431-1525</a> · 월·화·목·금·토 10:00 ~ 20:00 (수·일 휴무)</p>
     </div>
-    <ul class="footer-links" aria-label="공식 채널">
-      <li><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a></li>
-      <li><a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">네이버 플레이스</a></li>
-      <li><a href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">인스타그램</a></li>
-      <li><a href="https://www.youtube.com/@zelehair" target="_blank" rel="noopener">유튜브</a></li>
-      <li><a href="https://www.threads.com/@zelehair._.official" target="_blank" rel="noopener">스레드</a></li>
-      <li><a href="https://pf.kakao.com/_hsCdG" target="_blank" rel="noopener">카카오톡 채널</a></li>
-      <li><a href="https://blog.naver.com/nomari79" target="_blank" rel="noopener">네이버 블로그</a></li>
-      <li><a href="https://g.page/r/CSsCJd5ziJMhECE/review" target="_blank" rel="noopener">구글 리뷰</a></li>
-    </ul>
     <p class="copyright">© 2026 젤르헤어 ZELE HAIR. All rights reserved.</p>
   </div>
 </footer>
@@ -1721,41 +1898,46 @@ button{font:inherit}
       clearTimeout(rt);
       rt = setTimeout(function(){ buildDots(); update(); }, 120);
     });
-    buildDots(); update();
-    return {refresh: function(){ buildDots(); update(); }};
+    // auto slide (only for carousels with data-autoplay; pauses on hover/touch/modal/hidden)
+    var autoMs = parseInt(root.getAttribute('data-autoplay'), 10) || 0;
+    var autoTimer = null, hoverPaused = false, visible = true, holdUntil = 0;
+    function startAuto(){
+      stopAuto();
+      if(!autoMs || pages <= 1) return;
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      autoTimer = setInterval(function(){
+        if(document.hidden || hoverPaused || !visible) return;
+        if(document.querySelector && document.querySelector('dialog[open]')) return;
+        if(Date.now() < holdUntil) return;
+        var cur = page();
+        goTo((cur + 1) % pages);
+      }, autoMs);
+    }
+    function stopAuto(){ if(autoTimer){ clearInterval(autoTimer); autoTimer = null; } }
+    if(autoMs){
+      root.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' || typeof e.pointerType === 'undefined') hoverPaused = true; });
+      root.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse' || typeof e.pointerType === 'undefined') hoverPaused = false; });
+      root.addEventListener('focusin', function(){ hoverPaused = true; });
+      root.addEventListener('focusout', function(){ hoverPaused = false; });
+      track.addEventListener('touchstart', function(){ holdUntil = Date.now() + 8000; }, {passive: true});
+      track.addEventListener('pointerdown', function(){ holdUntil = Date.now() + 8000; });
+      track.addEventListener('pointerup', function(){ holdUntil = Date.now() + 7000; });
+      track.addEventListener('wheel', function(){ holdUntil = Date.now() + 6000; }, {passive: true});
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){ es.forEach(function(en){ visible = en.isIntersecting; }); }, {threshold: 0.2}).observe(root);
+      }
+      document.addEventListener('visibilitychange', function(){ if(document.hidden) stopAuto(); else startAuto(); });
+      // user manually navigates -> hold auto for a while
+      if(prevBtn) prevBtn.addEventListener('click', function(){ holdUntil = Date.now() + autoMs + 2000; });
+      if(nextBtn) nextBtn.addEventListener('click', function(){ holdUntil = Date.now() + autoMs + 2000; });
+      dotsWrap.addEventListener('click', function(){ holdUntil = Date.now() + autoMs + 2000; });
+    }
+    buildDots(); update(); startAuto();
+    return {refresh: function(){ buildDots(); update(); startAuto(); }};
   }
-  var carousels = [];
   document.querySelectorAll('[data-carousel]').forEach(function(el){
-    var api = initCarousel(el);
-    if(api) carousels.push(api);
+    initCarousel(el);
   });
-
-  // ---- Perm guide tabs ----
-  var tablist = document.querySelector('.perm-tabs');
-  if(tablist){
-    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('.perm-tab'));
-    var selectTab = function(tab){
-      tabs.forEach(function(t){
-        var on = (t === tab);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        var panel = document.getElementById(t.getAttribute('aria-controls'));
-        if(panel) panel.hidden = !on;
-      });
-      carousels.forEach(function(c){ c.refresh(); });
-    };
-    tabs.forEach(function(t, i){
-      t.addEventListener('click', function(){ selectTab(t); });
-      t.addEventListener('keydown', function(e){
-        if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
-          e.preventDefault();
-          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-          next.focus();
-          selectTab(next);
-        }
-      });
-    });
-  }
 
   // ---- Perm detail modal ----
   var PERM_DATA = {
@@ -1946,21 +2128,111 @@ button{font:inherit}
     }
   }
 
-  // ---- Diagram lightbox ----
-  var lb = document.getElementById('perm-lightbox');
-  if(lb && typeof lb.showModal === 'function'){
-    var lbImg = document.getElementById('lb-img');
-    document.querySelectorAll('[data-lightbox]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var img = btn.querySelector('img');
-        lbImg.src = btn.getAttribute('data-lightbox');
-        lbImg.alt = img ? img.alt : '';
-        lb.showModal();
-        lb.scrollTop = 0;
+  // ---- Services category tabs ----
+  var svcTablist = document.querySelector('.svc-tabs');
+  if(svcTablist){
+    var svcTabs = Array.prototype.slice.call(svcTablist.querySelectorAll('.svc-tab'));
+    var selectSvcTab = function(tab){
+      svcTabs.forEach(function(t){
+        var on = (t === tab);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if(panel) panel.hidden = !on;
+      });
+      if(tab.scrollIntoView){ try{ tab.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'}); }catch(e){} }
+    };
+    svcTabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ selectSvcTab(t); });
+      t.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+          e.preventDefault();
+          var next = svcTabs[(i + (e.key === 'ArrowRight' ? 1 : svcTabs.length - 1)) % svcTabs.length];
+          next.focus();
+          selectSvcTab(next);
+        }
       });
     });
-    lb.querySelector('.perm-close').addEventListener('click', function(){ lb.close(); });
-    lb.addEventListener('click', function(e){ if(e.target === lb) lb.close(); });
+  }
+
+  // ---- Style YouTube video modal (in-page playback) ----
+  var videoModal = document.getElementById('video-modal');
+  if(videoModal && typeof videoModal.showModal === 'function'){
+    var vFrame = document.getElementById('video-iframe');
+    var vTitle = document.getElementById('video-modal-title');
+    var vLink = document.getElementById('video-yt-link');
+    var openVideo = function(id, title){
+      if(!id) return;
+      vFrame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+      vFrame.title = title || '젤르헤어 시술 영상';
+      vTitle.textContent = title || '젤르헤어 시술 영상';
+      vLink.href = 'https://www.youtube.com/shorts/' + encodeURIComponent(id);
+      if(!videoModal.open) videoModal.showModal();
+    };
+    var closeVideo = function(){ if(videoModal.open) videoModal.close(); };
+    document.querySelectorAll('a[data-video]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        openVideo(a.getAttribute('data-video'), a.getAttribute('data-video-title'));
+      });
+    });
+    videoModal.querySelectorAll('[data-video-close]').forEach(function(b){ b.addEventListener('click', closeVideo); });
+    videoModal.addEventListener('click', function(e){ if(e.target === videoModal) closeVideo(); });
+    videoModal.addEventListener('close', function(){ vFrame.src = 'about:blank'; });
+  }
+
+  // ---- Map card modal (약도 크게 보기) ----
+  var mapModal = document.getElementById('map-modal');
+  var mapOpenBtn = document.getElementById('open-map-card');
+  if(mapModal && mapOpenBtn && typeof mapModal.showModal === 'function'){
+    var closeMap = function(){ if(mapModal.open) mapModal.close(); };
+    mapOpenBtn.addEventListener('click', function(){ if(!mapModal.open) mapModal.showModal(); });
+    mapModal.querySelectorAll('[data-map-close]').forEach(function(b){ b.addEventListener('click', closeMap); });
+    mapModal.addEventListener('click', function(e){ if(e.target === mapModal) closeMap(); });
+  }
+
+  // ---- About summary toggle (mobile) ----
+  document.querySelectorAll('[data-about-toggle]').forEach(function(btn){
+    var wrap = btn.closest('.about-copy');
+    if(!wrap) return;
+    btn.addEventListener('click', function(){
+      var open = !wrap.classList.contains('is-open');
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var lb = btn.querySelector('.fold-label'), ic = btn.querySelector('.fold-ico');
+      if(lb) lb.textContent = open ? '매장 안내 접기' : '매장 안내 더보기';
+      if(ic) ic.textContent = open ? '▴' : '▾';
+    });
+  });
+
+  // ---- Stylist career toggle (mobile) ----
+  document.querySelectorAll('[data-cred-toggle]').forEach(function(btn){
+    var list = document.getElementById(btn.getAttribute('aria-controls'));
+    if(!list) return;
+    btn.addEventListener('click', function(){
+      var open = !list.classList.contains('is-open');
+      list.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var lb = btn.querySelector('.fold-label'), ic = btn.querySelector('.fold-ico');
+      if(lb) lb.textContent = open ? '경력 접기' : '경력 전체 보기';
+      if(ic) ic.textContent = open ? '▴' : '▾';
+    });
+  });
+
+  // ---- FAQ show more ----
+  var faqBtn = document.getElementById('faq-more-btn');
+  if(faqBtn){
+    var faqExtra = document.querySelectorAll('.faq-extra');
+    faqBtn.addEventListener('click', function(){
+      var open = faqBtn.getAttribute('aria-expanded') !== 'true';
+      faqBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      faqExtra.forEach(function(d){ if(open) d.removeAttribute('hidden'); else d.setAttribute('hidden', ''); });
+      var lb = faqBtn.querySelector('.fold-label'), ic = faqBtn.querySelector('.fold-ico');
+      if(lb) lb.textContent = open ? '질문 접기' : '질문 더보기 (7개)';
+      if(ic) ic.textContent = open ? '▴' : '▾';
+      if(!open && faqBtn.getBoundingClientRect().top < 0 && faqBtn.scrollIntoView) faqBtn.scrollIntoView({block: 'nearest'});
+    });
   }
 })();
 </script>
