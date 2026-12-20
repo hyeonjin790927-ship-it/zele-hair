@@ -1,9 +1,46 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>미리보기 3</title>
 <style>html,body{margin:0;background:#d9d9d9;font-family:sans-serif}.row{display:flex;gap:12px;padding:10px;align-items:flex-start}.col{display:flex;flex-direction:column;flex:0 0 auto}.cap{width:390px;font-size:12px;margin:0 0 4px;color:#111;font-weight:700}iframe{width:390px;height:844px;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}</style></head>
-<body><div class="row" id="row">
-<div class="col"><p class="cap" id="c0">1</p><iframe id="f0" title="f0" src="about:blank"></iframe></div>
-<div class="col"><p class="cap" id="c1">2</p><iframe id="f1" title="f1" src="about:blank"></iframe></div>
-<div class="col"><p class="cap" id="c2">3</p><iframe id="f2" title="f2" src="about:blank"></iframe></div>
-<div class="col"><p class="cap" id="c3">4</p><iframe id="f3" title="f3" src="about:blank"></iframe></div>
-</div></body></html>
+<body><div class="row" id="row"></div>
+<script>
+var q = new URLSearchParams(location.search);
+var mode = q.get('mode') || 'index';
+var id = q.get('id') || 'drop-cut';
+var names = { 'drop-cut':'드롭컷','leaf-perm':'리프펌','as-perm':'애즈펌','wind-perm':'윈드펌','jelly-perm':'젤리펌','build-perm':'빌드펌' };
+var cells = [];
+if (mode === 'index') {
+  var slides = (q.get('slides') || '1,2,3,4').split(',').map(Number);
+  var titles = ['원장님 배너','드롭컷','리프펌','애즈펌','윈드펌','젤리펌','빌드펌'];
+  slides.forEach(function(s){ cells.push({cap:'index 390×844 · 히어로 '+(s+1)+'/7 '+titles[s], src:'index.html', slide:s}); });
+} else if (mode === 'treatA') {
+  var a = [['.tp-title',0,'타이틀·대표사진·원형 확대'],['.lp-why',0,'Point 01 비교 도해'],['.lp-point',1,'Point 02 부위별 정밀 설계'],['.lp-point',2,'Point 03 유지력·손질 편의성']];
+  a.forEach(function(x){ cells.push({cap:'treatments · '+names[id]+' · '+x[2], src:'treatments.html', hash:id, sel:x[0], nth:x[1], off:115}); });
+} else if (mode === 'treatB') {
+  var b = [['.lp-recs-wrap',0,'추천 대상 Point 1~5'],['.tp-box',2,'시술 과정'],['.tp-box',3,'손질·유지 팁 + 키워드'],['.lp-trust',0,'신뢰 카드·가격·CTA']];
+  b.forEach(function(x){ cells.push({cap:'treatments · '+names[id]+' · '+x[2], src:'treatments.html', hash:id, sel:x[0], nth:x[1], off:115}); });
+}
+var row = document.getElementById('row');
+cells.forEach(function(c, i){
+  var col = document.createElement('div'); col.className = 'col';
+  var p = document.createElement('p'); p.className = 'cap'; p.textContent = c.cap;
+  var f = document.createElement('iframe'); f.title = c.cap;
+  f.addEventListener('load', function(){
+    setTimeout(function(){
+      try{
+        var d = f.contentDocument, w = f.contentWindow;
+        if (c.slide !== undefined) {
+          var tr = d.getElementById('hero-track');
+          if (tr) { tr.style.scrollBehavior = 'auto'; tr.scrollLeft = tr.clientWidth * c.slide; }
+          var pb = d.getElementById('hero-pause');
+          if (pb && pb.getAttribute('aria-pressed') !== 'true') pb.click();
+        } else if (c.hash) {
+          var el = d.querySelectorAll('#' + c.hash + ' ' + c.sel)[c.nth];
+          if (el) w.scrollTo(0, Math.round(el.getBoundingClientRect().top + w.pageYOffset) - c.off);
+        }
+      }catch(e){}
+    }, 500);
+  });
+  f.src = c.src + '?cb=' + Date.now() + i + (c.hash ? '#' + c.hash : '');
+  col.appendChild(p); col.appendChild(f); row.appendChild(col);
+});
+</script></body></html>
