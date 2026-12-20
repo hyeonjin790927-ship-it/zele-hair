@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZELE mobile preview check (390×844)</title>
+<style>
+  html,body{margin:0;padding:0;background:#d9d5cf;font-family:'Malgun Gothic',sans-serif}
+  .row{display:flex;gap:16px;padding:16px;width:1640px}
+  .cell{position:relative;width:390px;height:844px;background:#fff;flex:0 0 auto;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .cell b{position:absolute;left:6px;top:6px;z-index:9;background:#111;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;opacity:.85}
+  iframe{width:390px;height:844px;border:0;display:block}
+</style>
+</head>
+<body>
+<div id="rows"></div>
+<script>
+var frames = [
+  ['#top', 0, '1 hero'],
+  ['#styles', 0, '2 styles top'],
+  ['#styles', 480, '3 styles captions/dots'],
+  ['#story', 0, '4 story top'],
+  ['#story', 760, '5 story photos'],
+  ['#perm-guide', 0, '6 perm-guide top'],
+  ['#perm-guide', 560, '7 perm-guide lower'],
+  ['#only-zele', 0, '8 only-zele strengths'],
+  ['#only-zele', 520, '9 only-zele intro'],
+  ['#services', 0, '10 services'],
+  ['#services', 700, '11 services prices'],
+  ['#stylists', 0, '12 stylists'],
+  ['#english', 0, '13 english'],
+  ['#channels', 0, '14 channels'],
+  ['#channels', 560, '15 channels lower'],
+  ['#faq', 0, '16 faq'],
+  ['#visit', 0, '17 visit'],
+  ['#visit', 620, '18 visit map'],
+  ['END', 0, '19 footer/bottom'],
+  ['#top', 500, '20 facts strip']
+];
+var rows = document.getElementById('rows');
+for (var i = 0; i < frames.length; i += 4) {
+  var row = document.createElement('div');
+  row.className = 'row';
+  for (var j = i; j < Math.min(i + 4, frames.length); j++) {
+    var f = frames[j];
+    var cell = document.createElement('div');
+    cell.className = 'cell';
+    var b = document.createElement('b');
+    b.textContent = f[2];
+    var ifr = document.createElement('iframe');
+    ifr.src = 'index.html?v=bfa4737' + (f[0] === 'END' ? '' : f[0]);
+    ifr.setAttribute('data-hash', f[0]);
+    ifr.setAttribute('data-y', f[1]);
+    cell.appendChild(b);
+    cell.appendChild(ifr);
+    row.appendChild(cell);
+  }
+  rows.appendChild(row);
+}
+function apply() {
+  document.querySelectorAll('iframe').forEach(function (f) {
+    try {
+      var w = f.contentWindow, d = w.document;
+      if (!d.head.querySelector('#pv-hide-sb')) {
+        var st = d.createElement('style');
+        st.id = 'pv-hide-sb';
+        st.textContent = 'html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}html{scrollbar-width:none!important}';
+        d.head.appendChild(st);
+      }
+      var hash = f.getAttribute('data-hash');
+      var y = parseInt(f.getAttribute('data-y'), 10) || 0;
+      if (hash === 'END') {
+        w.scrollTo(0, d.documentElement.scrollHeight);
+        return;
+      }
+      var el = d.querySelector(hash);
+      var base = el ? Math.max(0, el.getBoundingClientRect().top + w.scrollY - 74) : 0;
+      w.scrollTo(0, base + y);
+    } catch (e) {
+      document.title = 'ERR ' + e.message;
+    }
+  });
+}
+window.addEventListener('load', function () {
+  setTimeout(apply, 500);
+  setTimeout(apply, 1800);
+  setTimeout(apply, 3000);
+});
+</script>
+</body>
+</html>
