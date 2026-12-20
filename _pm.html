@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모바일 미리보기 (임시 — 검증 후 삭제)</title>
+<style>
+  html,body{margin:0;padding:0;background:#d9d9d9;font-family:sans-serif}
+  .row{display:flex;gap:12px;padding:10px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;flex:0 0 auto}
+  .cap{width:390px;font-size:12px;margin:0 0 4px;color:#111}
+  iframe{width:390px;height:844px;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="col"><p class="cap">A1 index hero slide1 (원장님)</p><iframe src="index.html" title="A1"></iframe></div>
+  <div class="col"><p class="cap">A2 index hero slide2 (다운펌+모류교정)</p><iframe src="index.html" data-slide="1" title="A2"></iframe></div>
+  <div class="col"><p class="cap">A3 index hero slide5 (셋팅펌·C컬펌)</p><iframe src="index.html" data-slide="4" title="A3"></iframe></div>
+  <div class="col"><p class="cap">A4 index #styles</p><iframe src="index.html#styles" title="A4"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p class="cap">B1 index #treatments</p><iframe src="index.html#treatments" title="B1"></iframe></div>
+  <div class="col"><p class="cap">B2 index #stylists</p><iframe src="index.html#stylists" title="B2"></iframe></div>
+  <div class="col"><p class="cap">B3 index #price</p><iframe src="index.html#price" title="B3"></iframe></div>
+  <div class="col"><p class="cap">B4 index #visit</p><iframe src="index.html#visit" title="B4"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p class="cap">C1 director top</p><iframe src="director.html" title="C1"></iframe></div>
+  <div class="col"><p class="cap">C2 director #principle</p><iframe src="director.html#principle" title="C2"></iframe></div>
+  <div class="col"><p class="cap">C3 director #story</p><iframe src="director.html#story" title="C3"></iframe></div>
+  <div class="col"><p class="cap">C4 director #listen</p><iframe src="director.html#listen" title="C4"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p class="cap">D1 director quote</p><iframe src="director.html" data-scrollq="1" title="D1"></iframe></div>
+  <div class="col"><p class="cap">D2 director #promise</p><iframe src="director.html#promise" title="D2"></iframe></div>
+  <div class="col"><p class="cap">D3 treatments #down-perm</p><iframe src="treatments.html#down-perm" title="D3"></iframe></div>
+  <div class="col"><p class="cap">D4 treatments #layered-cut</p><iframe src="treatments.html#layered-cut" title="D4"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p class="cap">E1 treatments #jelly-perm</p><iframe src="treatments.html#jelly-perm" title="E1"></iframe></div>
+  <div class="col"><p class="cap">E2 treatments #setting-perm</p><iframe src="treatments.html#setting-perm" title="E2"></iframe></div>
+  <div class="col"><p class="cap">E3 treatments #as-perm</p><iframe src="treatments.html#as-perm" title="E3"></iframe></div>
+  <div class="col"><p class="cap">E4 treatments #price-sheet</p><iframe src="treatments.html#price-sheet" title="E4"></iframe></div>
+</div>
+<script>
+  document.querySelectorAll('iframe').forEach(function(f){
+    f.addEventListener('load', function(){
+      try{
+        var d = f.contentDocument, w = f.contentWindow;
+        if(f.dataset.slide){
+          var tr = d.getElementById('hero-track');
+          if(tr){
+            var n = parseInt(f.dataset.slide, 10);
+            tr.style.scrollBehavior = 'auto';
+            tr.scrollLeft = tr.clientWidth * n;
+          }
+        }
+        if(f.dataset.scrollq){
+          var q = d.querySelector('.ed-quote');
+          if(q) w.scrollTo(0, q.getBoundingClientRect().top + w.pageYOffset - 20);
+        }
+      }catch(e){}
+    });
+  });
+</script>
+</body>
+</html>
