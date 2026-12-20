@@ -76,7 +76,7 @@ function bust(src){
 cfg.forEach(function(c){
   var col = document.createElement('div'); col.className = 'col';
   var p = document.createElement('p'); p.className = 'cap'; p.textContent = c.cap;
-  var f = document.createElement('iframe'); f.title = c.cap; f.src = bust(c.src);
+  var f = document.createElement('iframe'); f.title = c.cap; f.src = bust(c.src); f.setAttribute('aria-hidden','true'); f.tabIndex = -1;
   if(c.slide !== undefined) f.dataset.slide = c.slide;
   if(c.hash) f.dataset.hash = c.hash;
   if(c.off !== undefined) f.dataset.off = c.off;
