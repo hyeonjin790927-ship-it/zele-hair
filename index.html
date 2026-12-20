@@ -440,7 +440,7 @@ button{font:inherit}
 /* Perm detail modal */
 .perm-modal{width:min(960px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--text);box-shadow:0 40px 90px rgba(0,0,0,.45);overflow-y:auto;overscroll-behavior:contain}
 .perm-modal::backdrop{background:rgba(13,10,8,.74);backdrop-filter:blur(3px)}
-.perm-modal-head{position:sticky;top:0;z-index:3;background:linear-gradient(180deg,var(--ivory) 70%,rgba(246,241,232,.95));padding:24px 28px 16px;border-bottom:1px solid var(--line)}
+.perm-modal-head{position:sticky;top:0;z-index:3;background:var(--ivory);padding:24px 28px 16px;border-bottom:1px solid var(--line)}
 .perm-close{position:absolute;right:16px;top:16px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(23,19,15,.22);background:var(--white);color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer;transition:border-color .18s,color .18s;z-index:4}
 .perm-close:hover{border-color:var(--gold-3);color:var(--gold-3)}
 .perm-kicker{font-size:.76rem;font-weight:700;letter-spacing:.12em;color:var(--gold-3);margin-bottom:4px}
@@ -449,7 +449,7 @@ button{font:inherit}
 .perm-modal-head .perm-en{display:block;font-size:.78rem;margin-top:4px}
 .perm-modal-head .chips{margin:10px 0 0}
 .perm-modal-body{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start;padding:22px 28px 26px}
-.pm-figure{margin:0;position:sticky;top:150px}
+.pm-figure{margin:0;position:sticky;top:190px}
 .pm-figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line-soft);box-shadow:0 12px 28px rgba(23,19,15,.1);display:block}
 .pm-figure figcaption{font-size:.76rem;color:var(--muted);margin-top:8px;line-height:1.5}
 .pm-content{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -1531,7 +1531,10 @@ button{font:inherit}
     function goTo(i){
       var m = maxScroll();
       if(m <= 0) return;
-      var left = pages <= 1 ? 0 : m * Math.max(0, Math.min(pages - 1, i)) / (pages - 1);
+      i = Math.max(0, Math.min(pages - 1, i));
+      var pv = Math.max(1, Math.ceil(slides.length / pages));
+      var idx = Math.min(slides.length - 1, i * pv);
+      var left = Math.max(0, Math.min(m, slides[idx].offsetLeft - slides[0].offsetLeft));
       track.scrollTo({left: left, behavior: 'smooth'});
     }
     function buildDots(){
