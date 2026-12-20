@@ -516,6 +516,23 @@ button{font:inherit}
   .brand-txt{font-size:1.32rem}
   .brand img{width:32px;height:32px}
 }
+
+/* ---------- 2026-12-21: hero style slides (photos + keywords, no before/after) ---------- */
+.hs-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:13px;max-width:30em}
+.hs-chips li{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.9);font-size:.73rem;font-weight:700;letter-spacing:-.01em;color:inherit;white-space:nowrap;box-shadow:0 2px 6px rgba(30,30,70,.05)}
+.hs-pair.hs-photo-pair .hs-ba img{aspect-ratio:4/5;object-position:50% 18%}
+.hs-pair.hs-photo-pair{max-width:400px}
+.hs-ba figcaption{font-family:var(--sans);font-weight:700;font-size:.74rem;letter-spacing:.06em}
+.hs-main.hs-build{width:min(64%,230px)}
+.hs-main.hs-build img{aspect-ratio:4/5;object-position:50% 18%}
+.hslide-t7{background:radial-gradient(90% 60% at 50% 8%,#ffffff 0%,transparent 60%),linear-gradient(180deg,#fbf3e6 0%,#f2e0c4 100%);color:#5a3a16}
+.hslide-t7 .hs-name{color:#5a3a16}
+.hslide-t7 .hs-more{color:#8a5a20}
+@media (min-width:760px){
+  .hs-pair.hs-photo-pair{max-width:460px}
+  .hs-chips li{height:30px;font-size:.8rem;padding:0 12px}
+}
+
 </style>
 </head>
 <body>
@@ -564,8 +581,8 @@ button{font:inherit}
 
 <main id="main">
 
-<!-- ============ HERO CAROUSEL (6 slides) ============ -->
-<section class="hero" id="top" aria-roledescription="carousel" aria-label="젤르헤어 대표 배너 — 원장님 소개와 대표 시술 5종">
+<!-- ============ HERO CAROUSEL (7 slides: 원장님 + 스타일 6종) ============ -->
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="젤르헤어 대표 배너 — 원장님 소개와 대표 스타일 6종(남성 3·여성 3)">
   <div class="hero-track" id="hero-track">
 
     <!-- 1 · director -->
@@ -594,95 +611,111 @@ button{font:inherit}
       </div>
     </a>
 
-    <!-- 2 · down perm + root correction -->
-    <a class="hslide hslide-treat hslide-t2" href="treatments.html#down-perm" data-hero-slide data-title="다운펌 + 모류교정" aria-label="다운펌 + 모류교정 — 시술 상세·원리 보기">
+    <!-- 2 · 드롭컷 -->
+    <a class="hslide hslide-treat hslide-t2" href="treatments.html#drop-cut" data-hero-slide data-title="드롭컷" aria-label="드롭컷 — 시술 상세·원리 보기">
       <div class="hs-inner">
-        <span class="hs-badge">맨즈펌의 선두주자, 젤르헤어</span>
-        <h2 class="hs-name">다운펌 + 모류교정</h2>
-        <p class="hs-desc">뻣뻣하게 뜨는 옆머리, 갈라지는 가르마까지 차분하게</p>
-        <figure class="hs-main">
-          <img src="assets/hero-down-perm.jpg" width="746" height="851" alt="다운펌으로 뜨는 옆머리를 차분하게 정리한 젤르헤어 시술 후 모습" loading="lazy" decoding="async">
-        </figure>
-        <div class="hs-pair">
-          <figure class="hs-ba"><img src="assets/case-downperm-before.jpg" width="396" height="600" alt="다운펌 전 — 앞머리가 쏟아지고 옆머리가 뜨는 모습" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
-          <figure class="hs-ba"><img src="assets/case-downperm-after.jpg" width="404" height="620" alt="다운펌 + 모류교정 후 — 옆머리와 가르마가 차분하게 정리된 모습" loading="lazy" decoding="async"><figcaption>After</figcaption></figure>
+        <span class="hs-badge">남성 숏 커트 · 조현진 원장</span>
+        <h2 class="hs-name">드롭컷</h2>
+        <p class="hs-desc">앞머리를 자연스럽게 떨어뜨려 이마선을 부드럽게 감싸는 둥근 남성 숏컷</p>
+        <div class="hs-pair hs-photo-pair">
+          <figure class="hs-ba"><img src="assets/style-dropcut-1.jpg" width="704" height="841" alt="드롭컷 완성 정면 — 눈썹 위로 자연스럽게 떨어진 앞머리와 둥근 옆 라인" loading="lazy" decoding="async"><figcaption>정면</figcaption></figure>
+          <figure class="hs-ba"><img src="assets/style-dropcut-2.jpg" width="704" height="842" alt="드롭컷 완성 측면 — 귀 라인을 덮는 옆머리와 슬림한 뒷머리·네프" loading="lazy" decoding="async"><figcaption>측면</figcaption></figure>
         </div>
-        <span class="hs-more">다운펌 상세·원리 보기 <span aria-hidden="true">→</span></span>
+        <ul class="hs-chips" aria-label="요즘 인기 키워드">
+          <li>#드롭컷</li><li>#남성컷</li><li>#댄디컷</li><li>#맨즈펌</li><li>#모류교정</li><li>#백다운펌</li><li>#댄디펌</li><li>#시스루애즈펌</li>
+        </ul>
+        <span class="hs-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
       </div>
     </a>
 
-    <!-- 3 · jelly perm -->
-    <a class="hslide hslide-treat hslide-t3" href="treatments.html#jelly-perm" data-hero-slide data-title="젤리펌" aria-label="젤리펌 — 시술 상세·원리 보기">
+    <!-- 3 · 리프펌 -->
+    <a class="hslide hslide-treat hslide-t3" href="treatments.html#leaf-perm" data-hero-slide data-title="리프펌" aria-label="리프펌 — 시술 상세·원리 보기">
       <div class="hs-inner">
-        <span class="hs-badge">풍성한 볼륨 · 탄탄한 컬링, 현 실장</span>
+        <span class="hs-badge">남성 미디움 · 조현진 원장</span>
+        <h2 class="hs-name">리프펌</h2>
+        <p class="hs-desc">나뭇잎 곡선을 닮은 앞머리와 자연스러운 C컬 흐름, 가볍게 남긴 뒷머리</p>
+        <div class="hs-pair hs-photo-pair">
+          <figure class="hs-ba"><img src="assets/style-leafperm-1.jpg" width="900" height="1152" alt="리프펌 완성 정면 — 나뭇잎 곡선을 닮은 앞머리와 옆머리의 자연스러운 C컬" loading="lazy" decoding="async"><figcaption>정면</figcaption></figure>
+          <figure class="hs-ba"><img src="assets/style-leafperm-2.jpg" width="900" height="1156" alt="리프펌 완성 측면 — 가볍게 남긴 뒷머리와 슬림하게 정리된 네프" loading="lazy" decoding="async"><figcaption>측면</figcaption></figure>
+        </div>
+        <ul class="hs-chips" aria-label="요즘 인기 키워드">
+          <li>#리프펌</li><li>#리프컷</li><li>#맨즈펌</li><li>#애즈펌</li><li>#댄디펌</li><li>#남성펌</li><li>#남성컷</li><li>#모류교정</li>
+        </ul>
+        <span class="hs-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <!-- 4 · 애즈펌 -->
+    <a class="hslide hslide-treat hslide-t4" href="treatments.html#as-perm" data-hero-slide data-title="애즈펌" aria-label="애즈펌 — 시술 상세·원리 보기">
+      <div class="hs-inner">
+        <span class="hs-badge">남성 미디움 · 조현진 원장</span>
+        <h2 class="hs-name">애즈펌</h2>
+        <p class="hs-desc">이마를 살짝 드러내는 시스루 앞머리, 내추럴한 훈남의 정석</p>
+        <div class="hs-pair hs-photo-pair">
+          <figure class="hs-ba"><img src="assets/style-asperm-1.jpg" width="807" height="739" alt="애즈펌 완성 정면 — 이마를 살짝 비추는 시스루 앞머리와 자연스러운 볼륨" loading="lazy" decoding="async"><figcaption>정면</figcaption></figure>
+          <figure class="hs-ba"><img src="assets/style-asperm-2.jpg" width="808" height="739" alt="애즈펌 완성 측면 — 귀 위를 덮는 옆머리와 단정한 뒷머리·네프" loading="lazy" decoding="async"><figcaption>측면</figcaption></figure>
+        </div>
+        <ul class="hs-chips" aria-label="요즘 인기 키워드">
+          <li>#애즈펌</li><li>#시스루애즈펌</li><li>#맨즈펌</li><li>#댄디펌</li><li>#남성펌</li><li>#남성컷</li><li>#모류교정</li><li>#앞머리펌</li>
+        </ul>
+        <span class="hs-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <!-- 5 · 윈드펌 -->
+    <a class="hslide hslide-treat hslide-t5" href="treatments.html#wind-perm" data-hero-slide data-title="윈드펌" aria-label="윈드펌 — 시술 상세·원리 보기">
+      <div class="hs-inner">
+        <span class="hs-badge">여성 중단발 · 현 실장</span>
+        <h2 class="hs-name">윈드펌</h2>
+        <p class="hs-desc">바람에 날린 듯 가벼운 층감, 얼굴선을 감싸는 부드러운 굵은 C컬</p>
+        <div class="hs-pair hs-photo-pair">
+          <figure class="hs-ba"><img src="assets/style-windperm-1.jpg" width="873" height="869" alt="윈드펌 완성 정면 — 가벼운 층감과 얼굴선을 감싸는 부드러운 C컬" loading="lazy" decoding="async"><figcaption>정면</figcaption></figure>
+          <figure class="hs-ba"><img src="assets/style-windperm-2.jpg" width="873" height="870" alt="윈드펌 완성 측면 — 중단발 끝의 안팎으로 뻗는 굵은 C컬" loading="lazy" decoding="async"><figcaption>측면</figcaption></figure>
+        </div>
+        <ul class="hs-chips" aria-label="요즘 인기 키워드">
+          <li>#윈드펌</li><li>#레이어드컷</li><li>#디지털펌</li><li>#중단발</li><li>#C컬펌</li><li>#여성펌</li><li>#볼륨펌</li>
+        </ul>
+        <span class="hs-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <!-- 6 · 젤리펌 -->
+    <a class="hslide hslide-treat hslide-t6" href="treatments.html#jelly-perm" data-hero-slide data-title="젤리펌" aria-label="젤리펌 — 시술 상세·원리 보기">
+      <div class="hs-inner">
+        <span class="hs-badge">여성 롱 · 현 실장</span>
         <h2 class="hs-name">젤리펌</h2>
-        <p class="hs-desc">볼륨은 살리고 컬링은 오래 — 1:1 맞춤 젤리펌</p>
-        <figure class="hs-main">
-          <img src="assets/case-jelly-perm-naver.jpg" width="560" height="614" alt="풍성한 볼륨과 탄탄한 컬링을 살린 젤리펌 시술 후 모습" loading="lazy" decoding="async">
-        </figure>
-        <div class="hs-pair">
-          <figure class="hs-ba"><img src="assets/case-jelly-front.jpg" width="371" height="513" alt="젤리펌 시술 후 정면 — 풍성한 볼륨" loading="lazy" decoding="async"><figcaption>시술 후 · 정면</figcaption></figure>
-          <figure class="hs-ba"><img src="assets/case-jelly-side.jpg" width="372" height="513" alt="젤리펌 시술 후 측면 — 컬링 유지" loading="lazy" decoding="async"><figcaption>시술 후 · 측면</figcaption></figure>
+        <p class="hs-desc">탱글한 컬감과 자연스러운 볼륨, 생기 있고 부드러운 레이어드 펌</p>
+        <div class="hs-pair hs-photo-pair">
+          <figure class="hs-ba"><img src="assets/style-jellyperm-1.jpg" width="896" height="1053" alt="젤리펌 완성 정면 — 탱글한 컬감과 자연스러운 볼륨의 레이어드 펌" loading="lazy" decoding="async"><figcaption>정면</figcaption></figure>
+          <figure class="hs-ba"><img src="assets/style-jellyperm-2.jpg" width="900" height="987" alt="젤리펌 완성 측면 — 옆·아래로 풍성하게 흐르는 탄력 컬" loading="lazy" decoding="async"><figcaption>측면</figcaption></figure>
         </div>
-        <span class="hs-more">젤리펌 상세·원리 보기 <span aria-hidden="true">→</span></span>
+        <ul class="hs-chips" aria-label="요즘 인기 키워드">
+          <li>#젤리펌</li><li>#히피펌</li><li>#레이어드컷</li><li>#디지털펌</li><li>#여성롱</li><li>#볼륨펌</li><li>#앞머리펌</li>
+        </ul>
+        <span class="hs-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
       </div>
     </a>
 
-    <!-- 4 · layered cut -->
-    <a class="hslide hslide-treat hslide-t4" href="treatments.html#layered-cut" data-hero-slide data-title="레이어드컷" aria-label="레이어드컷 — 시술 상세·원리 보기">
+    <!-- 7 · 빌드펌 -->
+    <a class="hslide hslide-treat hslide-t7" href="treatments.html#build-perm" data-hero-slide data-title="빌드펌" aria-label="빌드펌 — 시술 상세·원리 보기">
       <div class="hs-inner">
-        <span class="hs-badge">얼굴형 맞춤 층 설계, 조현진 원장</span>
-        <h2 class="hs-name">레이어드컷</h2>
-        <p class="hs-desc">무게는 덜고 결은 살리는 얼굴형 맞춤 커트</p>
-        <figure class="hs-main">
-          <img src="assets/hero-layered-cut.jpg" width="1080" height="1350" alt="문정동 젤르헤어에서 시술한 자연스러운 레이어드컷 완성 모습" loading="lazy" decoding="async">
+        <span class="hs-badge">여성 롱 · 현 실장</span>
+        <h2 class="hs-name">빌드펌</h2>
+        <p class="hs-desc">레이어드 층에 얼굴선을 감싸는 볼륨 컬, 가볍고 손질 편한 롱 스타일</p>
+        <figure class="hs-main hs-build">
+          <img src="assets/style-buildperm-1.jpg" width="752" height="825" alt="빌드펌 완성 정면 — 레이어드 층과 얼굴선을 감싸는 자연스러운 볼륨 컬" loading="lazy" decoding="async">
         </figure>
-        <div class="hs-pair">
-          <figure class="hs-ba"><img src="assets/case-layered-before.jpg" width="353" height="638" alt="레이어드컷 전 — 한 길이로 무겁게 떨어지는 머리" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
-          <figure class="hs-ba"><img src="assets/case-layered-after.jpg" width="330" height="678" alt="레이어드컷 후 — 층으로 무게를 덜고 결을 살린 머리" loading="lazy" decoding="async"><figcaption>After</figcaption></figure>
-        </div>
-        <span class="hs-more">레이어드컷 상세·원리 보기 <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-
-    <!-- 5 · setting perm / C-curl -->
-    <a class="hslide hslide-treat hslide-t5" href="treatments.html#setting-perm" data-hero-slide data-title="셋팅펌 · C컬펌" aria-label="셋팅펌 · C컬펌 — 시술 상세·원리 보기">
-      <div class="hs-inner">
-        <span class="hs-badge">말리기만 해도 어깨라인 C컬</span>
-        <h2 class="hs-name">셋팅펌 · C컬펌</h2>
-        <p class="hs-desc">드라이만 해도 살아나는 손질 편한 C컬</p>
-        <figure class="hs-main">
-          <img src="assets/case-setting-ccurl.jpg" width="560" height="614" alt="어깨선에서 자연스럽게 C컬이 살아나는 셋팅펌 시술 후 모습" loading="lazy" decoding="async">
-        </figure>
-        <div class="hs-pair">
-          <figure class="hs-ba"><img src="assets/case-ccurl-before.jpg" width="398" height="603" alt="셋팅펌 전 — 힘없이 축 처진 머리" loading="lazy" decoding="async"><figcaption>시술 전</figcaption></figure>
-          <figure class="hs-ba"><img src="assets/case-ccurl-after.jpg" width="398" height="603" alt="셋팅펌 후 — 결이 정돈되고 C컬이 살아난 머리" loading="lazy" decoding="async"><figcaption>시술 후</figcaption></figure>
-        </div>
-        <span class="hs-more">셋팅펌 상세·원리 보기 <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-
-    <!-- 6 · see-through as perm -->
-    <a class="hslide hslide-treat hslide-t6" href="treatments.html#as-perm" data-hero-slide data-title="시스루 애즈펌" aria-label="시스루 애즈펌 — 시술 상세·원리 보기">
-      <div class="hs-inner">
-        <span class="hs-badge">투블럭 커트 + 볼륨펌</span>
-        <h2 class="hs-name">시스루 애즈펌</h2>
-        <p class="hs-desc">이마가 살짝 비치는 자연스러운 앞머리</p>
-        <figure class="hs-main">
-          <img src="assets/style-see-through-as-perm.jpg" width="760" height="745" alt="이마가 살짝 비치는 시스루 앞머리와 볼륨을 살린 시스루 애즈펌 완성 모습" loading="lazy" decoding="async">
-        </figure>
-        <div class="hs-pair">
-          <figure class="hs-ba"><img src="assets/case-asperm-detail.jpg" width="720" height="730" alt="시스루 애즈펌 시술 직후 — 투블럭 커트와 볼륨펌을 마친 모습" loading="lazy" decoding="async"><figcaption>시술 후 · 시스루 애즈펌</figcaption></figure>
-          <figure class="hs-ba"><img src="assets/yt-part-perm-64.jpg" width="720" height="1280" alt="가르마펌 6:4 — 앞머리 볼륨과 뒤통수 라인을 잡은 남자 가르마 스타일" loading="lazy" decoding="async"><figcaption>시술 후 · 가르마펌 6:4</figcaption></figure>
-        </div>
-        <span class="hs-more">시스루 애즈펌 상세·원리 보기 <span aria-hidden="true">→</span></span>
+        <ul class="hs-chips" aria-label="요즘 인기 키워드">
+          <li>#빌드펌</li><li>#볼륨펌</li><li>#레이어드컷</li><li>#디지털펌</li><li>#여성롱</li><li>#C컬</li><li>#뿌리볼륨</li>
+        </ul>
+        <span class="hs-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
       </div>
     </a>
 
   </div>
   <div class="hero-ctrl on-dark" id="hero-ctrl">
     <button type="button" class="hc-btn" id="hero-prev" aria-label="이전 배너"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span class="hc-count" aria-live="polite" aria-atomic="true"><b id="hero-cur">1</b><i>·</i><span>6</span></span>
+    <span class="hc-count" aria-live="polite" aria-atomic="true"><b id="hero-cur">1</b><i>·</i><span>7</span></span>
     <button type="button" class="hc-btn hc-pause" id="hero-pause" aria-label="자동 넘김 일시정지" aria-pressed="false">
       <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
@@ -704,7 +737,7 @@ button{font:inherit}
         <img src="assets/gallery-before-after.jpg" width="720" height="1280" alt="레이어드컷 전·후 — 한 길이로 무겁던 머리를 가위로 결을 살린 비포·애프터" loading="lazy" decoding="async">
         <span class="st-cap"><span class="st-tag">LAYERED CUT</span><span class="st-name">레이어드컷 전·후</span></span>
       </a>
-      <a class="st-card" href="treatments.html#as-perm">
+      <a class="st-card" href="treatments.html#see-through-as-perm">
         <img src="assets/gallery-seethrough-asperm.jpg" width="720" height="1280" alt="시스루 애즈펌 — 투블럭 커트와 볼륨펌으로 정리한 남성 스타일 시술 후 모습" loading="lazy" decoding="async">
         <span class="st-cap"><span class="st-tag">SEE-THROUGH AS PERM</span><span class="st-name">시스루 애즈펌</span></span>
       </a>
@@ -728,59 +761,59 @@ button{font:inherit}
       <h2 class="sec-title" id="treatments-title">젤르헤어 대표 시술</h2>
       <p class="sec-desc">카드를 누르면 시술별 원리·과정·가격을 이해하기 쉽게 정리한 상세 페이지로 이동합니다.</p>
     </div>
-    <div class="tr-track reveal" role="group" aria-label="대표 시술 6종 — 좌우로 넘겨 보세요">
-      <a class="tr-card" href="treatments.html#down-perm">
-        <img src="assets/case-downperm-correction.jpg" width="800" height="800" alt="뻣뻣하게 뜨는 옆머리와 갈라지는 가르마를 커트·다운펌·모류교정으로 정리한 비포·애프터" loading="lazy" decoding="async">
+    <div class="tr-track reveal" role="group" aria-label="대표 스타일 6종 — 좌우로 넘겨 보세요">
+      <a class="tr-card" href="treatments.html#drop-cut">
+        <img src="assets/style-dropcut-1.jpg" width="704" height="841" alt="드롭컷 완성 정면 — 자연스럽게 떨어진 앞머리와 둥근 옆 라인" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">DOWN PERM</span>
-          <span class="tr-name">다운펌 + 모류교정</span>
-          <span class="tr-line">뻣뻣하게 뜨는 옆머리·갈라지는 가르마를 1:1 맞춤 압착으로</span>
-          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">DROP CUT</span>
+          <span class="tr-name">드롭컷</span>
+          <span class="tr-line">앞머리를 자연스럽게 떨어뜨린 둥근 남성 숏컷 · 다운펌은 선택</span>
+          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
-      <a class="tr-card" href="treatments.html#layered-cut">
-        <img src="assets/hero-layered-cut.jpg" width="1080" height="1350" alt="문정동 젤르헤어에서 시술한 자연스러운 레이어드컷 완성 모습" loading="lazy" decoding="async">
+      <a class="tr-card" href="treatments.html#leaf-perm">
+        <img src="assets/style-leafperm-1.jpg" width="900" height="1152" alt="리프펌 완성 정면 — 나뭇잎 곡선을 닮은 앞머리와 옆머리의 자연스러운 C컬" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">LAYERED CUT</span>
-          <span class="tr-name">레이어드컷</span>
-          <span class="tr-line">무게는 덜고 결은 살리는 얼굴형 맞춤 커트</span>
-          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
-        </span>
-      </a>
-      <a class="tr-card" href="treatments.html#setting-perm">
-        <img src="assets/case-setting-ccurl.jpg" width="560" height="614" alt="어깨선에서 자연스럽게 C컬이 살아나는 셋팅펌 시술 후 모습" loading="lazy" decoding="async">
-        <span class="tr-info">
-          <span class="tr-kicker">SETTING PERM · C-CURL</span>
-          <span class="tr-name">셋팅펌 · C컬펌</span>
-          <span class="tr-line">말리기만 해도 어깨라인 C컬이 살아나는 손질 편한 펌</span>
-          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
-        </span>
-      </a>
-      <a class="tr-card" href="treatments.html#jelly-perm">
-        <img src="assets/case-jelly-perm-naver.jpg" width="560" height="614" alt="풍성한 볼륨과 탄탄한 컬링을 살린 젤리펌 시술 후 모습" loading="lazy" decoding="async">
-        <span class="tr-info">
-          <span class="tr-kicker">JELLY PERM</span>
-          <span class="tr-name">젤리펌</span>
-          <span class="tr-line">풍성한 볼륨과 탄탄한 컬링 — 현 실장 1:1 전담</span>
-          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">LEAF PERM</span>
+          <span class="tr-name">리프펌</span>
+          <span class="tr-line">나뭇잎 곡선을 닮은 앞머리와 자연스러운 C컬 흐름</span>
+          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
       <a class="tr-card" href="treatments.html#as-perm">
-        <img src="assets/style-see-through-as-perm.jpg" width="760" height="745" alt="이마가 살짝 비치는 시스루 앞머리와 볼륨을 살린 시스루 애즈펌 완성 모습" loading="lazy" decoding="async">
+        <img src="assets/style-asperm-1.jpg" width="807" height="739" alt="애즈펌 완성 정면 — 이마를 살짝 비추는 시스루 앞머리와 자연스러운 볼륨" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">SEE-THROUGH AS PERM</span>
-          <span class="tr-name">시스루 애즈펌</span>
-          <span class="tr-line">투블럭 커트 + 볼륨펌, 이마가 살짝 비치는 앞머리</span>
-          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">AS PERM</span>
+          <span class="tr-name">애즈펌</span>
+          <span class="tr-line">이마를 살짝 드러내는 시스루 앞머리, 훈남의 정석</span>
+          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
-      <a class="tr-card" href="treatments.html#gray-cover">
-        <img src="assets/gallery-mens-gray-partstyle.jpg" width="720" height="900" alt="남자 새치염색 + 가르마 스타일링 — 커트·새치염색·드라이로 정리한 가르마 스타일 비포·애프터" loading="lazy" decoding="async">
+      <a class="tr-card" href="treatments.html#wind-perm">
+        <img src="assets/style-windperm-1.jpg" width="873" height="869" alt="윈드펌 완성 정면 — 가벼운 층감과 얼굴선을 감싸는 부드러운 C컬" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">GRAY COVER</span>
-          <span class="tr-name">새치염색 + 가르마 스타일링</span>
-          <span class="tr-line">멋내기처럼 자연스러운 톤으로 새치를 커버</span>
-          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">WIND PERM</span>
+          <span class="tr-name">윈드펌</span>
+          <span class="tr-line">중단발 레이어드에 바람에 날린 듯 가벼운 굵은 C컬</span>
+          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="tr-card" href="treatments.html#jelly-perm">
+        <img src="assets/style-jellyperm-1.jpg" width="896" height="1053" alt="젤리펌 완성 정면 — 탱글한 컬감과 자연스러운 볼륨의 레이어드 펌" loading="lazy" decoding="async">
+        <span class="tr-info">
+          <span class="tr-kicker">JELLY PERM</span>
+          <span class="tr-name">젤리펌</span>
+          <span class="tr-line">탱글한 컬감과 자연스러운 볼륨의 레이어드 펌</span>
+          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="tr-card" href="treatments.html#build-perm">
+        <img src="assets/style-buildperm-1.jpg" width="752" height="825" alt="빌드펌 완성 정면 — 레이어드 층과 얼굴선을 감싸는 자연스러운 볼륨 컬" loading="lazy" decoding="async">
+        <span class="tr-info">
+          <span class="tr-kicker">BUILD PERM</span>
+          <span class="tr-name">빌드펌</span>
+          <span class="tr-line">레이어드 층에 얼굴선을 감싸는 볼륨 컬, 가볍고 손질 편한 롱</span>
+          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
     </div>
@@ -849,7 +882,7 @@ button{font:inherit}
         <li><span class="pname">학생 커트<small>남학생 20,000~ · 여학생 25,000~ (원장·실장)</small></span><span class="pprice">20,000원~</span></li>
         <li><span class="pname">앞머리 컷</span><span class="pprice">7,000원</span></li>
       </ul>
-      <p class="pnote"><a href="treatments.html#layered-cut">레이어드컷 상세·원리 보기 →</a></p>
+      <p class="pnote"><a href="treatments.html#layered-cut">레이어드컷 상세·원리 보기 →</a> · <a href="treatments.html#drop-cut">드롭컷 상세 보기 →</a></p>
     </div>
 
     <div class="ppanel reveal" id="ppanel-perm" role="tabpanel" aria-labelledby="ptab-perm" hidden>
@@ -862,7 +895,7 @@ button{font:inherit}
         <li><span class="pname">뿌리펌</span><span class="pprice">99,000원</span></li>
         <li><span class="pname">가르마펌</span><span class="pprice">77,000원</span></li>
       </ul>
-      <p class="pnote"><a href="treatments.html#setting-perm">셋팅펌·젤리펌·아이롱펌 상세·원리 보기 →</a></p>
+      <p class="pnote"><a href="treatments.html#leaf-perm">리프펌·애즈펌 상세·원리 보기 →</a> · <a href="treatments.html#wind-perm">윈드펌·젤리펌·빌드펌 상세·원리 보기 →</a> · <a href="treatments.html#setting-perm">셋팅펌·아이롱펌 상세 →</a></p>
     </div>
 
     <div class="ppanel reveal" id="ppanel-color" role="tabpanel" aria-labelledby="ptab-color" hidden>
