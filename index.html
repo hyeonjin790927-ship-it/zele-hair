@@ -399,6 +399,10 @@ button{font:inherit}
 .chips li{font-size:.8rem;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;color:#3b3127;font-weight:500}
 .stylist-info p{font-size:.88rem;color:var(--muted);line-height:1.7}
 .stylist-info .cred{font-size:.82rem;color:#514539;margin-top:10px;line-height:1.65}
+.stylist-info .cred-list{margin-top:12px;color:#514539;display:grid;gap:1px}
+.stylist-info .cred-list li{position:relative;padding-left:12px;font-size:.82rem;line-height:1.6}
+.stylist-info .cred-list li::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.9}
+.stylist-info .cred-list li.cred-sep{margin-top:6px}
 
 /* English */
 .english{background:linear-gradient(160deg,var(--ink) 0%,var(--ink-3) 100%);color:var(--ivory)}
@@ -807,7 +811,20 @@ button{font:inherit}
             <li>단발·보브</li>
           </ul>
           <p>20년 경력의 손기술로 두상과 모질에 맞춰 실패 없는 커트와 열펌을 시술합니다.<br>예약 시간 10:30 ~ 13:00 (펌·염색 13:00까지)</p>
-          <p class="cred">을지대학교 뷰티종합예술학과 졸업 · 미용사 면허(헤어·네일·메이크업) · 두피정보관리사 1·2급<br>압구정 박승철 헤어스튜디오 · 도곡 라뷰티코아 · 청담 로미오&amp;줄리엣<br>Zone&amp;Section Master Cut · 하성기 Academy Master · L'Oréal Color Therapy 이수<br>롯데백화점 패션쇼 헤어 · BINAIL 그랜드 챔피언 · 고베 Nail Olympics 입상</p>
+          <ul class="cred-list" aria-label="현 실장 학력·경력·수상">
+            <li>을지대학교 뷰티종합예술학과 졸업</li>
+            <li>미용사 면허(헤어·네일·메이크업)</li>
+            <li>두피정보관리사 1·2급</li>
+            <li class="cred-sep">압구정 박승철 헤어스튜디오</li>
+            <li>도곡 라뷰티코아</li>
+            <li>청담 로미오&amp;줄리엣</li>
+            <li class="cred-sep">Zone&amp;Section Master Cut 이수</li>
+            <li>하성기 Academy Master 이수</li>
+            <li>L'Oréal Color Therapy 이수</li>
+            <li class="cred-sep">롯데백화점 패션쇼 헤어 담당</li>
+            <li>BINAIL 그랜드 챔피언</li>
+            <li>고베 Nail Olympics 입상</li>
+          </ul>
         </div>
       </article>
     </div>
