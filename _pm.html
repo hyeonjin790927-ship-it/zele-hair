@@ -12,56 +12,82 @@
 </style>
 </head>
 <body>
-<div class="row">
-  <div class="col"><p class="cap">A1 index hero slide1 (원장님)</p><iframe src="index.html" title="A1"></iframe></div>
-  <div class="col"><p class="cap">A2 index hero slide2 (다운펌+모류교정)</p><iframe src="index.html" data-slide="1" title="A2"></iframe></div>
-  <div class="col"><p class="cap">A3 index hero slide5 (셋팅펌·C컬펌)</p><iframe src="index.html" data-slide="4" title="A3"></iframe></div>
-  <div class="col"><p class="cap">A4 index #styles</p><iframe src="index.html#styles" title="A4"></iframe></div>
-</div>
-<div class="row">
-  <div class="col"><p class="cap">B1 index #treatments</p><iframe src="index.html#treatments" title="B1"></iframe></div>
-  <div class="col"><p class="cap">B2 index #stylists</p><iframe src="index.html#stylists" title="B2"></iframe></div>
-  <div class="col"><p class="cap">B3 index #price</p><iframe src="index.html#price" title="B3"></iframe></div>
-  <div class="col"><p class="cap">B4 index #visit</p><iframe src="index.html#visit" title="B4"></iframe></div>
-</div>
-<div class="row">
-  <div class="col"><p class="cap">C1 director top</p><iframe src="director.html" title="C1"></iframe></div>
-  <div class="col"><p class="cap">C2 director #principle</p><iframe src="director.html#principle" title="C2"></iframe></div>
-  <div class="col"><p class="cap">C3 director #story</p><iframe src="director.html#story" title="C3"></iframe></div>
-  <div class="col"><p class="cap">C4 director #listen</p><iframe src="director.html#listen" title="C4"></iframe></div>
-</div>
-<div class="row">
-  <div class="col"><p class="cap">D1 director quote</p><iframe src="director.html" data-scrollq="1" title="D1"></iframe></div>
-  <div class="col"><p class="cap">D2 director #promise</p><iframe src="director.html#promise" title="D2"></iframe></div>
-  <div class="col"><p class="cap">D3 treatments #down-perm</p><iframe src="treatments.html#down-perm" title="D3"></iframe></div>
-  <div class="col"><p class="cap">D4 treatments #layered-cut</p><iframe src="treatments.html#layered-cut" title="D4"></iframe></div>
-</div>
-<div class="row">
-  <div class="col"><p class="cap">E1 treatments #jelly-perm</p><iframe src="treatments.html#jelly-perm" title="E1"></iframe></div>
-  <div class="col"><p class="cap">E2 treatments #setting-perm</p><iframe src="treatments.html#setting-perm" title="E2"></iframe></div>
-  <div class="col"><p class="cap">E3 treatments #as-perm</p><iframe src="treatments.html#as-perm" title="E3"></iframe></div>
-  <div class="col"><p class="cap">E4 treatments #price-sheet</p><iframe src="treatments.html#price-sheet" title="E4"></iframe></div>
-</div>
+<div class="row" id="row"></div>
 <script>
-  document.querySelectorAll('iframe').forEach(function(f){
-    f.addEventListener('load', function(){
-      try{
-        var d = f.contentDocument, w = f.contentWindow;
-        if(f.dataset.slide){
-          var tr = d.getElementById('hero-track');
-          if(tr){
-            var n = parseInt(f.dataset.slide, 10);
-            tr.style.scrollBehavior = 'auto';
-            tr.scrollLeft = tr.clientWidth * n;
+var ROWS = [
+  [
+    {cap:'A1 index hero slide1 (원장님)', src:'index.html', slide:0},
+    {cap:'A2 index hero slide2 (다운펌 + 모류교정)', src:'index.html', slide:1},
+    {cap:'A3 index hero slide3 (젤리펌)', src:'index.html', slide:2},
+    {cap:'A4 index #styles', src:'index.html', hash:'styles'}
+  ],
+  [
+    {cap:'B1 index #treatments', src:'index.html', hash:'treatments'},
+    {cap:'B2 index #stylists', src:'index.html', hash:'stylists'},
+    {cap:'B3 index #price', src:'index.html', hash:'price'},
+    {cap:'B4 index #visit', src:'index.html', hash:'visit'}
+  ],
+  [
+    {cap:'C1 director top', src:'director.html'},
+    {cap:'C2 director #principle', src:'director.html', hash:'principle'},
+    {cap:'C3 director #story', src:'director.html', hash:'story'},
+    {cap:'C4 director #listen', src:'director.html', hash:'listen'}
+  ],
+  [
+    {cap:'D1 director quote', src:'director.html', quote:1},
+    {cap:'D2 director #promise', src:'director.html', hash:'promise'},
+    {cap:'D3 treatments #down-perm', src:'treatments.html#down-perm', hash:'down-perm', off:44},
+    {cap:'D4 treatments #layered-cut', src:'treatments.html#layered-cut', hash:'layered-cut', off:44}
+  ],
+  [
+    {cap:'E1 treatments #jelly-perm', src:'treatments.html#jelly-perm', hash:'jelly-perm', off:44},
+    {cap:'E2 treatments #setting-perm', src:'treatments.html#setting-perm', hash:'setting-perm', off:44},
+    {cap:'E3 treatments #as-perm', src:'treatments.html#as-perm', hash:'as-perm', off:44},
+    {cap:'E4 treatments #gray-cover', src:'treatments.html#gray-cover', hash:'gray-cover', off:44}
+  ]
+];
+var rowIdx = parseInt(new URLSearchParams(location.search).get('row') || '0', 10);
+var row = document.getElementById('row');
+var cfg = ROWS[rowIdx] || ROWS[0];
+cfg.forEach(function(c){
+  var col = document.createElement('div'); col.className = 'col';
+  var p = document.createElement('p'); p.className = 'cap'; p.textContent = c.cap;
+  var f = document.createElement('iframe');
+  f.title = c.cap;
+  f.src = c.src;
+  if(c.slide !== undefined) f.dataset.slide = c.slide;
+  if(c.hash) f.dataset.hash = c.hash;
+  if(c.off) f.dataset.off = c.off;
+  if(c.quote) f.dataset.quote = '1';
+  f.addEventListener('load', function(){
+    try{
+      var d = f.contentDocument, w = f.contentWindow;
+      var tr = d.getElementById('hero-track');
+      if(tr && f.dataset.slide !== undefined){
+        tr.style.scrollBehavior = 'auto';
+        tr.scrollLeft = tr.clientWidth * parseInt(f.dataset.slide, 10);
+      }
+      var pb = d.getElementById('hero-pause');
+      if(pb && pb.getAttribute('aria-pressed') !== 'true'){ pb.click(); }
+      setTimeout(function(){
+        try{
+          if(f.dataset.hash){
+            var el = d.getElementById(f.dataset.hash);
+            if(el){
+              var off = parseInt(f.dataset.off || '56', 10);
+              w.scrollTo(0, el.getBoundingClientRect().top + w.pageYOffset - off);
+            }
           }
-        }
-        if(f.dataset.scrollq){
-          var q = d.querySelector('.ed-quote');
-          if(q) w.scrollTo(0, q.getBoundingClientRect().top + w.pageYOffset - 20);
-        }
-      }catch(e){}
-    });
+          if(f.dataset.quote){
+            var q = d.querySelector('.ed-quote');
+            if(q) w.scrollTo(0, q.getBoundingClientRect().top + w.pageYOffset - 12);
+          }
+        }catch(e){}
+      }, 250);
+    }catch(e){}
   });
+  col.appendChild(p); col.appendChild(f); row.appendChild(col);
+});
 </script>
 </body>
 </html>

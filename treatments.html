@@ -952,7 +952,17 @@ button{font:inherit}
   });
   function fromHash(){
     var h = (location.hash || '').replace('#','');
-    if(h && ids.indexOf(h) !== -1) activate(h, {center:true});
+    if(h && ids.indexOf(h) !== -1){
+      activate(h, {center:true});
+      setTimeout(function(){
+        var el = document.getElementById(h);
+        if(!el) return;
+        var hd = document.querySelector('.site-header'), bar = document.querySelector('.tabbar');
+        var off = (hd ? hd.offsetHeight : 58) + (bar ? bar.offsetHeight : 48) + 6;
+        var y = el.getBoundingClientRect().top + window.pageYOffset - off;
+        window.scrollTo({top: Math.max(0, y), behavior: 'auto'});
+      }, 30);
+    }
     else activate(DEFAULT_ID, {});
   }
   window.addEventListener('hashchange', fromHash);
