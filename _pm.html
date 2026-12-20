@@ -55,12 +55,18 @@ var ROWS = [
 var rowIdx = parseInt(new URLSearchParams(location.search).get('row') || '0', 10);
 var row = document.getElementById('row');
 var cfg = ROWS[rowIdx] || ROWS[0];
+function bust(src){
+  var i = src.indexOf('#');
+  var base = i >= 0 ? src.slice(0, i) : src;
+  var hash = i >= 0 ? src.slice(i) : '';
+  return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'cb=' + Date.now() + hash;
+}
 cfg.forEach(function(c){
   var col = document.createElement('div'); col.className = 'col';
   var p = document.createElement('p'); p.className = 'cap'; p.textContent = c.cap;
   var f = document.createElement('iframe');
   f.title = c.cap;
-  f.src = c.src;
+  f.src = bust(c.src);
   if(c.slide !== undefined) f.dataset.slide = c.slide;
   if(c.hash) f.dataset.hash = c.hash;
   if(c.off) f.dataset.off = c.off;
