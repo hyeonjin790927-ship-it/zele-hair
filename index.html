@@ -157,7 +157,7 @@
     {
       "@type": "Question",
       "name": "문정역에서 걸어서 얼마나 걸리나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "문정역 2번 출구에서 약 584m, 도보 8분입니다. 문정고등학교 후문 쪽 1층이고 매장 앞에 바로 주차할 수 있습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "문정역 2번 출구에서 약 584m, 도보 8분입니다. 2번 출구에서 송파대로20길·문정로 남쪽으로 걸어오시면 문정고등학교 후문 쪽 1층이고 매장 앞에 바로 주차할 수 있습니다. 버스로 오시면 문덕초·문정고 정류장에서 내려 문정고등학교 남쪽 골목으로 들어오시면 됩니다." }
     },
     {
       "@type": "Question",
@@ -438,7 +438,7 @@ button{font:inherit}
 
 /* Visit */
 .visit{background:var(--ivory)}
-.visit-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,48px);align-items:stretch}
+.visit-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,48px);align-items:start}
 .visit-info{background:var(--white);border:1px solid var(--line-soft);border-radius:20px;padding:clamp(24px,3vw,36px)}
 .visit-info h3{font-family:var(--serif);font-size:1.9rem;font-weight:600;letter-spacing:.04em;color:var(--ink)}
 .visit-info h3 span{font-family:'Noto Serif KR',serif;font-size:1rem;color:var(--muted);margin-left:6px;letter-spacing:0}
@@ -449,8 +449,13 @@ button{font:inherit}
 .nap .sub{display:block;font-size:.83rem;color:var(--muted);margin-top:3px}
 .nap a{font-weight:700;font-size:1.06rem;text-decoration:underline;text-underline-offset:3px}
 .visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.map-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--line-soft);background:#ded6c8;position:relative;min-height:420px;display:flex;flex-direction:column}
-.map-wrap iframe{width:100%;flex:1;min-height:380px;border:0;filter:saturate(.82) contrast(1.02)}
+.map-stack{display:flex;flex-direction:column;gap:16px}
+.map-card{display:block;position:relative;background:var(--white);border:1px solid var(--line-soft);border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(23,19,15,.08);transition:transform .18s,box-shadow .18s}
+.map-card:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(23,19,15,.12)}
+.map-card img{display:block;width:100%;height:auto}
+.map-card .map-zoom{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:4px;background:rgba(23,19,15,.82);color:var(--ivory);font-size:.76rem;font-weight:600;letter-spacing:.02em;line-height:1.2;padding:7px 13px;border-radius:999px}
+.map-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--line-soft);background:#ded6c8;position:relative;min-height:300px;display:flex;flex-direction:column}
+.map-wrap iframe{width:100%;flex:1;min-height:260px;border:0;filter:saturate(.82) contrast(1.02)}
 .map-note{background:var(--paper);font-size:.78rem;color:var(--muted);padding:8px 14px;text-align:center}
 .map-note a{text-decoration:underline;color:var(--gold-3)}
 
@@ -505,7 +510,7 @@ button{font:inherit}
   .stylist-grid{grid-template-columns:1fr}
   .english-grid{grid-template-columns:1fr}
   .visit-grid{grid-template-columns:1fr}
-  .map-wrap{min-height:340px}
+  .map-wrap{min-height:280px}
   .footer-grid{grid-template-columns:1fr;gap:18px}
   .mobile-cta{display:grid}
   body{padding-bottom:78px}
@@ -851,7 +856,7 @@ button{font:inherit}
         </div>
         <div>
           <dt>From station</dt>
-          <dd>About 8 minutes on foot (584m) from Munjeong Station Exit 2</dd>
+          <dd>About 8 minutes on foot (584m) from Munjeong Station Exit 2 · Bus: Mundeok Elementary · Munjeong High School stop, then walk down the south alley of Munjeong High School</dd>
         </div>
         <div>
           <dt>Parking</dt>
@@ -884,7 +889,7 @@ button{font:inherit}
         </li>
         <li>
           <strong>How do I get there from Munjeong Station?</strong>
-          <p>About 8 minutes on foot (584m) from Exit 2. The salon is on the 1st floor near the back gate of Munjeong High School.</p>
+          <p>About 8 minutes on foot (584m) from Exit 2. The salon is on the 1st floor near the back gate of Munjeong High School. By bus, get off at the Mundeok Elementary · Munjeong High School stop and walk down the alley on the south side of the school.</p>
         </li>
         <li>
           <strong>How can I book an appointment?</strong>
@@ -906,7 +911,7 @@ button{font:inherit}
     <div class="faq-list">
       <details class="faq-item reveal">
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>문정역에서 걸어서 얼마나 걸리나요?</span></summary>
-        <p class="faq-a">문정역 2번 출구에서 약 584m, 도보 8분입니다. 문정고등학교 후문 쪽 1층이고 매장 앞에 바로 주차할 수 있습니다.</p>
+        <p class="faq-a">문정역 2번 출구에서 약 584m, 도보 8분입니다. 2번 출구에서 송파대로20길·문정로 남쪽으로 걸어오시면 문정고등학교 후문 쪽 1층이고 매장 앞에 바로 주차할 수 있습니다. 버스로 오시면 문덕초·문정고 정류장에서 내려 문정고등학교 남쪽 골목으로 들어오시면 됩니다.</p>
       </details>
       <details class="faq-item reveal">
         <summary><span class="faq-q" aria-hidden="true">Q</span><span>주차가 되나요?</span></summary>
@@ -957,7 +962,19 @@ button{font:inherit}
         <dl class="nap">
           <div>
             <dt>주소</dt>
-            <dd>서울 송파구 송이로36길 62-19 1층<span class="sub">문정고 후문 · 문정역 2번 출구 도보 8분 584m · 매장 앞 무료 주차</span></dd>
+            <dd>서울 송파구 송이로36길 62-19 1층<span class="sub">문정동 89 · 문정고등학교 후문 · 매장 앞 무료 주차</span></dd>
+          </div>
+          <div>
+            <dt>지하철</dt>
+            <dd>8호선 문정역 2번 출구<span class="sub">도보 약 8분(584m) · 2번 출구에서 송파대로20길·문정로 남쪽으로 걸어 문정고 아래</span></dd>
+          </div>
+          <div>
+            <dt>버스</dt>
+            <dd>문덕초·문정고 정류장<span class="sub">하차 후 문정고등학교 남쪽 골목으로 도보 이동</span></dd>
+          </div>
+          <div>
+            <dt>주차</dt>
+            <dd>매장 앞 무료 주차<span class="sub">1층 매장 · 문정고 후문 쪽</span></dd>
           </div>
           <div>
             <dt>전화</dt>
@@ -978,9 +995,15 @@ button{font:inherit}
           <a class="btn btn-outline-dark" href="https://www.google.com/maps/search/?api=1&amp;query=37.484283,127.126665" target="_blank" rel="noopener">구글 지도</a>
         </div>
       </div>
-      <div class="map-wrap reveal">
-        <iframe title="젤르헤어 위치 지도 — 서울 송파구 송이로36길 62-19" src="https://www.openstreetmap.org/export/embed.html?bbox=127.1241%2C37.4825%2C127.1292%2C37.4861&amp;layer=mapnik&amp;marker=37.484283%2C127.126665" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <p class="map-note">지도가 표시되지 않으면 <a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">네이버 플레이스</a>에서 확인하세요.</p>
+      <div class="map-stack reveal">
+        <a class="map-card" href="assets/visit-map-card.png" target="_blank" rel="noopener" aria-label="젤르헤어 오시는 길 약도 크게 보기">
+          <img src="assets/visit-map-card.png" width="1000" height="1080" loading="lazy" decoding="async" alt="젤르헤어 오시는 길 약도 — 8호선 문정역 2번 출구에서 송파대로20길·문정로 남쪽을 지나 문정고등학교 아래 1층 젤르헤어까지 가는 도보 길 안내, 버스 문덕초·문정고 정류장, 주소 서울 송파구 송이로36길 62-19 1층">
+          <span class="map-zoom" aria-hidden="true">약도 크게 보기 ↗</span>
+        </a>
+        <div class="map-wrap">
+          <iframe title="젤르헤어 위치 지도 — 서울 송파구 송이로36길 62-19" src="https://www.openstreetmap.org/export/embed.html?bbox=127.1241%2C37.4825%2C127.1292%2C37.4861&amp;layer=mapnik&amp;marker=37.484283%2C127.126665" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <p class="map-note">지도가 표시되지 않으면 <a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">네이버 플레이스</a>에서 확인하세요.</p>
+        </div>
       </div>
     </div>
   </div>
