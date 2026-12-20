@@ -23,7 +23,7 @@ var row = document.getElementById('row');
 cells.forEach(function(c, i){
   var col = document.createElement('div'); col.className = 'col';
   var p = document.createElement('p'); p.className = 'cap'; p.textContent = c.cap;
-  var f = document.createElement('iframe'); f.title = c.cap;
+  var f = document.createElement('iframe'); f.title = c.cap; f.setAttribute('aria-hidden','true'); f.tabIndex=-1;
   f.addEventListener('load', function(){
     setTimeout(function(){
       try{
