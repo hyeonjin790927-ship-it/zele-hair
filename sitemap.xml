@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hyeonjin790927-ship-it.github.io/zele-hair/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,6 +13,10 @@
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/interior.jpg</image:loc>
       <image:title>젤르헤어 매장 내부</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/gallery-seethrough-asperm.jpg</image:loc>
+      <image:title>시스루 애즈펌 · 투블럭 커트 + 볼륨펌 (현 실장)</image:title>
     </image:image>
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/gallery-secret-twotone.jpg</image:loc>
