@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모바일 미리보기 (임시 — 검증 후 삭제)</title>
+<style>
+  html,body{margin:0;padding:0;background:#d9d9d9;font-family:sans-serif}
+  .row{display:flex;gap:12px;padding:10px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;flex:0 0 auto}
+  .cap{width:390px;font-size:12px;margin:0 0 4px;color:#111}
+  iframe{width:390px;height:844px;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="row" id="row"></div>
+<script>
+var ROWS = [
+  [
+    {cap:'A1 index hero slide1 (원장님 · 맨즈펌의 선두주자)', src:'index.html', slide:0},
+    {cap:'A2 index hero slide2 (다운펌 + 모류교정 · 배지)', src:'index.html', slide:1},
+    {cap:'B1 director cover (맨즈펌의 선두주자)', src:'director.html'},
+    {cap:'B2 director 01 진정성', src:'director.html', hash:'authenticity'}
+  ],
+  [
+    {cap:'B3 director 02 따뜻함 (고객의 말을 잘 듣는 것이 기술)', src:'director.html', hash:'warmth'},
+    {cap:'B4 director 03 전문성', src:'director.html', hash:'expertise'},
+    {cap:'B5 director 03 전문성 (아래 이어서)', src:'director.html', hash:'expertise', off:-560},
+    {cap:'B6 director quote (딥 네이비 인용 블록)', src:'director.html', quote:1}
+  ],
+  [
+    {cap:'B7 director 04 약속', src:'director.html', hash:'promise'},
+    {cap:'B8 director 04 약속 (아래 이어서)', src:'director.html', hash:'promise', off:-560},
+    {cap:'C1 index #stylists (원장 사진 alt 정리 확인)', src:'index.html', hash:'stylists'},
+    {cap:'C2 treatments #down-perm (원장 소개 링크 확인)', src:'treatments.html', hash:'down-perm', off:120}
+  ]
+];
+var rowIdx = parseInt(new URLSearchParams(location.search).get('row') || '0', 10);
+var row = document.getElementById('row');
+var cfg = ROWS[rowIdx] || ROWS[0];
+function bust(src){
+  var i = src.indexOf('#');
+  var base = i >= 0 ? src.slice(0, i) : src;
+  var hash = i >= 0 ? src.slice(i) : '';
+  return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'cb=' + Date.now() + hash;
+}
+cfg.forEach(function(c){
+  var col = document.createElement('div'); col.className = 'col';
+  var p = document.createElement('p'); p.className = 'cap'; p.textContent = c.cap;
+  var f = document.createElement('iframe'); f.title = c.cap; f.src = bust(c.src);
+  if(c.slide !== undefined) f.dataset.slide = c.slide;
+  if(c.hash) f.dataset.hash = c.hash;
+  if(c.off) f.dataset.off = c.off;
+  if(c.quote) f.dataset.quote = '1';
+  f.addEventListener('load', function(){
+    try{
+      var d = f.contentDocument, w = f.contentWindow;
+      var tr = d.getElementById('hero-track');
+      if(tr && f.dataset.slide !== undefined){
+        tr.style.scrollBehavior = 'auto';
+        tr.scrollLeft = tr.clientWidth * parseInt(f.dataset.slide, 10);
+      }
+      var pb = d.getElementById('hero-pause');
+      if(pb && pb.getAttribute('aria-pressed') !== 'true'){ pb.click(); }
+      setTimeout(function(){
+        try{
+          if(f.dataset.hash){
+            var el = d.getElementById(f.dataset.hash);
+            if(el){
+              var delta = parseInt(f.dataset.off || '0', 10);
+              w.scrollTo(0, el.getBoundingClientRect().top + w.pageYOffset - 56 + delta);
+            }
+          }
+          if(f.dataset.quote){
+            var q = d.querySelector('.ed-quote');
+            if(q) w.scrollTo(0, q.getBoundingClientRect().top + w.pageYOffset - 12);
+          }
+        }catch(e){}
+      }, 250);
+    }catch(e){}
+  });
+  col.appendChild(p); col.appendChild(f); row.appendChild(col);
+});
+</script>
+</body>
+</html>
