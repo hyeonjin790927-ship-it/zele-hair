@@ -10,6 +10,9 @@ if (p.get('h')) f.style.height = parseInt(p.get('h'), 10) + 'px';
 f.addEventListener('load', function(){
   try {
     var d = f.contentDocument, w = f.contentWindow;
+    var s = d.createElement('style');
+    s.textContent = 'html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}';
+    (d.head || d.documentElement).appendChild(s);
     var el = d.querySelector(p.get('sel') || '.lf-steps');
     if (el) {
       var top = el.getBoundingClientRect().top + w.scrollY - parseInt(p.get('pad') || '12', 10);
