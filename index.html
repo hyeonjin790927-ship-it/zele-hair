@@ -569,8 +569,8 @@ button{font:inherit}
 .hb-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:560px;margin:0 auto;text-align:center}
 .hb-logo{--w:clamp(124px,33vw,150px);position:relative;display:block;width:var(--w);height:calc(var(--w)*.7296);margin:0 auto 10px;filter:drop-shadow(0 6px 16px rgba(4,8,32,.5)) drop-shadow(0 0 14px rgba(180,205,255,.28))}
 .hb-logo img{position:absolute;inset:0;display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
-.hb-logo .hb-logo-lid{transform-origin:75.43% 38.15%;opacity:0;will-change:transform,opacity;animation:hbBlink 4.8s ease-in-out infinite}
-@keyframes hbBlink{0%,61%,100%{transform:scaleY(0);opacity:0}64%{transform:scaleY(.55);opacity:.9}66.5%{transform:scaleY(1);opacity:1}69%{transform:scaleY(.6);opacity:.9}72%{transform:scaleY(0);opacity:0}}
+.hb-logo .hb-logo-lid{transform-origin:75.43% 38.15%;opacity:0;will-change:transform,opacity;animation:hbBlink 5s ease-in-out infinite}
+@keyframes hbBlink{0%,50%,100%{transform:scaleY(0);opacity:0}54%{transform:scaleY(1);opacity:1}58%{transform:scaleY(0);opacity:0}63%{transform:scaleY(1);opacity:1}67%{transform:scaleY(0);opacity:0}}
 .hb-bubbles{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:end;gap:12px 10px;padding:0 2px}
 .hb-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 19px 0 14px;border-radius:999px;font-size:clamp(.86rem,3.75vw,1rem);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 20px rgba(4,9,40,.38);will-change:transform}
 .hb-b .hb-emo{font-size:1.06em;line-height:1;transform:translateY(-.5px)}
