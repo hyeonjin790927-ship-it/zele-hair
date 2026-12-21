@@ -3,9 +3,9 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hyeonjin790927-ship-it.github.io/zele-hair/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <priority>1.0</priority><image:image><image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/style-anje-partperm.jpg</image:loc><image:title>애즈펌·가르마펌 · 가르마가 살아나는 볼륨 남자 머리</image:title></image:image>
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/hero-layered-cut.jpg</image:loc>
       <image:title>젤르헤어 레이어드컷</image:title>
