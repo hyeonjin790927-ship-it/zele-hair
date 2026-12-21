@@ -4,7 +4,9 @@
 <body>
 <iframe id="f"></iframe>
 <script>
-var m = location.search.match(/u=([^&]+)/);
-document.getElementById('f').src = m ? decodeURIComponent(m[1]) : 'treatments.html%23leaf-perm';
+var p = new URLSearchParams(location.search);
+var f = document.getElementById('f');
+if (p.get('h')) f.style.height = parseInt(p.get('h'),10) + 'px';
+f.src = p.get('u') ? decodeURIComponent(p.get('u')) : 'treatments.html#leaf-perm';
 </script>
 </body></html>
