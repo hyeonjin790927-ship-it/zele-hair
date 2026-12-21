@@ -336,9 +336,10 @@ button{font:inherit}
 .hs-main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
 .hs-more{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:.8rem;font-weight:700;padding-bottom:2px;border-bottom:1px solid currentColor;opacity:.85}
 
-.hslide-t2{background:radial-gradient(90% 60% at 50% 8%,#ffffff 0%,transparent 60%),linear-gradient(180deg,#e9edfb 0%,#d3dbf6 100%);color:#1f2a56}
-.hslide-t2 .hs-name{color:#1f2a56}
-.hslide-t2 .hs-more{color:#34448c}
+.hslide-t2{background:radial-gradient(90% 60% at 50% 8%,#ffffff 0%,transparent 60%),linear-gradient(180deg,#eef4ff 0%,#f8faff 100%);color:#1f2a56}
+.hslide-t2 .hs-name{color:#1d4ed8}
+.hslide-t2 .hs-more{color:#1d4ed8}
+.hslide-t2 .hs-badge{color:#33408f;border-color:rgba(74,92,201,.22)}
 .hslide-t3{background:radial-gradient(90% 60% at 50% 8%,#ffffff 0%,transparent 60%),linear-gradient(180deg,#fdf0ee 0%,#f5d9dd 100%);color:#6a2c3c}
 .hslide-t3 .hs-name{color:#6a2c3c}
 .hslide-t3 .hs-more{color:#a85068}
@@ -529,21 +530,15 @@ button{font:inherit}
 }
 
 
-/* slide 2 — 드롭컷 배너 v2: 배경 그라데이션+모델이 슬라이드를 전체 채움, 문구·CTA는 HTML로 1회만 */
-.hslide-banner{display:block;padding:0;background:linear-gradient(180deg,#eef3f9 0%,#e2e9f2 100%);color:#0f172a}
-.hb-bg{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:100% 100%;pointer-events:none}
-.hb-inner{position:relative;z-index:2;padding:20px 18px 0;max-width:272px}
-.hb-badge{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(74,92,201,.24);color:#33408f;font-size:.72rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 12px rgba(30,40,90,.08)}
-.hb-name{margin:10px 0 0;font-family:'Noto Sans KR',var(--sans);font-weight:900;font-size:clamp(2.45rem,11.2vw,3.5rem);line-height:1.04;letter-spacing:-.05em;color:#1d4ed8}
-.hb-desc{margin:9px 0 0;font-size:.88rem;font-weight:700;line-height:1.48;color:#1f2937;letter-spacing:-.03em;word-break:keep-all;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.hb-cta{position:absolute;left:18px;bottom:74px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:#0f172a;color:#fff;font-size:.82rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 10px 22px rgba(15,23,42,.25)}
+/* slide 2 — 드롭컷: 리프펌(슬라이드 3)과 같은 둥근 카드 레이아웃(배지 → 제목 → 강조 설명 → 사진 카드 → CTA) */
+.hs-desc.hs-desc-drop{margin-top:10px;font-size:clamp(1.02rem,4.5vw,1.16rem);font-weight:600;line-height:1.55;letter-spacing:-.03em;color:#1f2a56;opacity:1;max-width:24em;word-break:keep-all}
+.hs-desc-drop strong{color:#1d4ed8;font-weight:800}
+.hs-main.hs-photo.hs-photo-drop{background:rgba(255,255,255,.6);box-shadow:0 16px 34px rgba(29,78,216,.16)}
+.hs-main.hs-photo.hs-photo-drop img{object-position:50% 15%}
+.hs-drop-cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:11px 20px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:.86rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 10px 22px rgba(29,78,216,.26)}
 @media (min-width:760px){
-  .hb-bg{left:auto;right:0;width:62%;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%);mask-image:linear-gradient(90deg,transparent 0%,#000 20%)}
-  .hb-inner{padding:44px 56px 0;max-width:560px}
-  .hb-badge{height:34px;padding:0 16px;font-size:.82rem}
-  .hb-name{margin-top:14px;font-size:3.6rem}
-  .hb-desc{margin-top:12px;font-size:1.02rem;max-width:28em}
-  .hb-cta{left:56px;bottom:92px;padding:12px 22px;font-size:.9rem}
+  .hs-desc.hs-desc-drop{margin-top:12px;font-size:1.12rem}
+  .hs-drop-cta{margin-top:18px;padding:12px 24px;font-size:.94rem}
 }
 
 </style>
@@ -624,15 +619,17 @@ button{font:inherit}
       </div>
     </a>
 
-    <!-- 2 · 드롭컷 (배경 그라데이션·모델 전체 채움 + HTML 텍스트/CTA) -->
-    <a class="hslide hslide-treat hslide-t2 hslide-banner" href="treatments.html#drop-cut" data-hero-slide data-title="드롭컷" aria-label="드롭컷 — 맨즈 숏컷 · M자 커버 시그니처. 모류교정으로 M자는 감쪽같이, 옆·백다운펌으로 핏은 반듯하게. 시술 상세·원리 보기">
-      <img class="hb-bg" src="assets/hero-dropcut-v2.jpg" width="895" height="1120" alt="젤르헤어 드롭컷 — 모류교정으로 M자는 감쪽같이, 옆·백다운펌으로 핏은 반듯하게" fetchpriority="high" decoding="async">
-      <div class="hb-inner">
-        <span class="hb-badge">맨즈 숏컷 · M자 커버 시그니처</span>
-        <h2 class="hb-name">드롭컷</h2>
-        <p class="hb-desc">모류교정으로 M자는 감쪽같이,<br>옆·백다운펌으로 핏은 반듯하게</p>
+    <!-- 2 · 드롭컷 (리프펌과 같은 둥근 카드 레이아웃: 배지 → 제목 → 강조 설명 → 사진 카드 → CTA) -->
+    <a class="hslide hslide-treat hslide-t2" href="treatments.html#drop-cut" data-hero-slide data-title="드롭컷" aria-label="드롭컷 — 맨즈 숏컷 · M자 커버 시그니처. 모류교정으로 M자는 감쪽같이, 옆·백다운펌으로 핏은 반듯하게. 시술 상세·원리 보기">
+      <div class="hs-inner">
+        <span class="hs-badge">맨즈 숏컷 · M자 커버 시그니처</span>
+        <h2 class="hs-name">드롭컷</h2>
+        <p class="hs-desc hs-desc-drop"><strong>모류교정</strong>으로 <strong>M자</strong>는 감쪽같이,<br><strong>옆·백다운펌</strong>으로 핏은 반듯하게</p>
+        <figure class="hs-main hs-photo hs-photo-drop">
+          <img src="assets/style-dropcut-1.jpg" width="704" height="841" alt="드롭컷 완성 정면 — 자연스럽게 떨어진 앞머리와 둥근 옆 라인" decoding="async">
+        </figure>
+        <span class="hs-drop-cta">드롭컷 상세 · 원리 보기 <b aria-hidden="true">→</b></span>
       </div>
-      <span class="hb-cta">드롭컷 상세 · 원리 보기 <b aria-hidden="true">→</b></span>
     </a>
 
     <!-- 3 · 리프펌 -->
