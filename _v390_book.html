@@ -8,5 +8,17 @@ var p = new URLSearchParams(location.search);
 var f = document.getElementById('f');
 if (p.get('h')) f.style.height = parseInt(p.get('h'), 10) + 'px';
 f.src = p.get('u') ? decodeURIComponent(p.get('u')) : 'index.html?v=bookingmotion';
+f.addEventListener('load', function(){
+  if (!p.get('lid')) return;
+  setTimeout(function(){
+    var d = f.contentDocument;
+    var pause = d.getElementById('hero-pause');
+    if (pause && pause.getAttribute('aria-pressed') !== 'true') pause.click();
+    d.getElementById('hero-next').click();
+    var st = d.createElement('style');
+    st.textContent = '.hb-logo-lid{animation:none!important;transform:scaleY(1)!important;opacity:1!important}';
+    d.head.appendChild(st);
+  }, 400);
+});
 </script>
 </body></html>
