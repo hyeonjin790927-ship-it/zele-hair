@@ -546,29 +546,53 @@ button{font:inherit}
 .hslide-t3 .hs-main.hs-photo.hs-photo-leaf{background:rgba(255,255,255,.6);box-shadow:0 16px 34px rgba(139,34,61,.16)}
 .hs-drop-cta.hs-drop-cta-leaf{background:#8b223d;box-shadow:0 10px 22px rgba(139,34,61,.26)}
 
-/* slide 2 — 바로예약 배너 (리팅성형외과 바로예약 IMG_6747 구성 · 젤르헤어 딥네이비~로열블루 톤) */
-.hslide-book{display:flex;align-items:center;justify-content:center;padding-top:26px;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));background:radial-gradient(62% 42% at 50% 48%,rgba(96,140,255,.30),transparent 72%),radial-gradient(72% 46% at 90% 4%,rgba(124,150,255,.22),transparent 62%),radial-gradient(64% 48% at 6% 96%,rgba(68,108,230,.24),transparent 66%),linear-gradient(162deg,#131b3a 0%,#1e2d6b 52%,#263c8a 100%);color:#fff;overflow:hidden}
+/* slide 2 — 바로예약 배너 (리팅성형외과 바로예약 IMG_6747 구성 · 젤르헤어 딥네이비~로열블루 톤)
+   2026-12-21: 컬러 체인지 모션 — 딥네이비 ↔ 로열 블루 ↔ 바이올렛·라벤더 ↔ 오로라 민트/시안 (CSS/GPU 가속, 영상 파일 없음) */
+.hslide-book{display:flex;align-items:center;justify-content:center;padding-top:26px;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));background:#0a1232;color:#fff;overflow:hidden;isolation:isolate}
+.hb-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hb-bg::before{content:"";position:absolute;inset:-30%;background:linear-gradient(158deg,#070d26 0%,#0d1843 20%,#1836b8 40%,#452cc0 56%,#7455df 68%,#9a82f0 76%,#1c8ba3 92%,#07203b 100%);transform:translate3d(-12%,-10%,0) rotate(-2deg) scale(1.12);animation:color-shift 9s ease-in-out infinite;will-change:transform}
+@keyframes color-shift{
+  0%,100%{transform:translate3d(-12%,-10%,0) rotate(-2deg) scale(1.12)}
+  20%{transform:translate3d(2%,-12%,0) rotate(1deg) scale(1.2)}
+  40%{transform:translate3d(14%,0%,0) rotate(4deg) scale(1.14)}
+  60%{transform:translate3d(4%,14%,0) rotate(-2deg) scale(1.22)}
+  80%{transform:translate3d(-14%,4%,0) rotate(2deg) scale(1.16)}
+}
+.hb-aurora{position:absolute;display:block;height:0;border-radius:50%;pointer-events:none;will-change:transform}
+.hb-au1{left:-24%;top:-14%;width:86%;padding-bottom:86%;background:radial-gradient(circle at 50% 50%,rgba(66,110,255,.95) 0%,rgba(58,92,244,.55) 34%,rgba(58,92,244,0) 70%);animation:hbAuroraA 9s ease-in-out infinite}
+.hb-au2{right:-26%;top:6%;width:82%;padding-bottom:82%;background:radial-gradient(circle at 50% 50%,rgba(167,139,250,.9) 0%,rgba(139,92,246,.5) 36%,rgba(139,92,246,0) 70%);animation:hbAuroraB 10s ease-in-out infinite}
+.hb-au3{left:2%;bottom:-30%;width:96%;padding-bottom:96%;background:radial-gradient(circle at 50% 50%,rgba(64,224,208,.62) 0%,rgba(56,189,248,.4) 38%,rgba(56,189,248,0) 72%);animation:hbAuroraC 8.4s ease-in-out infinite}
+@keyframes hbAuroraA{0%,100%{transform:translate3d(-6%,-4%,0) scale(1)}33%{transform:translate3d(40%,10%,0) scale(1.16)}66%{transform:translate3d(16%,38%,0) scale(1.05)}}
+@keyframes hbAuroraB{0%,100%{transform:translate3d(4%,-6%,0) scale(1.04)}33%{transform:translate3d(-38%,10%,0) scale(1.18)}66%{transform:translate3d(-20%,40%,0) scale(1)}}
+@keyframes hbAuroraC{0%,100%{transform:translate3d(-8%,2%,0) scale(1.02)}33%{transform:translate3d(18%,-38%,0) scale(1.16)}66%{transform:translate3d(-4%,-10%,0) scale(1.08)}}
+.hb-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(64% 46% at 50% 50%,rgba(5,9,32,.5) 0%,rgba(5,9,32,.22) 58%,rgba(5,9,32,0) 82%),linear-gradient(180deg,rgba(5,9,32,.28) 0%,transparent 28%,transparent 72%,rgba(5,9,32,.32) 100%)}
 .hb-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:560px;margin:0 auto;text-align:center}
 .hb-bubbles{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:end;gap:12px 10px;padding:0 2px}
-.hb-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 19px 0 14px;border-radius:999px;font-size:clamp(.86rem,3.75vw,1rem);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 20px rgba(4,9,40,.38)}
+.hb-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 19px 0 14px;border-radius:999px;font-size:clamp(.86rem,3.75vw,1rem);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 20px rgba(4,9,40,.38);will-change:transform}
 .hb-b .hb-emo{font-size:1.06em;line-height:1;transform:translateY(-.5px)}
 .hb-b .hb-tail{position:absolute;left:26px;bottom:-9px;width:24px;height:14px;fill:var(--hb-tail);filter:drop-shadow(0 3px 3px rgba(4,9,40,.25));pointer-events:none}
-.hb-b1{grid-column:1;grid-row:1;transform:translateY(6px);--hb-tail:#93bcff;background:linear-gradient(135deg,#dfefff 0%,#b3d3ff 55%,#93bcff 100%);color:#16244f}
-.hb-b2{grid-column:2;grid-row:1;--hb-tail:#d2adff;background:linear-gradient(135deg,#fae9ff 0%,#e6c8ff 55%,#d2adff 100%);color:#2b1c5e}
-.hb-b3{grid-column:1/3;grid-row:2;justify-self:center;transform:translateX(clamp(6px,4.2vw,26px));--hb-tail:#b6c3ff;background:linear-gradient(135deg,#f6f8ff 0%,#dbe2ff 55%,#b6c3ff 100%);color:#16244f}
-.hb-sub{margin-top:30px;font-size:clamp(.92rem,3.8vw,1.08rem);font-weight:700;line-height:1.45;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 10px rgba(5,10,40,.4)}
-.hb-sub .hb-hl{color:#ffe79b}
-.hb-title{margin-top:6px;font-family:'Noto Sans KR',var(--sans);font-weight:800;font-size:clamp(3.35rem,16.4vw,5.2rem);line-height:1.05;letter-spacing:-.045em;color:#fff;text-shadow:0 8px 26px rgba(5,10,45,.5)}
-.hb-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:24px;height:60px;padding:0 32px;border-radius:16px;background:linear-gradient(180deg,#a5e0ff 0%,#78b9ff 46%,#7e86f6 100%);color:#0f1842;font-size:clamp(1.04rem,4.5vw,1.22rem);font-weight:800;letter-spacing:-.025em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(30,40,120,.18),0 14px 28px rgba(4,9,40,.46);transition:transform .18s ease,box-shadow .18s ease}
+.hb-b1{grid-column:1;grid-row:1;top:6px;--hb-tail:#93bcff;background:linear-gradient(135deg,#dfefff 0%,#b3d3ff 55%,#93bcff 100%);color:#16244f;animation:hbFloat1 4.4s ease-in-out infinite}
+.hb-b2{grid-column:2;grid-row:1;--hb-tail:#d2adff;background:linear-gradient(135deg,#fae9ff 0%,#e6c8ff 55%,#d2adff 100%);color:#2b1c5e;animation:hbFloat2 5.2s ease-in-out infinite;animation-delay:-1.4s}
+.hb-b3{grid-column:1/3;grid-row:2;justify-self:center;left:clamp(6px,4.2vw,26px);--hb-tail:#b6c3ff;background:linear-gradient(135deg,#f6f8ff 0%,#dbe2ff 55%,#b6c3ff 100%);color:#16244f;animation:hbFloat3 6s ease-in-out infinite;animation-delay:-2.6s}
+@keyframes hbFloat1{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-6px,0) rotate(-.8deg)}}
+@keyframes hbFloat2{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-8px,0) rotate(.9deg)}}
+@keyframes hbFloat3{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+.hb-sub{margin-top:30px;font-size:clamp(.92rem,3.8vw,1.08rem);font-weight:700;line-height:1.45;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 12px rgba(4,8,34,.65),0 1px 2px rgba(4,8,34,.5)}
+.hb-sub .hb-hl{color:#ffe79b;text-shadow:0 2px 12px rgba(4,8,34,.6)}
+.hb-title{margin-top:6px;font-family:'Noto Sans KR',var(--sans);font-weight:800;font-size:clamp(3.35rem,16.4vw,5.2rem);line-height:1.05;letter-spacing:-.045em;color:#fff;text-shadow:0 4px 18px rgba(4,8,34,.62),0 10px 30px rgba(4,8,34,.5)}
+.hb-cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;margin-top:24px;height:60px;padding:0 32px;border-radius:16px;background:linear-gradient(180deg,#a5e0ff 0%,#78b9ff 46%,#7e86f6 100%);color:#0f1842;font-size:clamp(1.04rem,4.5vw,1.22rem);font-weight:800;letter-spacing:-.025em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(30,40,120,.18),0 14px 28px rgba(4,9,40,.46);transition:transform .18s ease,box-shadow .18s ease}
+.hb-cta::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(112deg,transparent 0%,transparent 34%,rgba(255,255,255,.5) 45%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.5) 55%,transparent 66%,transparent 100%);background-size:230% 100%;background-repeat:no-repeat;background-position:135% 0;pointer-events:none;animation:hbShimmer 2.8s ease-in-out infinite}
+@keyframes hbShimmer{0%,12%{background-position:135% 0}58%,100%{background-position:-35% 0}}
 .hb-cta:hover,.hb-cta:focus-visible{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(30,40,120,.18),0 18px 32px rgba(4,9,40,.5)}
-.hb-cta .hb-cursor{position:absolute;right:-14px;bottom:-14px;width:46px;height:46px;filter:drop-shadow(0 4px 5px rgba(4,9,35,.5));pointer-events:none}
+.hb-cta .hb-cursor{position:absolute;right:-14px;bottom:-14px;width:46px;height:46px;filter:drop-shadow(0 4px 5px rgba(4,9,35,.5));pointer-events:none;transform-origin:12% 6%;will-change:transform;animation:hbTap 2.8s ease-in-out infinite}
+@keyframes hbTap{0%,46%,100%{transform:translate3d(0,0,0) scale(1)}52%{transform:translate3d(-3px,-3px,0) scale(.9)}58%{transform:translate3d(2px,2px,0) scale(1.04)}64%{transform:translate3d(0,0,0) scale(1)}}
 .hb-spark{position:absolute;width:18px;height:18px;background:linear-gradient(180deg,#ffffff 0%,#b9c8ff 100%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 6px rgba(180,205,255,.75));opacity:.95;pointer-events:none;animation:hbTwinkle 3.6s ease-in-out infinite}
 .hb-sp1{left:-4px;top:128px}
 .hb-sp2{right:-6px;top:64px;width:22px;height:22px;animation-delay:-1.2s}
 .hb-sp3{right:-12px;top:246px;width:21px;height:21px;animation-delay:-2.1s}
 .hb-sp4{left:-4px;top:268px;width:17px;height:17px;animation-delay:-2.9s}
 @keyframes hbTwinkle{0%,100%{opacity:.55;transform:scale(.86)}50%{opacity:1;transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.hb-spark{animation:none}}
+@media (prefers-reduced-motion:reduce){.hb-bg::before,.hb-aurora,.hb-b,.hb-cta::before,.hb-cta .hb-cursor,.hb-spark{animation:none}.hb-cta::before{opacity:0}}
 @media (min-width:760px){
   .hslide-book{padding-top:44px;padding-bottom:96px}
   .hb-bubbles{gap:14px 12px}
@@ -665,6 +689,11 @@ button{font:inherit}
 
     <!-- 2 · 바로예약 -->
     <div class="hslide hslide-book" data-hero-slide data-hero-dark data-title="바로예약" role="group" aria-roledescription="slide" aria-label="바로예약 — 전화대기 없이 클릭 한 번으로 시술까지 빠르게 예약, 원하는 시간에 예약하기">
+      <div class="hb-bg" aria-hidden="true">
+        <span class="hb-aurora hb-au1"></span>
+        <span class="hb-aurora hb-au2"></span>
+        <span class="hb-aurora hb-au3"></span>
+      </div>
       <div class="hb-inner">
         <span class="hb-spark hb-sp1" aria-hidden="true"></span>
         <span class="hb-spark hb-sp2" aria-hidden="true"></span>
