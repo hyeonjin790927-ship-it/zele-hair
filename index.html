@@ -567,6 +567,10 @@ button{font:inherit}
 @keyframes hbAuroraC{0%,100%{transform:translate3d(-8%,2%,0) scale(1.02)}33%{transform:translate3d(18%,-38%,0) scale(1.16)}66%{transform:translate3d(-4%,-10%,0) scale(1.08)}}
 .hb-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(64% 46% at 50% 50%,rgba(5,9,32,.5) 0%,rgba(5,9,32,.22) 58%,rgba(5,9,32,0) 82%),linear-gradient(180deg,rgba(5,9,32,.28) 0%,transparent 28%,transparent 72%,rgba(5,9,32,.32) 100%)}
 .hb-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:560px;margin:0 auto;text-align:center}
+.hb-logo{--w:clamp(124px,33vw,150px);position:relative;display:block;width:var(--w);height:calc(var(--w)*.7296);margin:0 auto 10px;filter:drop-shadow(0 6px 16px rgba(4,8,32,.5)) drop-shadow(0 0 14px rgba(180,205,255,.28))}
+.hb-logo img{position:absolute;inset:0;display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.hb-logo .hb-logo-eye{transform-origin:66.8% 56%;will-change:transform;animation:hbWink 4.8s ease-in-out infinite}
+@keyframes hbWink{0%,62%,88%,100%{transform:scaleY(1)}68%{transform:scaleY(.12)}74%{transform:scaleY(1)}79%{transform:scaleY(.3)}84%{transform:scaleY(1)}}
 .hb-bubbles{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:end;gap:12px 10px;padding:0 2px}
 .hb-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 19px 0 14px;border-radius:999px;font-size:clamp(.86rem,3.75vw,1rem);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 20px rgba(4,9,40,.38);will-change:transform}
 .hb-b .hb-emo{font-size:1.06em;line-height:1;transform:translateY(-.5px)}
@@ -592,9 +596,10 @@ button{font:inherit}
 .hb-sp3{right:-12px;top:246px;width:21px;height:21px;animation-delay:-2.1s}
 .hb-sp4{left:-4px;top:268px;width:17px;height:17px;animation-delay:-2.9s}
 @keyframes hbTwinkle{0%,100%{opacity:.55;transform:scale(.86)}50%{opacity:1;transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.hb-bg::before,.hb-aurora,.hb-b,.hb-cta::before,.hb-cta .hb-cursor,.hb-spark{animation:none}.hb-cta::before{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hb-bg::before,.hb-aurora,.hb-b,.hb-logo .hb-logo-eye,.hb-cta::before,.hb-cta .hb-cursor,.hb-spark{animation:none}.hb-cta::before{opacity:0}}
 @media (min-width:760px){
   .hslide-book{padding-top:44px;padding-bottom:96px}
+  .hb-logo{--w:158px;margin-bottom:14px}
   .hb-bubbles{gap:14px 12px}
   .hb-b{height:54px;padding:0 24px 0 18px}
   .hb-b .hb-tail{left:32px;bottom:-10px;width:28px;height:16px}
@@ -695,6 +700,10 @@ button{font:inherit}
         <span class="hb-aurora hb-au3"></span>
       </div>
       <div class="hb-inner">
+        <div class="hb-logo" aria-hidden="true">
+          <img class="hb-logo-base" src="assets/logo-zele-script-white.png" width="1775" height="1295" alt="" decoding="async">
+          <img class="hb-logo-eye" src="assets/logo-zele-script-eye-white.png" width="1775" height="1295" alt="" decoding="async">
+        </div>
         <span class="hb-spark hb-sp1" aria-hidden="true"></span>
         <span class="hb-spark hb-sp2" aria-hidden="true"></span>
         <span class="hb-spark hb-sp3" aria-hidden="true"></span>
