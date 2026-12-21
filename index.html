@@ -334,10 +334,6 @@ button{font:inherit}
 .hs-desc{margin-top:8px;font-size:.94rem;font-weight:500;line-height:1.55;opacity:.9;max-width:26em}
 .hs-main{margin:14px auto 0;width:min(58%,210px);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.55);box-shadow:0 14px 30px rgba(40,40,70,.14)}
 .hs-main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
-.hs-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
-.hs-ba{position:relative;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.6);box-shadow:0 10px 22px rgba(40,40,70,.12)}
-.hs-ba img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
-.hs-ba figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;text-align:center;font-family:var(--serif);font-weight:600;font-size:.92rem;letter-spacing:.02em;color:#fff;background:linear-gradient(180deg,transparent,rgba(15,15,30,.68))}
 .hs-more{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:.8rem;font-weight:700;padding-bottom:2px;border-bottom:1px solid currentColor;opacity:.85}
 
 .hslide-t2{background:radial-gradient(90% 60% at 50% 8%,#ffffff 0%,transparent 60%),linear-gradient(180deg,#e9edfb 0%,#d3dbf6 100%);color:#1f2a56}
@@ -381,7 +377,7 @@ button{font:inherit}
 .sec-desc{margin-top:8px;font-size:.88rem;color:var(--muted);line-height:1.6}
 .sec-link{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:.82rem;font-weight:700;color:var(--point)}
 
-/* styles (real before/after) 2x2 mobile / 4 col PC */
+/* styles (real single-photo styles) 2x2 mobile / 4 col PC */
 .styles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .st-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(20,20,50,.06);transition:transform .2s,box-shadow .2s}
 .st-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,20,50,.10)}
@@ -489,7 +485,6 @@ button{font:inherit}
   .hslide-dir{padding-bottom:8px}
   .hd-inner{max-width:980px;margin:0 auto}
   .hs-main{width:min(46%,260px)}
-  .hs-pair{gap:12px;max-width:520px}
   .hero-ctrl{bottom:18px}
   .section{padding:64px 0}
   .styles-grid{grid-template-columns:repeat(4,1fr);gap:14px}
@@ -517,7 +512,7 @@ button{font:inherit}
   .brand img{width:32px;height:32px}
 }
 
-/* ---------- 2026-12-21: hero style slides (one big photo + keywords, no before/after) ---------- */
+/* ---------- 2026-12-21: hero style slides (one big photo + keywords) ---------- */
 .hs-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:13px;max-width:30em}
 .hs-chips li{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.9);font-size:.73rem;font-weight:700;letter-spacing:-.01em;color:inherit;white-space:nowrap;box-shadow:0 2px 6px rgba(30,30,70,.05)}
 .hs-main.hs-photo{width:min(80%,290px);margin:16px auto 0;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.55);box-shadow:0 16px 34px rgba(40,40,80,.16)}
@@ -531,6 +526,17 @@ button{font:inherit}
 @media (min-width:760px){
   .hs-main.hs-photo{width:min(52%,330px)}
   .hs-chips li{height:30px;font-size:.8rem;padding:0 12px}
+}
+
+
+/* slide 2 — 승인된 드롭컷 배너 이미지(리팅 스타일, 잘림 없이 원본 비율 유지) */
+.hslide-banner{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 0 calc(66px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#f4f7fb 0%,#e7edf4 100%)}
+.hb-fig{margin:0;width:100%}
+.hb-fig img{display:block;width:100%;height:auto}
+.hb-cta{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;background:#0f172a;color:#fff;font-size:.82rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+@media (min-width:760px){
+  .hslide-banner{padding:0 0 88px}
+  .hb-fig{max-width:520px}
 }
 
 </style>
@@ -611,20 +617,10 @@ button{font:inherit}
       </div>
     </a>
 
-    <!-- 2 · 드롭컷 -->
-    <a class="hslide hslide-treat hslide-t2" href="treatments.html#drop-cut" data-hero-slide data-title="드롭컷" aria-label="드롭컷 — 시술 상세·원리 보기">
-      <div class="hs-inner">
-        <span class="hs-badge">남성 숏 · M자 커버 크롭 · 조현진 원장</span>
-        <h2 class="hs-name">드롭컷</h2>
-        <p class="hs-desc">둥근 얼굴형이 더 작아 보이는 숏컷 — 눈썹 위로 둥글게 떨어지는 앞머리, 옆머리가 떠도 반듯한 실루엣</p>
-        <figure class="hs-main hs-photo">
-          <img src="assets/style-dropcut-1.jpg" width="704" height="841" alt="드롭컷 완성 정면 — 눈썹 위로 자연스럽게 떨어진 앞머리와 둥근 옆 라인" loading="lazy" decoding="async">
-        </figure>
-        <ul class="hs-chips" aria-label="요즘 인기 키워드">
-          <li>#드롭컷</li><li>#남성컷</li><li>#댄디컷</li><li>#맨즈펌</li><li>#모류교정</li><li>#백다운펌</li><li>#댄디펌</li><li>#시스루애즈펌</li>
-        </ul>
-        <span class="hs-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
-      </div>
+    <!-- 2 · 드롭컷 (승인된 리팅 스타일 배너 이미지) -->
+    <a class="hslide hslide-treat hslide-t2 hslide-banner" href="treatments.html#drop-cut" data-hero-slide data-title="드롭컷" aria-label="드롭컷 — M자 커버와 옆머리 다운으로 작고 반듯한 두상 라인 완성. 시술 상세·원리 보기">
+      <figure class="hb-fig"><img src="assets/hero-dropcut-liting.jpg" width="895" height="1120" alt="젤르헤어 드롭컷 — M자 커버와 옆머리 다운으로 작고 반듯한 두상 라인 완성" fetchpriority="high" decoding="async"></figure>
+      <span class="hb-cta">드롭컷 상세 · 원리 보기 <b aria-hidden="true">→</b></span>
     </a>
 
     <!-- 3 · 리프펌 -->
@@ -724,25 +720,25 @@ button{font:inherit}
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="sec-kicker">REAL STYLES · ZELE HAIR</p>
-      <h2 class="sec-title" id="styles-title">실제 스타일 전·후</h2>
-      <p class="sec-desc">매장에서 실제로 시술한 사례입니다. 카드를 누르면 시술 상세로 이동합니다.</p>
+      <h2 class="sec-title" id="styles-title">실제 스타일</h2>
+      <p class="sec-desc">매장에서 실제로 시술한 스타일입니다. 카드를 누르면 시술 상세로 이동합니다.</p>
     </div>
     <div class="styles-grid reveal">
-      <a class="st-card" href="treatments.html#layered-cut">
-        <img src="assets/gallery-before-after.jpg" width="720" height="1280" alt="레이어드컷 전·후 — 한 길이로 무겁던 머리를 가위로 결을 살린 비포·애프터" loading="lazy" decoding="async">
-        <span class="st-cap"><span class="st-tag">LAYERED CUT</span><span class="st-name">레이어드컷 전·후</span></span>
+      <a class="st-card" href="treatments.html#drop-cut">
+        <img src="assets/style-dropcut-2.jpg" width="704" height="842" alt="드롭컷 완성 측면 — 귀 라인을 덮는 옆머리와 슬림한 뒷머리·네프" loading="lazy" decoding="async">
+        <span class="st-cap"><span class="st-tag">DROP CUT</span><span class="st-name">드롭컷 — 둥근 두상 라인</span></span>
       </a>
-      <a class="st-card" href="treatments.html#see-through-as-perm">
-        <img src="assets/gallery-seethrough-asperm.jpg" width="720" height="1280" alt="시스루 애즈펌 — 투블럭 커트와 볼륨펌으로 정리한 남성 스타일 시술 후 모습" loading="lazy" decoding="async">
-        <span class="st-cap"><span class="st-tag">SEE-THROUGH AS PERM</span><span class="st-name">시스루 애즈펌</span></span>
+      <a class="st-card" href="treatments.html#leaf-perm">
+        <img src="assets/style-leafperm-2.jpg" width="900" height="1156" alt="리프펌 완성 측면 — 나뭇잎 곡선을 닮은 자연스러운 C컬" loading="lazy" decoding="async">
+        <span class="st-cap"><span class="st-tag">LEAF PERM</span><span class="st-name">리프펌 — 바람이 지나간 결</span></span>
       </a>
-      <a class="st-card" href="treatments.html#gray-cover">
-        <img src="assets/gallery-mens-gray-partstyle.jpg" width="720" height="900" alt="남자 새치염색 + 가르마 스타일링 — 커트·새치염색·드라이로 정리한 가르마 스타일 비포·애프터" loading="lazy" decoding="async">
-        <span class="st-cap"><span class="st-tag">GRAY COVER</span><span class="st-name">남자 새치염색 + 가르마 스타일링</span></span>
+      <a class="st-card" href="treatments.html#wind-perm">
+        <img src="assets/style-windperm-2.jpg" width="873" height="870" alt="윈드펌 완성 측면 — 가벼운 층감과 얼굴선을 감싸는 부드러운 C컬" loading="lazy" decoding="async">
+        <span class="st-cap"><span class="st-tag">WIND PERM</span><span class="st-name">윈드펌 — 가벼운 중단발</span></span>
       </a>
-      <a class="st-card" href="treatments.html#gray-cover">
-        <img src="assets/gallery-secret-twotone.jpg" width="720" height="1280" alt="시크릿 투톤 — 겉머리는 차분한 브라운, 안쪽 레이어는 핑크로 반전된 컬러" loading="lazy" decoding="async">
-        <span class="st-cap"><span class="st-tag">SECRET TWO-TONE</span><span class="st-name">시크릿 투톤</span></span>
+      <a class="st-card" href="treatments.html#jelly-perm">
+        <img src="assets/style-jellyperm-2.jpg" width="900" height="987" alt="젤리펌 완성 측면 — 탱글한 컬감과 자연스러운 볼륨" loading="lazy" decoding="async">
+        <span class="st-cap"><span class="st-tag">JELLY PERM</span><span class="st-name">젤리펌 — 탱글한 S컬</span></span>
       </a>
     </div>
   </div>
