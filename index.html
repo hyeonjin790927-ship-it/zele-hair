@@ -1431,7 +1431,7 @@ button{font:inherit}
         if(Date.now() < igHoldUntil) return;
         igScrollTo(igPos + 2, true);
       }
-      var igTimer = setInterval(igStep, 3600);
+      if(!igReduce) setInterval(igStep, 3600);
       igTrack.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' || typeof e.pointerType === 'undefined') igHover = true; });
       igTrack.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse' || typeof e.pointerType === 'undefined'){ igHover = false; if(igDrag) igEndDrag(); } });
       igTrack.addEventListener('focusin', function(){ igHover = true; });
