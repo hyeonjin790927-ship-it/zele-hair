@@ -455,7 +455,8 @@ button{font:inherit}
 .pkg-track{--pkg-card:78vw;position:relative;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 18px 10px;cursor:grab}
 .pkg-track::-webkit-scrollbar{display:none}
 .pkg-track.is-dragging{scroll-snap-type:none;cursor:grabbing}
-.pkg-card{flex:0 0 var(--pkg-card);max-width:420px;scroll-snap-align:start;margin:0;border-radius:20px;overflow:hidden;background:#f3f3fa;box-shadow:0 10px 24px rgba(20,20,50,.12);aspect-ratio:1/1;-webkit-user-drag:none;user-select:none}
+.pkg-card{display:block;flex:0 0 var(--pkg-card);max-width:420px;scroll-snap-align:start;margin:0;padding:0;border-radius:20px;overflow:hidden;background:#f3f3fa;box-shadow:0 10px 24px rgba(20,20,50,.12);aspect-ratio:1/1;-webkit-user-drag:none;user-select:none;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.pkg-card:focus-visible{outline:3px solid var(--point);outline-offset:3px}
 .pkg-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .pkg-prog{position:relative;width:calc(100% - 44px);max-width:900px;height:3px;margin:14px auto 0;border-radius:3px;background:#e3e3ec;overflow:hidden}
 .pkg-prog-thumb{position:absolute;left:0;top:0;bottom:0;width:16%;border-radius:3px;background:var(--point);transform:translateX(0%);transition:transform .18s linear}
@@ -944,30 +945,31 @@ button{font:inherit}
 <section class="section pkg-sec" id="packages" aria-labelledby="packages-title">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="sec-kicker">PACKAGE</p>
+      <p class="sec-kicker">MEN'S PACKAGE</p>
       <h2 class="sec-title" id="packages-title">젤르헤어 남성 추천 패키지</h2>
+      <p class="sec-desc">마음에 드는 패키지 카드를 누르면 네이버 예약으로 바로 연결됩니다.</p>
     </div>
   </div>
   <div class="pkg-viewport">
     <div class="pkg-track" id="pkg-track" role="group" aria-label="젤르헤어 남성 추천 패키지 6종 — 좌우로 넘겨 보세요">
-      <article class="pkg-card">
-        <img src="assets/pkg-card-1.png" width="1024" height="1024" alt="남성컷 + 다운펌 패키지 45,000원 — 뜨는 옆머리를 자연스럽게 밀착 정리" loading="lazy" decoding="async">
-      </article>
-      <article class="pkg-card">
-        <img src="assets/pkg-card-2.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆) + 두피보호제 패키지 50,000원 — 보호와 밀착, 2단계 두피케어" loading="lazy" decoding="async">
-      </article>
-      <article class="pkg-card">
-        <img src="assets/pkg-card-3.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆+윗머리) 패키지 60,000원 — 옆·윗머리까지 딱 붙는 핏" loading="lazy" decoding="async">
-      </article>
-      <article class="pkg-card">
-        <img src="assets/pkg-card-4.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆) + 모류교정(앞) 패키지 60,000원 — 갈라지는 앞머리를 모류부터 교정" loading="lazy" decoding="async">
-      </article>
-      <article class="pkg-card">
-        <img src="assets/pkg-card-5.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆) + 다운펌(뒤) 패키지 60,000원 — 옆부터 뒤통수까지 깔끔한 두상" loading="lazy" decoding="async">
-      </article>
-      <article class="pkg-card">
-        <img src="assets/pkg-card-6.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌 패키지 75,000원 — 앞머리 볼륨까지 한 번에 풀패키지" loading="lazy" decoding="async">
-      </article>
+      <a class="pkg-card" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener" aria-label="남성컷 + 다운펌 패키지 45,000원 — 네이버 예약 새 창으로 열기">
+        <img src="assets/pkg-mens-1.webp" width="720" height="720" alt="남성컷 + 다운펌 패키지 45,000원 — 뜨는 옆머리를 자연스럽게 밀착 정리" loading="lazy" decoding="async">
+      </a>
+      <a class="pkg-card" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener" aria-label="남성컷 + 다운펌(옆) + 두피보호제 패키지 50,000원 — 네이버 예약 새 창으로 열기">
+        <img src="assets/pkg-mens-2.webp" width="720" height="720" alt="남성컷 + 다운펌(옆) + 두피보호제 패키지 50,000원 — 보호와 밀착, 2단계 두피케어" loading="lazy" decoding="async">
+      </a>
+      <a class="pkg-card" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener" aria-label="남성컷 + 다운펌(옆+윗머리) 패키지 60,000원 — 네이버 예약 새 창으로 열기">
+        <img src="assets/pkg-mens-3.webp" width="720" height="720" alt="남성컷 + 다운펌(옆+윗머리) 패키지 60,000원 — 옆·윗머리까지 딱 붙는 핏" loading="lazy" decoding="async">
+      </a>
+      <a class="pkg-card" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener" aria-label="남성컷 + 다운펌(옆) + 모류교정(앞) 패키지 60,000원 — 네이버 예약 새 창으로 열기">
+        <img src="assets/pkg-mens-4.webp" width="720" height="720" alt="남성컷 + 다운펌(옆) + 모류교정(앞) 패키지 60,000원 — 갈라지는 앞머리를 모류부터 교정" loading="lazy" decoding="async">
+      </a>
+      <a class="pkg-card" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener" aria-label="남성컷 + 다운펌(옆) + 다운펌(뒤) 패키지 60,000원 — 네이버 예약 새 창으로 열기">
+        <img src="assets/pkg-mens-5.webp" width="720" height="720" alt="남성컷 + 다운펌(옆) + 다운펌(뒤) 패키지 60,000원 — 옆부터 뒤통수까지 깔끔한 두상" loading="lazy" decoding="async">
+      </a>
+      <a class="pkg-card" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener" aria-label="남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌 패키지 75,000원 — 네이버 예약 새 창으로 열기">
+        <img src="assets/pkg-mens-6.webp" width="720" height="720" alt="남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌 패키지 75,000원 — 앞머리 볼륨까지 한 번에 풀패키지" loading="lazy" decoding="async">
+      </a>
     </div>
   </div>
   <div class="pkg-prog" aria-hidden="true"><span class="pkg-prog-thumb" id="pkg-prog-thumb"></span></div>
@@ -1814,19 +1816,39 @@ button{font:inherit}
     window.addEventListener('load', pkgProg);
     pkgProg();
     var pkgDrag = null;
+    var pkgDragged = false;
+    var pkgDragTimer = null;
     pkgTrack.addEventListener('pointerdown', function(e){
-      if(e.pointerType === 'touch') return;
-      pkgDrag = {x:e.clientX, sl:pkgTrack.scrollLeft};
-      pkgTrack.classList.add('is-dragging');
-      try{ pkgTrack.setPointerCapture(e.pointerId); }catch(err){}
+      if(e.pointerType === 'touch' || e.button > 0) return;
+      pkgDragged = false;
+      pkgDrag = {x:e.clientX, sl:pkgTrack.scrollLeft, id:e.pointerId, moved:false};
     });
     pkgTrack.addEventListener('pointermove', function(e){
       if(!pkgDrag) return;
-      pkgTrack.scrollLeft = pkgDrag.sl - (e.clientX - pkgDrag.x);
+      var dx = e.clientX - pkgDrag.x;
+      if(!pkgDrag.moved){
+        if(Math.abs(dx) < 8) return;
+        pkgDrag.moved = true;
+        pkgTrack.classList.add('is-dragging');
+        try{ pkgTrack.setPointerCapture(pkgDrag.id); }catch(err){}
+      }
+      pkgTrack.scrollLeft = pkgDrag.sl - dx;
     });
-    var pkgDragEnd = function(){ if(!pkgDrag) return; pkgDrag = null; pkgTrack.classList.remove('is-dragging'); };
+    var pkgDragEnd = function(){
+      if(!pkgDrag) return;
+      var moved = pkgDrag.moved;
+      pkgDrag = null;
+      pkgTrack.classList.remove('is-dragging');
+      if(moved){
+        pkgDragged = true;
+        clearTimeout(pkgDragTimer);
+        pkgDragTimer = setTimeout(function(){ pkgDragged = false; }, 120);
+      }
+    };
     pkgTrack.addEventListener('pointerup', pkgDragEnd);
     pkgTrack.addEventListener('pointercancel', pkgDragEnd);
+    /* 드래그로 카드를 넘긴 직후에는 카드 클릭(예약 이동)이 실행되지 않게 함 */
+    pkgTrack.addEventListener('click', function(e){ if(pkgDragged){ e.preventDefault(); e.stopPropagation(); } }, true);
     pkgTrack.addEventListener('dragstart', function(e){ e.preventDefault(); });
   }
 
