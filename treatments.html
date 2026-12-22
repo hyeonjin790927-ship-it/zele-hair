@@ -423,9 +423,9 @@ button{font:inherit}
 .lt-recs-title{margin:1px 0 0;text-align:center;font-weight:900;font-size:clamp(1.28rem,6vw,1.85rem);letter-spacing:-.045em;color:#16161f;line-height:1.22}
 .lt-recs-card{position:relative;margin-top:14px;background:#fff;border:1px solid var(--acc-line,#dfe3f6);border-radius:18px;box-shadow:0 12px 26px rgba(24,26,70,.07);overflow:hidden}
 .lt-rec-list{position:relative;z-index:2;display:grid;align-content:start;gap:9px;margin:0;padding:16px 14px;list-style:none;min-width:0}
-.lt-rec-list li{display:flex;flex-direction:column;gap:0}
-.lt-rec-n{font-family:var(--serif);font-weight:700;font-size:.72rem;letter-spacing:.03em;color:var(--acc,#4a5cc9);line-height:1.25}
-.lt-rec-list mark{display:inline;background:linear-gradient(transparent 56%,var(--hl,#dfe4fb) 56%,var(--hl,#dfe4fb) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#22222f;font-weight:700;font-size:.8rem;line-height:1.5;word-break:keep-all;padding:0}
+.lt-rec-list li{display:block}
+.lt-rec-n{display:block;font-family:var(--serif);font-weight:700;font-size:.72rem;letter-spacing:.03em;color:var(--acc,#4a5cc9);line-height:1.25}
+.lt-rec-list mark,.lt-rec-hl{display:inline;background:linear-gradient(transparent 52%,var(--hl,#dfe4fb) 52%,var(--hl,#dfe4fb) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#22222f;font-weight:700;font-size:.8rem;line-height:1.5;word-break:keep-all;padding:0 1px}
 
 @media (min-width:760px){
   .lt-hero{padding:30px 26px 20px}
@@ -458,7 +458,7 @@ button{font:inherit}
   .lt-recs{padding:28px 22px 20px}
   .lt-recs-card{max-width:620px;margin-left:auto;margin-right:auto}
   .lt-rec-list{padding:24px 24px;gap:12px}
-  .lt-rec-list mark{font-size:.95rem}
+  .lt-rec-list mark,.lt-rec-hl{font-size:.95rem}
   .lt-rec-n{font-size:.82rem}
   .lt-dur-body{padding:14px 14px 10px}
 }
@@ -708,8 +708,11 @@ button{font:inherit}
 .wp-zooms-t{margin:3px 0 0;text-align:center;font-weight:900;font-size:clamp(1.36rem,6.8vw,1.92rem);letter-spacing:-.05em;line-height:1.2;color:#122d29}
 .wp-zooms-t em{font-style:normal;color:var(--acc,#2f8a7d)}
 .wp-zooms-sub{margin:6px auto 0;max-width:30em;text-align:center;font-size:.76rem;line-height:1.6;color:#48655f;letter-spacing:-.02em;word-break:keep-all}
-.wp-zoom-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
-.wp-zoom-card{border-radius:16px;background:#fff;border:1px solid var(--acc-line,#cbe7e1);overflow:hidden;box-shadow:0 10px 22px rgba(9,46,41,.09)}
+/* 2026-12-23 윈드펌 클로즈업 — 중복 카드 제거 후 3장 가로 스크롤 */
+.wp-zoom-slide{display:flex;gap:10px;margin:14px -12px 0;padding:2px 12px 8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;scrollbar-width:none}
+.wp-zoom-slide::-webkit-scrollbar{display:none}
+.wp-zoom-hint{margin:4px 0 0;text-align:center;font-size:.68rem;font-weight:700;color:#6f9b93;letter-spacing:.02em}
+.wp-zoom-card{flex:0 0 74%;scroll-snap-align:center;border-radius:16px;background:#fff;border:1px solid var(--acc-line,#cbe7e1);overflow:hidden;box-shadow:0 10px 22px rgba(9,46,41,.09)}
 .wp-zoom-card>img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 .wp-zoom-card figcaption{padding:9px 9px 11px;text-align:center}
 .wp-zoom-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--acc-soft,#e0f2ee);color:var(--acc,#2f8a7d);font-family:var(--serif);font-weight:700;font-size:.58rem;letter-spacing:.08em;line-height:1.4}
@@ -759,7 +762,10 @@ button{font:inherit}
 @media (min-width:760px){
   .wp-call-lbl b{font-size:.84rem}
   .wp-call-lbl small{font-size:.7rem}
-  .wp-zoom-grid,.wp-rec-list,.wp-why-item,.wp-since{max-width:640px;margin-left:auto;margin-right:auto}
+  .wp-zoom-slide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;overflow:visible;margin:16px 0 0;padding:0}
+  .wp-zoom-card{flex:auto}
+  .wp-zoom-hint{display:none}
+  .wp-rec-list,.wp-why-item,.wp-since{max-width:640px;margin-left:auto;margin-right:auto}
   .wp-zoom-card p{font-size:.78rem}
   .wp-zoom-card b{font-size:.98rem}
   .wp-rec-list p{font-size:.94rem}
@@ -880,6 +886,133 @@ button{font:inherit}
   .bp-table{font-size:.86rem}
   .bp-table tbody th{width:92px}
 }
+
+/* ===== 2026-12-23 젤리펌 상세 — 리팅 스마일 미니리프팅 폼 (라벤더 #7a5cc9 · 로즈골드 #c9948a) ===== */
+.jp-hero{position:relative;margin:4px 0 0;border-radius:24px;padding:22px 12px 14px;background:radial-gradient(120% 70% at 50% 0%,#fff 0%,transparent 55%),linear-gradient(180deg,var(--acc-soft,#f0eafc) 0%,var(--acc-wash,#f9f6ff) 60%,#fff 100%);border:1px solid var(--acc-line,#ddd2f3);overflow:hidden}
+.jp-kicker{margin:0;text-align:center;font-size:.82rem;font-weight:800;letter-spacing:-.02em;color:#5a4a78;line-height:1.5}
+.jp-kicker b{display:inline-flex;align-items:center;height:25px;padding:0 10px;border-radius:8px;background:#fff;border:1px solid var(--acc-line,#ddd2f3);color:var(--acc,#7a5cc9);font-size:.8rem;font-weight:800;margin:0 2px;vertical-align:1px}
+.jp-title{margin:9px 0 0;text-align:center;font-weight:900;font-size:clamp(1.7rem,8.4vw,2.75rem);line-height:1.08;letter-spacing:-.05em;color:#241a3a}
+.jp-title span{display:block;margin-top:5px;font-family:var(--serif);font-weight:600;font-size:.46em;letter-spacing:.2em;color:var(--acc,#7a5cc9);line-height:1}
+.jp-keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto 0;max-width:30em;padding:0;list-style:none}
+.jp-keys li{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;background:#fff;border:1px solid var(--acc-line,#ddd2f3);color:var(--acc-deep,#3a2a63);font-size:.72rem;font-weight:800;letter-spacing:-.03em;box-shadow:0 3px 10px rgba(58,42,99,.06)}
+.jp-sub{margin:10px auto 0;max-width:25em;text-align:center;font-size:.86rem;font-weight:600;line-height:1.6;color:#463a5c;letter-spacing:-.02em}
+.jp-sub em{font-style:normal;font-weight:800;color:var(--acc-deep,#3a2a63);background:linear-gradient(transparent 58%,var(--hl,#e7ddfb) 58%);padding:0 2px}
+.jp-stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(140px,40vw,178px);align-items:start;margin-top:14px}
+.jp-photo{position:relative;margin:0 -46px 0 0;border-radius:18px;overflow:hidden;background:#ece7f4;box-shadow:0 14px 28px rgba(46,30,80,.16);z-index:1}
+.jp-photo img{display:block;width:100%;height:auto;aspect-ratio:896/1053;object-fit:cover;object-position:50% 12%}
+.jp-calls{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;padding-top:2px}
+.jp-call{position:relative;display:flex;flex-direction:column;align-items:center}
+.jp-call-lbl{position:relative;z-index:3;margin:0 0 -8px;display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px 10px 4px 5px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid var(--acc-line,#ddd2f3);box-shadow:0 5px 14px rgba(58,42,99,.14);font-size:.7rem;font-weight:800;line-height:1.25;letter-spacing:-.03em;color:#241a3a;text-align:left}
+.jp-call-lbl i{flex:0 0 auto;font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--acc,#7a5cc9);color:#fff;font-family:var(--serif);font-size:.8rem}
+.jp-call-lbl span{display:flex;flex-direction:column;text-align:left;line-height:1.18;min-width:0}
+.jp-call-lbl b{font-size:.7rem;font-weight:800;color:var(--acc-deep,#3a2a63);white-space:nowrap}
+.jp-call-lbl small{display:block;margin-top:1px;font-size:.6rem;font-weight:700;letter-spacing:-.04em;color:#7d6f92;white-space:nowrap}
+.jp-ring{display:block;width:86%;aspect-ratio:1/1;border-radius:50%;background-color:#e6def2;background-size:cover;background-position:center;background-repeat:no-repeat;border:3px solid #fff;box-shadow:0 0 0 3px var(--acc,#7a5cc9),0 12px 26px rgba(46,30,80,.24)}
+.jp-hero figcaption{margin-top:12px;padding:0 6px;font-size:.7rem;line-height:1.5;color:#7a6f8c;text-align:center}
+
+.jp-sec{margin-top:22px;border-radius:24px;padding:20px 12px 14px;background:linear-gradient(180deg,var(--acc-soft,#f0eafc) 0%,var(--acc-wash,#f9f6ff) 45%,#fff 100%);border:1px solid var(--acc-line,#ddd2f3)}
+.jp-sec-k{margin:0;text-align:center;font-family:var(--serif);font-weight:700;letter-spacing:.16em;font-size:.68rem;color:var(--acc,#7a5cc9);text-transform:uppercase;line-height:1.4}
+.jp-sec-t{margin:3px 0 0;text-align:center;font-weight:900;font-size:clamp(1.3rem,6.2vw,1.9rem);letter-spacing:-.05em;line-height:1.22;color:#241a3a}
+.jp-sec-t em{font-style:normal;color:var(--acc,#7a5cc9)}
+.jp-sec-sub{margin:6px auto 0;max-width:28em;text-align:center;font-size:.78rem;line-height:1.6;color:#6c6082;letter-spacing:-.02em}
+
+/* ② 일반 펌 vs 젤르헤어 젤리펌 */
+.jp-cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;align-items:stretch}
+.jp-cmp-card{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:18px;overflow:hidden;border:1px solid #e3deea;background:#fbfafd;box-shadow:0 8px 20px rgba(46,30,80,.05)}
+.jp-cmp-card.good{border-color:var(--acc-line,#ddd2f3);background:#fff;box-shadow:0 12px 26px rgba(58,42,99,.10)}
+.jp-cmp-head{display:block;width:100%;padding:10px 4px;font-size:.82rem;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#fff;background:#6f687b}
+.jp-cmp-card.good .jp-cmp-head{background:linear-gradient(90deg,var(--acc,#7a5cc9),var(--acc-2,#c9948a))}
+.jp-cmp-svg{display:block;width:100%;max-width:134px;height:auto;margin:10px auto 0}
+.jp-cmp-list{display:grid;gap:5px;width:100%;margin:8px 0 0;padding:0 8px 12px;list-style:none}
+.jp-cmp-list li{display:flex;align-items:flex-start;gap:4px;text-align:left;font-size:.72rem;font-weight:700;line-height:1.45;letter-spacing:-.03em;color:#52474a}
+.jp-cmp-list i{flex:0 0 auto;font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-top:1px;border-radius:50%;background:#e7e2e3;color:#8b8285;font-size:.56rem;font-weight:900;line-height:1}
+.jp-cmp-card.good .jp-cmp-list li{color:var(--acc-deep,#3a2a63)}
+.jp-cmp-card.good .jp-cmp-list i{background:var(--acc,#7a5cc9);color:#fff}
+
+/* ③ 젤르헤어 젤리펌 시술 핵심 — 2박스 */
+.jp-core-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.jp-core-card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--acc-line,#ddd2f3);box-shadow:0 10px 22px rgba(58,42,99,.08)}
+.jp-core-fig{position:relative;margin:0;background:#ece7f4}
+.jp-core-fig img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.jp-core-pill{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);display:inline-flex;align-items:center;height:28px;padding:0 13px;border-radius:999px;background:linear-gradient(90deg,var(--acc,#7a5cc9),var(--acc-2,#c9948a));color:#fff;font-size:.74rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 6px 14px rgba(58,42,99,.22);z-index:2}
+.jp-core-card b{display:block;margin:20px 8px 0;text-align:center;font-size:.84rem;font-weight:900;letter-spacing:-.04em;line-height:1.3;color:#241a3a}
+.jp-core-card p{margin:5px 10px 12px;text-align:center;font-size:.7rem;line-height:1.55;color:#6c6082;letter-spacing:-.02em;word-break:keep-all}
+.jp-core-txt{margin:12px 2px 0;font-size:.8rem;line-height:1.68;color:#4a4059;letter-spacing:-.02em;word-break:keep-all}
+.jp-core-txt b{color:var(--acc-deep,#3a2a63);font-weight:800}
+
+/* ④ 핵심 포인트 01~04 (리팅 풀컬러 포인트 패널) */
+.jp-pts{margin-top:22px;border-radius:24px;padding:22px 12px 18px;background:radial-gradient(100% 70% at 50% 0%,rgba(255,255,255,.16) 0%,transparent 60%),linear-gradient(160deg,#5b3fa8 0%,#7a5cc9 55%,#9a6fbf 100%);color:#fff;box-shadow:0 16px 32px rgba(58,42,99,.22)}
+.jp-pts-k{margin:0;text-align:center;font-size:.8rem;font-weight:800;letter-spacing:-.02em;color:#efe8ff}
+.jp-pts-t{margin:3px 0 0;text-align:center;font-weight:900;font-size:clamp(1.3rem,6.4vw,1.9rem);letter-spacing:-.05em;line-height:1.2;color:#fff}
+.jp-pts-t em{font-style:normal;color:#ffd9cc}
+.jp-pts-grid{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 0;padding:0;list-style:none;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);overflow:hidden}
+.jp-pt{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;padding:15px 6px 14px;border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.jp-pt:nth-child(2n){border-right:0}
+.jp-pt:nth-child(n+3){border-bottom:0}
+.jp-pt-k{font-family:var(--serif);font-weight:700;letter-spacing:.08em;font-size:.68rem;color:#e7d9ff;line-height:1.3}
+.jp-pt-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
+.jp-pt-ico svg{width:20px;height:20px}
+.jp-pt b{font-size:.78rem;font-weight:800;line-height:1.4;letter-spacing:-.03em;color:#fff;word-break:keep-all}
+
+/* ⑤ 이런 분들께 추천합니다 1~5 */
+.jp-recs{margin-top:22px;border-radius:24px;padding:20px 12px 18px;background:linear-gradient(180deg,var(--acc-wash,#f9f6ff) 0%,#fff 55%,var(--acc-soft,#f0eafc) 100%);border:1px solid var(--acc-line,#ddd2f3)}
+.jp-recs-k{margin:0;text-align:center;font-family:var(--serif);font-weight:700;letter-spacing:.16em;font-size:.68rem;color:var(--acc,#7a5cc9);text-transform:uppercase;line-height:1.4}
+.jp-recs-t{margin:3px 0 0;text-align:center;font-weight:900;font-size:clamp(1.3rem,6.2vw,1.9rem);letter-spacing:-.05em;line-height:1.22;color:#241a3a}
+.jp-recs-t em{font-style:normal;color:var(--acc,#7a5cc9)}
+.jp-recs-inner{display:flex;flex-direction:column;margin-top:14px}
+.jp-recs-fig{position:relative;order:-1;margin:0 0 12px;border-radius:18px;overflow:hidden;background:#ece7f4;box-shadow:0 12px 24px rgba(58,42,99,.12)}
+.jp-recs-fig img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%}
+.jp-recs-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 12px 8px;font-size:.66rem;font-weight:700;color:#fff;background:linear-gradient(180deg,transparent,rgba(28,20,52,.8));letter-spacing:-.02em;text-align:right}
+.jp-rec-list{display:grid;margin:0;padding:0;list-style:none}
+.jp-rec-list li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;align-items:baseline;padding:12px 2px;border-bottom:1px solid #e6def5}
+.jp-rec-list li:last-child{border-bottom:0}
+.jp-rec-n{font-family:var(--serif);font-weight:700;font-size:1.18rem;line-height:1;color:var(--acc,#7a5cc9)}
+.jp-rec-list p{margin:0;font-size:.86rem;font-weight:600;line-height:1.55;letter-spacing:-.03em;color:#2f2742;word-break:keep-all}
+.jp-rec-list p b{font-weight:900;color:var(--acc-deep,#3a2a63)}
+
+/* ⑥ 시술 과정 & 손질 포인트 */
+.jp-steps-list{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.jp-steps-list li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:9px;align-items:start;padding:11px 11px 11px 9px;border-radius:14px;background:#fff;border:1px solid var(--acc-line,#ddd2f3);box-shadow:0 4px 12px rgba(58,42,99,.05)}
+.jp-step-n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--acc,#7a5cc9),var(--acc-2,#c9948a));color:#fff;font-family:var(--serif);font-weight:700;font-size:.92rem;line-height:1}
+.jp-steps-list b{display:block;font-size:.86rem;font-weight:900;letter-spacing:-.03em;color:#241a3a;line-height:1.4}
+.jp-steps-list div>span{display:block;margin-top:1px;font-size:.76rem;line-height:1.55;color:#5f5572;letter-spacing:-.02em}
+.jp-tips-t{margin:18px 0 0;text-align:center;font-weight:900;font-size:.98rem;letter-spacing:-.03em;color:#241a3a}
+.jp-tips{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.jp-tips li{position:relative;padding:9px 11px 9px 26px;border-radius:12px;background:var(--acc-wash,#f9f6ff);border:1px solid var(--acc-line,#ddd2f3);font-size:.78rem;line-height:1.55;color:#3f3552;letter-spacing:-.02em}
+.jp-tips li::before{content:"";position:absolute;left:12px;top:1.1em;width:7px;height:7px;border-radius:50%;background:var(--acc,#7a5cc9);opacity:.7}
+.jp-pricebar{margin-top:22px}
+
+@media (min-width:760px){
+  .jp-hero{padding:30px 26px 20px}
+  .jp-stage{grid-template-columns:minmax(0,300px) 220px;justify-content:center;column-gap:26px;margin-top:18px}
+  .jp-photo{margin-right:-34px}
+  .jp-calls{gap:20px}
+  .jp-call-lbl b{font-size:.8rem}
+  .jp-call-lbl small{font-size:.68rem}
+  .jp-ring{border-width:4px}
+  .jp-sec,.jp-recs{padding:28px 22px 20px}
+  .jp-pts{padding:30px 26px 26px}
+  .jp-cmp-grid,.jp-core-grid,.jp-steps-list,.jp-tips{max-width:620px;margin-left:auto;margin-right:auto}
+  .jp-cmp-head{font-size:1rem;padding:12px 6px}
+  .jp-cmp-svg{max-width:170px}
+  .jp-cmp-list li{font-size:.82rem}
+  .jp-core-card b{font-size:.96rem}
+  .jp-core-card p{font-size:.78rem}
+  .jp-pts-grid{grid-template-columns:repeat(4,1fr)}
+  .jp-pt{padding:20px 12px 18px;border-right:1px solid rgba(255,255,255,.14);border-bottom:0}
+  .jp-pt:nth-child(2n){border-right:1px solid rgba(255,255,255,.14)}
+  .jp-pt:last-child{border-right:0}
+  .jp-pt b{font-size:.86rem}
+  .jp-recs-inner{flex-direction:row;align-items:center;gap:22px;max-width:640px;margin:16px auto 0}
+  .jp-rec-list{flex:1 1 auto}
+  .jp-recs-fig{order:1;flex:0 0 36%;margin:0}
+  .jp-recs-fig img{aspect-ratio:4/5}
+  .jp-recs-fig figcaption{font-size:.72rem}
+  .jp-steps-list b{font-size:.96rem}
+  .jp-steps-list div>span{font-size:.84rem}
+  .jp-tips li{font-size:.86rem}
+}
+
 </style>
 </head>
 <body>
@@ -1027,7 +1160,7 @@ button{font:inherit}
   <p class="lt-recs-kicker">젤르헤어 드롭컷</p>
   <h3 class="lt-recs-title">이런 분들께 추천합니다</h3>
   <div class="lt-recs-card">
-    <ol class="lt-rec-list"><li><span class="lt-rec-n">Point.1</span><mark>자라면 앞머리·옆머리가 뜨는 남성 숏컷을 찾는 분</mark></li><li><span class="lt-rec-n">Point.2</span><mark>M자 이마를 가려주는 M자 커버펌·모류교정이 필요한 분</mark></li><li><span class="lt-rec-n">Point.3</span><mark>둥근 얼굴형을 더 작고 반듯해 보이게 하고 싶은 분</mark></li><li><span class="lt-rec-n">Point.4</span><mark>모류교정·옆다운펌·백다운펌으로 뜸·곱슬까지 잡고 싶은 분</mark></li><li><span class="lt-rec-n">Point.5</span><mark>아침 드라이·손질 시간을 줄이고 싶은 분</mark></li><li><span class="lt-rec-n">Point.6</span><mark>2~4주마다 라인만 가볍게 다듬으며 깔끔하게 유지하고 싶은 분</mark></li></ol>
+    <ol class="lt-rec-list"><li><span class="lt-rec-n">Point.1</span><span class="lt-rec-hl">자라면 앞머리·옆머리가 뜨는 남성 숏컷을 찾는 분</span></li><li><span class="lt-rec-n">Point.2</span><span class="lt-rec-hl">M자 이마를 가려주는 M자 커버펌·모류교정이 필요한 분</span></li><li><span class="lt-rec-n">Point.3</span><span class="lt-rec-hl">둥근 얼굴형을 더 작고 반듯해 보이게 하고 싶은 분</span></li><li><span class="lt-rec-n">Point.4</span><span class="lt-rec-hl">모류교정·옆다운펌·백다운펌으로 뜸·곱슬까지 잡고 싶은 분</span></li><li><span class="lt-rec-n">Point.5</span><span class="lt-rec-hl">아침 드라이·손질 시간을 줄이고 싶은 분</span></li><li><span class="lt-rec-n">Point.6</span><span class="lt-rec-hl">2~4주마다 라인만 가볍게 다듬으며 깔끔하게 유지하고 싶은 분</span></li></ol>
   </div>
 </section>
 <section class="tp-box">
@@ -1550,7 +1683,7 @@ button{font:inherit}
     <p class="wp-zooms-k">CLOSE-UP DETAIL</p>
     <h3 class="wp-zooms-t"><em>윈드펌</em> 포인트<br>클로즈업</h3>
     <p class="wp-zooms-sub">실제 시술 사진을 부위별로 확대해, 어디에 어떻게 층과 컬이 들어갔는지 확인하세요.</p>
-    <div class="wp-zoom-grid">
+    <div class="wp-zoom-slide">
       <figure class="wp-zoom-card">
         <img src="assets/wind-zoom-1.jpg" width="540" height="540" alt="클로즈업 — 광대와 턱선을 감싸며 떨어지는 레이어드·페이스라인" loading="lazy" decoding="async">
         <figcaption>
@@ -1575,15 +1708,8 @@ button{font:inherit}
           <p>중단발 중간부터 굵은 C컬을 안팎 방향으로 나눠 말아, 바람에 날린 듯 자연스러운 움직임을 만듭니다.</p>
         </figcaption>
       </figure>
-      <figure class="wp-zoom-card">
-        <img src="assets/wind-zoom-4.jpg" width="540" height="540" alt="클로즈업 — 어깨선에서 가볍게 퍼지는 중단발 레이어드 끝단" loading="lazy" decoding="async">
-        <figcaption>
-          <span class="wp-zoom-tag">ZOOM 04 · BACK</span>
-          <b><span lang="en">Layer Cut &amp; Layers</span><small>레이어드·가벼운 끝단</small></b>
-          <p>어깨선 중단발을 여러 단으로 층 지어, 끝으로 갈수록 가벼워지는 레이어드 실루엣을 완성합니다.</p>
-        </figcaption>
-      </figure>
     </div>
+    <p class="wp-zoom-hint" aria-hidden="true">← 카드를 옆으로 넘겨 보세요 →</p>
   </section>
 
   <!-- ④ 이런 분들께 추천해요! 01~05 -->
@@ -1666,194 +1792,211 @@ button{font:inherit}
 </article>
 
 <!-- 05 JELLY PERM -->
-<article class="tr-panel" id="jelly-perm" role="tabpanel" aria-labelledby="tab-jelly-perm" hidden style="--acc:#7a5cc9">
-  <p class="tp-num">05 · JELLY PERM</p>
-  <h2 class="tp-title">젤리펌 <span class="en" lang="en">JELLY PERM</span></h2>
-  <p class="tp-lead"><strong>탱글한 컬감과 자연스러운 볼륨</strong>으로 부드럽고 생기 있는 분위기를 연출하는 레이어드 펌입니다. 쫀쫀하고 탄력 있는 젤리 같은 컬이 오래 유지되고, 앞머리 펌을 함께하면 얼굴선을 감싸 더 어려 보이는 분위기를 만듭니다.</p>
-  <figure class="tp-hero2">
-    <div class="hz-pair">
-      <figure class="hz-pane"><img src="assets/style-jellyperm-1.jpg" width="896" height="1053" alt="젤리펌 완성 정면 — 탱글한 컬감과 자연스러운 볼륨의 레이어드 펌" loading="lazy" decoding="async"><span class="hz-dot" style="left:42%;top:24%">1</span><span class="hz-dot" style="left:62%;top:46%">2</span><span class="hz-dot" style="left:50%;top:80%">3</span><figcaption>정면</figcaption></figure><figure class="hz-pane"><img src="assets/style-jellyperm-2.jpg" width="900" height="987" alt="젤리펌 완성 측면 — 옆·아래로 풍성하게 흐르는 탄력 컬" loading="lazy" decoding="async"><span class="hz-dot" style="left:58%;top:54%">2</span><figcaption>측면</figcaption></figure>
-    </div>
-    <div class="hz-zooms">
-      <div class="hz-z"><span class="hz-circle" style="background-image:url(assets/style-jellyperm-1.jpg);background-size:300%;background-position:42% 20%"></span><p><b><i>1</i>뿌리부터 탄탄한 S컬</b>뿌리에서부터 살아나는 굵고 탱글한 웨이브</p></div><div class="hz-z"><span class="hz-circle" style="background-image:url(assets/style-jellyperm-1.jpg);background-size:300%;background-position:68% 46%"></span><p><b><i>2</i>무겁지 않은 층 설계</b>숱 많은 긴머리를 가볍게 만드는 레이어드 층</p></div><div class="hz-z"><span class="hz-circle" style="background-image:url(assets/style-jellyperm-1.jpg);background-size:300%;background-position:50% 82%"></span><p><b><i>3</i>롱 아래 탄력 볼륨</b>묶어도 살아 있는 아래쪽 탱글한 컬</p></div>
-    </div>
-    <figcaption>젤리펌 완성 사진(정면·측면) — 네이버 플레이스 젤르헤어 스타일 원본. 번호 표시 부위를 아래 원형 확대로 확인하세요.</figcaption>
-  </figure>
-
-  <div class="lp-quick">
-    <div><span>스타일 · 기장</span><b>여성 롱 · 레이어드컷 + 디지털펌</b></div>
-    <div><span>추천 얼굴형 · 모질</span><b>각진형 · 숱이 많은 모발</b></div>
-    <div><span>담당</span><b>현 실장</b></div>
-    <div><span>시술 구분</span><b>열펌 (디지털펌)</b></div>
-  </div>
-
-  <section class="tp-box">
-    <h3>왜 젤리펌이 잘 어울릴까 — 시술 포인트 · 디자인 원리</h3>
-    <p>젤리펌은 <strong>디지털 열펌</strong>으로 1제에서 시스틴 결합을 풀고, 로드에 감아 열로 굴곡을 기억시킨 뒤 2제로 고정합니다. 쫀쫀하고 탄력 있는 ‘젤리 같은’ 컬링이 오래 유지되는 것이 특징입니다.</p>
-<p>롱 기장은 컬이 아래로 쳐지기 쉬워 <strong>레이어드컷으로 층</strong>을 만들고, 층별로 로드 크기를 달리해 탱글한 컬과 자연스러운 볼륨을 함께 살립니다.</p>
-  </section>
-
-  <section class="lp-why" aria-label="왜 젤리펌은 젤르헤어일까요?">
-    <p class="lp-why-kicker">WHY ZELE HAIR</p>
-    <h3 class="lp-why-title">왜 <em>젤리펌</em>은 젤르헤어일까요?</h3>
-
-    <div class="lp-point">
-      <span class="lp-tag">Point 01</span>
-      <h4>일반 시술 vs 젤르헤어 맞춤 설계</h4>
-      <p class="lp-point-sub">굵기만 크고 힘없는 컬과, 층에 맞춰 탄력을 설계한 젤르헤어 젤리펌의 차이입니다.</p>
-      <div class="cmp">
-        <div class="cmp-card cmp-bad">
-          <span class="cmp-head">일반 시술</span>
-          <svg class="cmp-svg" viewBox="0 0 132 118" role="img" aria-label="두상 위에서 본 모발 흐름 도해">
-  <defs>
-    <marker id="jelly-perm-b-arr-bad" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8594f"/></marker>
-    <marker id="jelly-perm-b-arr-good" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a5cc9"/></marker>
-  </defs>
-  <text x="66" y="9" text-anchor="middle" font-size="7.5" letter-spacing="1" fill="#9a9ab0">TOP VIEW</text>
-  <ellipse cx="66" cy="59" rx="41" ry="46" fill="#f3f4fc" stroke="#c9cbe6" stroke-width="1.4"/>
-  <circle cx="66" cy="52" r="5.2" fill="#d8d9f0"/>
-  <g fill="none" stroke="#c8594f" stroke-width="2" stroke-linecap="round" marker-end="url(#jelly-perm-b-arr-bad)">
-    <path d="M66 49 L66 21"/>
-    <path d="M61 56 L30 66"/>
-    <path d="M71 56 L102 66"/>
-    <path d="M62 62 L44 99"/>
-    <path d="M70 62 L88 99"/>
-  </g>
-  <text x="66" y="112" text-anchor="middle" font-size="6.6" font-weight="600" fill="#9a6a66">방향·볼륨 제각각</text>
-</svg>
-          <p><b>힘없이 축 처지는 컬</b> 큰 로드로 한 번에 말면 자라면서 아래로 축 처지고 볼륨이 죽습니다.</p>
+<article class="tr-panel" id="jelly-perm" role="tabpanel" aria-labelledby="tab-jelly-perm" hidden style="--point:#7a5cc9;--acc:#7a5cc9;--acc-2:#c9948a;--acc-soft:#f0eafc;--acc-deep:#3a2a63;--acc-wash:#f9f6ff;--acc-line:#ddd2f3;--hl:#e7ddfb">
+  <!-- ① 히어로 — 여성 롱 · 탄력 S컬 · 현 실장 -->
+  <figure class="jp-hero">
+    <p class="jp-kicker">여성 롱 · 탄력 S컬 · <b>현 실장</b></p>
+    <h2 class="jp-title">젤리펌 <span lang="en">JELLY PERM</span></h2>
+    <ul class="jp-keys" aria-label="젤리펌 핵심 키워드">
+      <li>탱글한 탄력 S컬</li>
+      <li>숱 많은 롱머리</li>
+      <li>가벼운 레이어드</li>
+      <li>앞머리 펌(선택)</li>
+      <li>현 실장 1:1</li>
+    </ul>
+    <p class="jp-sub">쫀쫀하게 살아나는 <em>탱글한 S컬</em>을 더한<br>가볍고 생기 있는 여성 롱 레이어드 펌</p>
+    <div class="jp-stage">
+      <figure class="jp-photo">
+        <img src="assets/style-jellyperm-1.jpg" width="896" height="1053" alt="젤리펌 완성 정면 — 숱 많은 긴머리를 층 지어 가볍게 만든 탄력 S컬" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="jp-calls">
+        <div class="jp-call">
+          <p class="jp-call-lbl"><i>1</i><span><b>뿌리 탄력 S컬</b><small>뿌리부터 살아나는</small></span></p>
+          <span class="jp-ring" style="background-image:url(assets/jelly-zoom-1.jpg)" role="img" aria-label="원형 확대 — 뿌리와 앞머리부터 살아나는 탄력 S컬"></span>
         </div>
-        <div class="cmp-card cmp-good">
-          <span class="cmp-head">젤르헤어 맞춤 설계</span>
-          <svg class="cmp-svg" viewBox="0 0 132 118" role="img" aria-label="두상 위에서 본 모발 흐름 도해">
-  <defs>
-    <marker id="jelly-perm-g-arr-bad" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8594f"/></marker>
-    <marker id="jelly-perm-g-arr-good" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a5cc9"/></marker>
-  </defs>
-  <text x="66" y="9" text-anchor="middle" font-size="7.5" letter-spacing="1" fill="#9a9ab0">TOP VIEW</text>
-  <ellipse cx="66" cy="59" rx="41" ry="46" fill="#f3f4fc" stroke="#c9cbe6" stroke-width="1.4"/>
-  <circle cx="66" cy="52" r="5.2" fill="#d8d9f0"/>
-  <g fill="none" stroke="#7a5cc9" stroke-width="2.1" stroke-linecap="round" marker-end="url(#jelly-perm-g-arr-good)">
-    <path d="M64 48 C48 58 44 76 50 98 C54 108 64 106 66 98"/>
-    <path d="M68 48 C84 58 88 76 82 98 C78 108 68 106 66 98"/>
-    <path d="M66 52 C58 66 58 86 64 104"/>
-  </g>
-  <circle cx="46" cy="78" r="9" fill="#e8d48b" opacity=".6"/>
-  <circle cx="86" cy="78" r="9" fill="#e8d48b" opacity=".6"/>
-  <text x="66" y="112" text-anchor="middle" font-size="6.6" font-weight="600" fill="#8a6d1f">뿌리~끝 S컬 존</text>
-</svg>
-          <p><b>층별 탄력 컬 설계</b> 레이어드 층에 맞춰 로드 크기를 달리해 쫀쫀한 젤리 컬과 볼륨을 설계합니다.</p>
+        <div class="jp-call">
+          <p class="jp-call-lbl"><i>2</i><span><b>옆 얼굴선 탄력 컬</b><small>부드럽게 감싸는</small></span></p>
+          <span class="jp-ring" style="background-image:url(assets/jelly-zoom-2.jpg)" role="img" aria-label="원형 확대 — 옆 얼굴선을 감싸며 흐르는 탄력 컬"></span>
         </div>
       </div>
     </div>
+    <figcaption>실제 젤리펌 시술 모습(정면) — 오른쪽 원형 확대로 뿌리 탄력 S컬과 옆 얼굴선 컬을 크게 확인하세요.</figcaption>
+  </figure>
 
-    <div class="lp-point">
-      <span class="lp-tag">Point 02</span>
-      <h4>부위별 정밀 설계</h4>
-      <p class="lp-point-sub">롱 기장은 층별로 로드 크기와 컬 시작 위치를 다르게 설계해야 탱글함이 오래갑니다.</p>
-      <div class="zone-wrap">
-        <svg class="zone-svg" viewBox="0 0 132 122" role="img" aria-label="부위별 설계 존 도해 — 정면">
-  <text x="66" y="9" text-anchor="middle" font-size="7.5" letter-spacing="1" fill="#9a9ab0">FRONT VIEW</text>
-  <ellipse cx="66" cy="66" rx="30" ry="38" fill="#f8eee4" stroke="#d9b99b" stroke-width="1.3"/>
-  <path d="M30 56 C30 24 102 24 102 56 C86 41 46 41 30 56 Z" fill="#7a5cc9" opacity=".88"/>
-  <path d="M30 56 C23 70 25 90 36 102 C31 86 33 68 39 59 Z" fill="#8a7ff0" opacity=".88"/>
-  <path d="M102 56 C109 70 107 90 96 102 C101 86 99 68 93 59 Z" fill="#8a7ff0" opacity=".88"/>
-  <path d="M36 102 C46 112 86 112 96 102 C84 118 48 118 36 102 Z" fill="#e8b26a" opacity=".88"/>
-  <g font-family="'Cormorant Garamond',serif" font-weight="700" font-size="9" fill="#fff" text-anchor="middle">
-    <circle cx="66" cy="33" r="8" fill="#7a5cc9"/><text x="66" y="36.4">1</text>
-    <circle cx="24" cy="82" r="8" fill="#8a7ff0"/><text x="24" y="85.4">2</text>
-    <circle cx="108" cy="82" r="8" fill="#8a7ff0"/><text x="108" y="85.4">2</text>
-    <circle cx="66" cy="110" r="8" fill="#e8b26a"/><text x="66" y="113.4">3</text>
-  </g>
-</svg>
-        <ul class="lp-tech">
-          <li><b>레이어드컷</b><span>롱 기장의 무게를 덜고 컬이 살아날 층을 설계합니다.</span></li><li><b>디지털 열 · 로드</b><span>로드를 작은 단위로 나눠 탱글한 탄력 컬을 만듭니다.</span></li><li><b>앞머리 펌(선택)</b><span>함께하면 얼굴선을 감싸 더 어려 보이는 분위기를 연출합니다.</span></li>
+  <!-- ② 일반 펌 vs 젤르헤어 젤리펌 -->
+  <section class="jp-sec jp-cmp" aria-label="일반 펌과 젤르헤어 젤리펌 비교">
+    <p class="jp-sec-k">COMPARE</p>
+    <h3 class="jp-sec-t">일반 펌 vs <em>젤르헤어 젤리펌</em></h3>
+    <p class="jp-sec-sub">같은 롱머리도 층 설계와 롯드·열 조절에서 차이가 납니다</p>
+    <div class="jp-cmp-grid">
+      <div class="jp-cmp-card bad">
+        <span class="jp-cmp-head">일반 펌</span>
+        <svg class="jp-cmp-svg" viewBox="0 0 132 118" role="img" aria-label="일반 펌 도해 — 두상 위에서 본 모발이 방향과 볼륨이 제각각으로 뻗은 모습">
+          <defs>
+            <marker id="jp-b-arr-bad" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8594f"/></marker>
+          </defs>
+          <text x="66" y="9" text-anchor="middle" font-size="7.5" letter-spacing="1" fill="#9a9ab0">TOP VIEW</text>
+          <ellipse cx="66" cy="59" rx="41" ry="46" fill="#f3f4fc" stroke="#c9cbe6" stroke-width="1.4"/>
+          <circle cx="66" cy="52" r="5.2" fill="#d8d9f0"/>
+          <g fill="none" stroke="#c8594f" stroke-width="2" stroke-linecap="round" marker-end="url(#jp-b-arr-bad)">
+            <path d="M66 49 L66 21"/>
+            <path d="M61 56 L30 66"/>
+            <path d="M71 56 L102 66"/>
+            <path d="M62 62 L44 99"/>
+            <path d="M70 62 L88 99"/>
+          </g>
+          <text x="66" y="112" text-anchor="middle" font-size="6.6" font-weight="600" fill="#9a6a66">방향·볼륨 제각각</text>
+        </svg>
+        <ul class="jp-cmp-list">
+          <li><i aria-hidden="true">✕</i>큰 롯드로 한 번에 감기</li>
+          <li><i aria-hidden="true">✕</i>무거워 뭉치는 롱 기장</li>
+          <li><i aria-hidden="true">✕</i>자라면 축 처지는 컬</li>
+        </ul>
+      </div>
+      <div class="jp-cmp-card good">
+        <span class="jp-cmp-head">젤르헤어 젤리펌</span>
+        <svg class="jp-cmp-svg" viewBox="0 0 132 118" role="img" aria-label="젤르헤어 젤리펌 도해 — 두상 위에서 본 모발이 뿌리부터 끝까지 S컬 흐름으로 이어지고 층별로 탄력이 살아난 모습">
+          <defs>
+            <marker id="jp-b-arr-good" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a5cc9"/></marker>
+          </defs>
+          <text x="66" y="9" text-anchor="middle" font-size="7.5" letter-spacing="1" fill="#9a9ab0">TOP VIEW</text>
+          <ellipse cx="66" cy="59" rx="41" ry="46" fill="#f3f4fc" stroke="#c9cbe6" stroke-width="1.4"/>
+          <circle cx="66" cy="52" r="5.2" fill="#d8d9f0"/>
+          <g fill="none" stroke="#7a5cc9" stroke-width="2.1" stroke-linecap="round" marker-end="url(#jp-b-arr-good)">
+            <path d="M64 48 C48 58 44 76 50 98 C54 108 64 106 66 98"/>
+            <path d="M68 48 C84 58 88 76 82 98 C78 108 68 106 66 98"/>
+            <path d="M66 52 C58 66 58 86 64 104"/>
+          </g>
+          <circle cx="46" cy="78" r="9" fill="#e9c4bd" opacity=".6"/>
+          <circle cx="86" cy="78" r="9" fill="#e9c4bd" opacity=".6"/>
+          <text x="66" y="112" text-anchor="middle" font-size="6.6" font-weight="600" fill="#8a5f6a">뿌리~끝 S컬 존</text>
+        </svg>
+        <ul class="jp-cmp-list">
+          <li><i aria-hidden="true">✓</i>레이어드 층으로 무게 덜기</li>
+          <li><i aria-hidden="true">✓</i>층별 롯드 크기·열 맞춤</li>
+          <li><i aria-hidden="true">✓</i>뿌리부터 끝까지 탄력 S컬</li>
         </ul>
       </div>
     </div>
+  </section>
 
-    <div class="lp-point">
-      <span class="lp-tag">Point 03</span>
-      <h4>유지력 &amp; 손질 편의성</h4>
-      <p class="lp-point-sub">컬이 금방 풀리지 않고 손질이 편한지 비교해 보세요.</p>
-      <div class="lp-bars" role="img" aria-label="일반 시술과 젤르헤어 맞춤 시술의 유지력·손질 편의성 정성 비교 막대 그래프">
-        <div class="bc-metric">
-  <p class="bc-name">컬 유지력</p>
-  <div class="bc-line"><span class="bc-key">일반 시술</span><span class="bc-track"><i style="width:48%"></i></span><span class="bc-val">보통</span></div>
-  <div class="bc-line"><span class="bc-key on">젤르헤어</span><span class="bc-track"><i class="on" style="width:88%"></i></span><span class="bc-val">높음</span></div>
-</div>
-<div class="bc-metric">
-  <p class="bc-name">손질 편의</p>
-  <div class="bc-line"><span class="bc-key">일반 시술</span><span class="bc-track"><i style="width:40%"></i></span><span class="bc-val">보통</span></div>
-  <div class="bc-line"><span class="bc-key on">젤르헤어</span><span class="bc-track"><i class="on" style="width:80%"></i></span><span class="bc-val">높음</span></div>
-</div>
-<div class="bc-metric">
-  <p class="bc-name">자라난 뒤 볼륨</p>
-  <div class="bc-line"><span class="bc-key">일반 시술</span><span class="bc-track"><i style="width:45%"></i></span><span class="bc-val">보통</span></div>
-  <div class="bc-line"><span class="bc-key on">젤르헤어</span><span class="bc-track"><i class="on" style="width:82%"></i></span><span class="bc-val">높음</span></div>
-</div>
+  <!-- ③ 젤르헤어 젤리펌 시술 핵심 — 2박스 -->
+  <section class="jp-sec jp-core" aria-label="젤르헤어 젤리펌 시술 핵심">
+    <p class="jp-sec-k">JELLY PERM · KEY POINT</p>
+    <h3 class="jp-sec-t">젤르헤어 <em>젤리펌 시술 핵심</em></h3>
+    <p class="jp-sec-sub">층으로 무게를 덜고, 층별로 다른 롯드로 탄력을 설계합니다</p>
+    <div class="jp-core-grid">
+      <div class="jp-core-card">
+        <figure class="jp-core-fig">
+          <img src="assets/jelly-core-1.jpg" width="480" height="360" alt="젤리펌 정면 클로즈업 — 앞머리와 옆 얼굴선을 감싸며 가볍게 층 진 탄력 컬" loading="lazy" decoding="async">
+          <span class="jp-core-pill">가벼운 층</span>
+        </figure>
+        <b>레이어드컷으로 무게 덜기</b>
+        <p>숱 많은 롱머리의 무게를 덜어, 컬이 살아날 층을 만듭니다.</p>
       </div>
-      <p class="bc-note">경험을 바탕으로 한 정성 비교입니다. 모발 상태·손질 습관·시술 조합에 따라 차이가 있습니다.</p>
+      <div class="jp-core-card">
+        <figure class="jp-core-fig">
+          <img src="assets/jelly-core-2.jpg" width="480" height="360" alt="젤리펌 측면 클로즈업 — 어깨선 아래로 흐르는 탱글한 S컬" loading="lazy" decoding="async">
+          <span class="jp-core-pill">탄력 S컬</span>
+        </figure>
+        <b>층별 롯드 · 디지털 열</b>
+        <p>층마다 롯드 크기를 달리해 뿌리부터 끝까지 탄력 있는 S컬을 만듭니다.</p>
+      </div>
+    </div>
+    <p class="jp-core-txt"><b>레이어드 층</b>으로 무게를 덜고 <b>층별 롯드와 디지털 열</b>로 뿌리부터 끝까지 탄력을 잡아, 묶어도 컬이 살아 있는 롱 스타일을 완성합니다.</p>
+  </section>
+
+  <!-- ④ 한눈에 보고 짚어보자! 젤리펌 핵심 포인트 01~04 -->
+  <section class="jp-pts" aria-label="한눈에 보고 짚어보는 젤리펌 핵심 포인트">
+    <p class="jp-pts-k">한눈에 보고 짚어보자!</p>
+    <h3 class="jp-pts-t">젤리펌 <em>핵심 포인트</em></h3>
+    <ol class="jp-pts-grid">
+      <li class="jp-pt">
+        <span class="jp-pt-k">POINT 01</span>
+        <span class="jp-pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8c2.5-2 5-2 7.5 0s5 2 8 0"/><path d="M4 13c2.5-2 5-2 7.5 0s5 2 8 0"/><path d="M8 18c1.3-1 2.7-1 4 0s2.7 1 4 0"/></svg></span>
+        <b>뿌리부터 살아나는<br>탄력 S컬</b>
+      </li>
+      <li class="jp-pt">
+        <span class="jp-pt-k">POINT 02</span>
+        <span class="jp-pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3.5 8.5 12 13l8.5-4.5L12 4Z"/><path d="m4 12.5 8 4.3 8-4.3"/><path d="m4 16.5 8 4.3 8-4.3"/></svg></span>
+        <b>숱 많은 롱머리도<br>가볍게, 레이어드</b>
+      </li>
+      <li class="jp-pt">
+        <span class="jp-pt-k">POINT 03</span>
+        <span class="jp-pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="m7.5 10.5 4.5-4.5 4.5 4.5"/><path d="M5 20.5h14"/></svg></span>
+        <b>묶어도 살아 있는<br>아래쪽 탄력 볼륨</b>
+      </li>
+      <li class="jp-pt">
+        <span class="jp-pt-k">POINT 04</span>
+        <span class="jp-pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg></span>
+        <b>현 실장 1:1<br>상담부터 마무리까지</b>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ⑤ 이런 분들께 추천합니다 1~5 -->
+  <section class="jp-recs" aria-label="이런 분들께 추천합니다">
+    <p class="jp-recs-k">JELLY PERM · RECOMMEND</p>
+    <h3 class="jp-recs-t">이런 분들께 <em>추천합니다</em></h3>
+    <div class="jp-recs-inner">
+      <ol class="jp-rec-list">
+        <li><span class="jp-rec-n">1</span><p>풍성한 <b>볼륨과 탄탄한 컬링</b>을 원하는 분</p></li>
+        <li><span class="jp-rec-n">2</span><p>숱이 많아 <b>롱 기장이 무겁고 답답하게</b> 느껴지는 분</p></li>
+        <li><span class="jp-rec-n">3</span><p><b>각진 얼굴형</b>을 탱글한 컬로 부드럽게 감싸고 싶은 분</p></li>
+        <li><span class="jp-rec-n">4</span><p>컬이 <b>금방 풀려</b> 아쉬웠던 분</p></li>
+        <li><span class="jp-rec-n">5</span><p>머리를 묶어도 <b>앞머리·옆머리 컬</b>이 살아 있으면 좋겠다는 분</p></li>
+      </ol>
+      <figure class="jp-recs-fig">
+        <img src="assets/style-jellyperm-2.jpg" width="900" height="987" alt="젤리펌 완성 측면 — 어깨선 아래로 흐르는 탱글한 S컬" loading="lazy" decoding="async">
+        <figcaption>젤리펌 측면 — 추천 얼굴형·모질: 각진형 · 숱이 많은 모발</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="tp-box lp-recs-wrap">
-    <h3>젤리펌, 이런 분들께 추천합니다</h3>
-    <ul class="lp-chips" aria-label="추천 얼굴형과 모질"><li><span class="lp-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.4" y="4.4" width="15.2" height="15.2" rx="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="11" r="1.1" fill="currentColor"/><circle cx="15" cy="11" r="1.1" fill="currentColor"/><path d="M8.6 15.2h6.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>각진형</li><li><span class="lp-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6v12M7 5v14M9.5 6v12M12 5v14M14.5 6v12M17 5v14M19.5 6v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>숱이 많은 모발</li></ul>
-    <ol class="lp-recs">
-      <li><span class="lp-rec-n">Point 1</span><span>풍성한 볼륨과 탄탄한 컬링을 원하는 분</span></li><li><span class="lp-rec-n">Point 2</span><span>숱이 많아 롱 기장이 무겁고 답답하게 느껴지는 분</span></li><li><span class="lp-rec-n">Point 3</span><span>각진 얼굴형을 탱글한 컬로 부드럽게 감싸고 싶은 분</span></li><li><span class="lp-rec-n">Point 4</span><span>컬이 금방 풀려 아쉬웠던 분</span></li><li><span class="lp-rec-n">Point 5</span><span>머리를 묶어도 앞머리·옆머리 컬이 살아 있으면 좋겠다는 분</span></li>
+  <!-- ⑥ 시술 과정 & 손질 포인트 -->
+  <section class="jp-sec jp-steps" aria-label="젤리펌 시술 과정과 손질 포인트">
+    <p class="jp-sec-k">PROCESS · CARE</p>
+    <h3 class="jp-sec-t">시술 과정 &amp; <em>손질 포인트</em></h3>
+    <p class="jp-sec-sub">상담부터 마무리까지 현 실장이 1:1로 진행합니다</p>
+    <ol class="jp-steps-list">
+      <li><span class="jp-step-n">01</span><div><b>상담 · 모발 진단</b><span>얼굴형·모질·손상도와 원하는 컬의 강도를 확인합니다.</span></div></li>
+      <li><span class="jp-step-n">02</span><div><b>레이어드컷</b><span>롱 기장에 층을 넣어 컬이 살아날 바탕을 만듭니다.</span></div></li>
+      <li><span class="jp-step-n">03</span><div><b>1제 연화</b><span>시스틴 결합을 풀어 모발을 유연하게 만듭니다.</span></div></li>
+      <li><span class="jp-step-n">04</span><div><b>로드 와인딩 · 디지털 열</b><span>층별로 로드 크기를 달리해 감고 디지털 열로 굴곡을 기억시킵니다.</span></div></li>
+      <li><span class="jp-step-n">05</span><div><b>2제 고정 · 마무리</b><span>2제로 컬을 고정하고 중화·세정 후 마무리합니다.</span></div></li>
     </ol>
-  </section>
-
-  <section class="tp-box">
-    <h3>시술 과정</h3>
-    <ol class="tp-steps">
-      <li><strong>상담 · 모발 진단</strong> 얼굴형·모질·손상도와 원하는 컬의 강도를 확인합니다.</li><li><strong>레이어드컷</strong> 롱 기장에 층을 넣어 컬이 살아날 바탕을 만듭니다.</li><li><strong>1제 연화</strong> 시스틴 결합을 풀어 모발을 유연하게 만듭니다.</li><li><strong>로드 와인딩 · 디지털 열</strong> 층별로 로드 크기를 달리해 감고 디지털 열로 굴곡을 기억시킵니다.</li><li><strong>2제 고정 · 마무리</strong> 2제로 컬을 고정하고 중화·세정 후 마무리합니다.</li>
-    </ol>
-  </section>
-
-  <section class="tp-box">
-    <h3>손질 · 유지 팁</h3>
-    <ul class="lp-tips">
-      <li>펌 후 48시간은 머리감기·목욕을 피해 주세요.</li><li>세미웨트 상태에서 컬 크림·에센스를 컬을 위로 쥐어 넣듯 발라 주세요.</li><li>잠잘 때는 느슨하게 묶거나 실크 스카프를 쓰면 컬이 덜 풀립니다.</li><li>2~3개월 뒤 커트로 끝부분만 다듬으면 탱글한 컬이 오래갑니다.</li>
+    <h4 class="jp-tips-t">손질 · 유지 팁</h4>
+    <ul class="jp-tips">
+      <li>펌 후 48시간은 머리감기·목욕을 피해 주세요.</li>
+      <li>세미웨트 상태에서 컬 크림·에센스를 컬을 위로 쥐어 넣듯 발라 주세요.</li>
+      <li>잠잘 때는 느슨하게 묶거나 실크 스카프를 쓰면 컬이 덜 풀립니다.</li>
+      <li>2~3개월 뒤 커트로 끝부분만 다듬으면 탱글한 컬이 오래갑니다.</li>
     </ul>
   </section>
 
-  <section class="tp-box">
-    <h3>요즘 인기 키워드 태그</h3>
-    <ul class="tp-tags">
-      <li>#젤리펌</li><li>#히피펌</li><li>#레이어드컷</li><li>#디지털펌</li><li>#여성롱</li><li>#볼륨펌</li><li>#앞머리펌</li><li>#웨이브펌</li>
-    </ul>
+  <!-- ⑦ 가격 안내 · 예약 CTA -->
+  <section class="jp-pricebar lp-trust" aria-label="젤리펌 가격과 예약 안내">
+    <p class="lp-trust-kicker">PRICE · RESERVATION</p>
+    <h3 class="lp-trust-title">젤리펌 가격 · 예약 안내</h3>
+    <div class="lp-price">
+      <h4>최신 가격 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
+      <ul class="plist">
+        <li><span class="pname">젤리펌<small>커트 포함 · 기장 추가 없음 (2026-10-02 가격표)</small></span><span class="pprice">198,000원</span></li>
+        <li><span class="pname">열펌 롱<small>커트·스타일링 포함</small></span><span class="pprice">198,000원</span></li>
+        <li><span class="pname">여성 디자인컷<small>레이어드컷 포함</small></span><span class="pprice">35,000원</span></li>
+      </ul>
+      <p class="tr-fine">젤리펌은 숏 132,000 · 보브 132,000 · 미디움 165,000 · 롱 198,000원(열펌 기장별) 기준입니다.</p>
+      <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
+    </div>
+    <div class="tp-cta">
+      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+      <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 톡톡 문의</a>
+    </div>
+    <div class="tp-prevnext">
+      <a href="#wind-perm"><small>이전 시술</small>← 윈드펌</a>
+      <a class="next" href="#build-perm"><small>다음 시술</small>빌드펌 →</a>
+    </div>
   </section>
-
-<section class="lp-trust" aria-label="젤르헤어, 왜 젤르헤어일까요?">
-  <p class="lp-trust-kicker">WHY ZELE HAIR</p>
-  <h3 class="lp-trust-title">젤르헤어, 왜 젤르헤어일까요?</h3>
-  <div class="lp-trust-grid">
-    <div class="lp-trust-card"><span class="lp-trust-ico">01</span><b>맨즈·디자인 선두주자</b><p>조현진 원장이 남성 커트·맨즈펌·다운펌·모류교정을 1:1 맞춤으로 상담부터 시술까지 직접 맡습니다.</p></div>
-    <div class="lp-trust-card"><span class="lp-trust-ico">02</span><b>경력 20년차 · 해외 5년</b><p>아일랜드 3년·뉴질랜드 1년·호주 1년, 해외 살롱 현장에서 다진 기본기로 모질과 두상을 분석합니다.</p></div>
-    <div class="lp-trust-card"><span class="lp-trust-ico">03</span><b>원장·실장 전담 시술</b><p>현 실장이 젤리펌 상담부터 레이어드컷·펌·마무리까지 한 분이 끝까지 전담합니다.</p></div>
-    <div class="lp-trust-card"><span class="lp-trust-ico">04</span><b>문정동 한 자리 10년</b><p>문정고 후문 같은 자리에서 10년, 이웃과 단골이 머무는 동네 미용실입니다.</p></div>
-  </div>
-  <div class="lp-price">
-    <h4>최신 가격 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
-    <ul class="plist">
-      <li><span class="pname">젤리펌<small>커트 포함 · 기장 추가 없음 (2026-10-02 가격표)</small></span><span class="pprice">198,000원</span></li>
-      <li><span class="pname">열펌 롱<small>커트·스타일링 포함</small></span><span class="pprice">198,000원</span></li>
-      <li><span class="pname">여성 디자인컷<small>레이어드컷 포함</small></span><span class="pprice">35,000원</span></li>
-    </ul>
-    <p class="tr-fine">젤리펌은 숏 132,000 · 보브 132,000 · 미디움 165,000 · 롱 198,000원(열펌 기장별) 기준입니다.</p>
-    <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
-  </div>
-  <div class="tp-cta">
-    <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
-    <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
-  </div>
-  <div class="tp-prevnext">
-    <a href="#wind-perm"><small>이전 시술</small>← 윈드펌</a>
-    <a class="next" href="#build-perm"><small>다음 시술</small>빌드펌 →</a>
-  </div>
-</section>
 </article>
 
 <!-- 06 BUILD PERM -->
@@ -2448,7 +2591,7 @@ button{font:inherit}
   <p class="lt-recs-kicker">젤르헤어 다운펌</p>
   <h3 class="lt-recs-title">이런 분들께 추천합니다</h3>
   <div class="lt-recs-card">
-    <ol class="lt-rec-list"><li><span class="lt-rec-n">Point.1</span><mark>아침마다 뜨는 옆머리·윗머리가 신경 쓰이는 분</mark></li><li><span class="lt-rec-n">Point.2</span><mark>갈라지는 가르마, 뒤로 자라는 백머리가 고민인 분</mark></li><li><span class="lt-rec-n">Point.3</span><mark>곱슬·뻣뻣한 모질을 차분하게 누르고 싶은 분</mark></li><li><span class="lt-rec-n">Point.4</span><mark>열(아이롱) 부담이 적은 냉펌을 원하는 분</mark></li><li><span class="lt-rec-n">Point.5</span><mark>짧은 남성 커트를 깔끔하게 유지하고 싶은 분</mark></li><li><span class="lt-rec-n">Point.6</span><mark>아침 손질 시간을 줄이고 싶은 분</mark></li></ol>
+    <ol class="lt-rec-list"><li><span class="lt-rec-n">Point.1</span><span class="lt-rec-hl">아침마다 뜨는 옆머리·윗머리가 신경 쓰이는 분</span></li><li><span class="lt-rec-n">Point.2</span><span class="lt-rec-hl">갈라지는 가르마, 뒤로 자라는 백머리가 고민인 분</span></li><li><span class="lt-rec-n">Point.3</span><span class="lt-rec-hl">곱슬·뻣뻣한 모질을 차분하게 누르고 싶은 분</span></li><li><span class="lt-rec-n">Point.4</span><span class="lt-rec-hl">열(아이롱) 부담이 적은 냉펌을 원하는 분</span></li><li><span class="lt-rec-n">Point.5</span><span class="lt-rec-hl">짧은 남성 커트를 깔끔하게 유지하고 싶은 분</span></li><li><span class="lt-rec-n">Point.6</span><span class="lt-rec-hl">아침 손질 시간을 줄이고 싶은 분</span></li></ol>
   </div>
 </section>
 <section class="tp-box">
@@ -2542,7 +2685,7 @@ button{font:inherit}
   <p class="lt-recs-kicker">젤르헤어 앞머리 모류교정</p>
   <h3 class="lt-recs-title">이런 분들께 추천합니다</h3>
   <div class="lt-recs-card">
-    <ol class="lt-rec-list"><li><span class="lt-rec-n">Point.1</span><mark>M자 이마 때문에 앞머리를 내려도 이마가 드러나는 분</mark></li><li><span class="lt-rec-n">Point.2</span><mark>아침마다 앞머리가 갈라져 손이 가는 분</mark></li><li><span class="lt-rec-n">Point.3</span><mark>위로 뜨는 뿌리 때문에 앞머리가 들리는 분</mark></li><li><span class="lt-rec-n">Point.4</span><mark>앞머리펌을 했지만 금방 풀려 본 적 있는 분</mark></li><li><span class="lt-rec-n">Point.5</span><mark>시스루 앞머리·가르마 스타일을 유지하고 싶은 분</mark></li><li><span class="lt-rec-n">Point.6</span><mark>뜨는 옆머리까지 함께 정리하고 싶은 분</mark></li></ol>
+    <ol class="lt-rec-list"><li><span class="lt-rec-n">Point.1</span><span class="lt-rec-hl">M자 이마 때문에 앞머리를 내려도 이마가 드러나는 분</span></li><li><span class="lt-rec-n">Point.2</span><span class="lt-rec-hl">아침마다 앞머리가 갈라져 손이 가는 분</span></li><li><span class="lt-rec-n">Point.3</span><span class="lt-rec-hl">위로 뜨는 뿌리 때문에 앞머리가 들리는 분</span></li><li><span class="lt-rec-n">Point.4</span><span class="lt-rec-hl">앞머리펌을 했지만 금방 풀려 본 적 있는 분</span></li><li><span class="lt-rec-n">Point.5</span><span class="lt-rec-hl">시스루 앞머리·가르마 스타일을 유지하고 싶은 분</span></li><li><span class="lt-rec-n">Point.6</span><span class="lt-rec-hl">뜨는 옆머리까지 함께 정리하고 싶은 분</span></li></ol>
   </div>
 </section>
 <section class="tp-box">
@@ -2946,10 +3089,6 @@ button{font:inherit}
   </section>
 
   <div class="tp-tip"><strong>젤르헤어 포인트</strong> 새치를 까맣게 덮는 대신 모발 톤에 맞는 자연스러운 컬러로 커버하고, 커트와 드라이로 가르마 스타일까지 정돈합니다.</div>
-
-  <div class="tp-gallery">
-    <figure class="wide"><img src="assets/gallery-secret-twotone.jpg" width="720" height="1280" alt="시크릿 투톤 — 겉머리는 차분한 브라운, 안쪽 레이어는 핑크로 반전된 컬러" loading="lazy" decoding="async"><figcaption>시크릿 투톤 — 겉은 차분, 안은 핑크</figcaption></figure>
-  </div>
 
   <div class="tp-cta">
     <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
