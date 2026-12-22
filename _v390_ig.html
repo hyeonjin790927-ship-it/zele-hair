@@ -8,6 +8,14 @@ var p = new URLSearchParams(location.search);
 var f = document.getElementById('f');
 if (p.get('h')) f.style.height = parseInt(p.get('h'),10) + 'px';
 if (p.get('click')) f.className = '';
+f.addEventListener('load', function(){
+  try{
+    var d = f.contentDocument;
+    var st = d.createElement('style');
+    st.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}';
+    d.head.appendChild(st);
+  }catch(e){}
+});
 f.src = p.get('u') ? decodeURIComponent(p.get('u')) : 'index.html#styles';
 </script>
 </body></html>
