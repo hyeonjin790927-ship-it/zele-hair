@@ -381,14 +381,36 @@ button{font:inherit}
 .sec-desc{margin-top:8px;font-size:.88rem;color:var(--muted);line-height:1.6}
 .sec-link{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:.82rem;font-weight:700;color:var(--point)}
 
-/* styles (real single-photo styles) 2x2 mobile / 4 col PC */
-.styles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.st-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(20,20,50,.06);transition:transform .2s,box-shadow .2s}
-.st-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,20,50,.10)}
-.st-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;background:#f4f4f8}
-.st-cap{padding:9px 10px 11px;display:flex;flex-direction:column;gap:2px}
-.st-tag{font-family:var(--serif);font-size:.64rem;font-weight:700;letter-spacing:.14em;color:var(--point)}
-.st-name{font-size:.84rem;font-weight:700;line-height:1.4;color:var(--ink)}
+/* instagram reel carousel (리팅TV 스타일: 가로 자동 슬라이드) */
+.ig-sec{padding:40px 0 34px;background:#fff}
+.ig-head{text-align:center;padding:0 18px}
+.ig-kicker{font-size:.78rem;font-weight:800;letter-spacing:.22em;color:var(--point);text-transform:uppercase;line-height:1}
+.ig-title{margin-top:10px;font-family:'Noto Sans KR',var(--sans);font-weight:800;font-size:clamp(1.72rem,7.6vw,2.5rem);letter-spacing:-.03em;line-height:1.24;color:var(--ink)}
+.ig-viewport{position:relative;margin-top:20px}
+.ig-track{--ig-card:72vw;position:relative;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px calc((100% - var(--ig-card)) / 2) 10px;cursor:grab}
+.ig-track::-webkit-scrollbar{display:none}
+.ig-track.is-dragging{scroll-snap-type:none;cursor:grabbing}
+.ig-track.is-dragging .ig-card{pointer-events:none}
+.ig-card{flex:0 0 var(--ig-card);scroll-snap-align:center;display:flex;flex-direction:column;min-width:0;color:var(--ink);-webkit-user-drag:none;user-select:none}
+.ig-thumb{display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:3px solid var(--ig-c,var(--point));background:#f3f3fa;box-shadow:0 10px 24px rgba(20,20,50,.10)}
+.ig-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ig-meta{display:flex;align-items:center;gap:8px;margin-top:10px;padding:0 2px;min-width:0}
+.ig-avatar{flex:0 0 26px;width:26px;height:26px;border-radius:50%;overflow:hidden;background:#fff;border:1.5px solid #d9d9ee;display:inline-flex;align-items:center;justify-content:center}
+.ig-avatar img{width:100%;height:100%;object-fit:contain;padding:3px}
+.ig-cap{flex:1;min-width:0;font-size:.86rem;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ig-prog{position:relative;width:calc(100% - 44px);max-width:900px;height:2px;margin:16px auto 0;border-radius:2px;background:#e3e3ec;overflow:hidden}
+.ig-prog-fill{position:absolute;left:0;top:-1px;height:4px;width:12.5%;border-radius:2px;background:var(--point);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.ig-more{display:block;width:max-content;margin:22px auto 0;padding-bottom:3px;font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.ig-more:hover{color:var(--point);border-color:var(--point)}
+@media (min-width:760px){
+  .ig-sec{padding:56px 0 48px}
+  .ig-track{--ig-card:min(31vw,340px);gap:18px;padding-top:8px}
+  .ig-thumb{border-radius:22px}
+  .ig-cap{font-size:.94rem}
+  .ig-prog{width:calc(100% - 120px)}
+  .ig-more{margin-top:24px;font-size:.86rem}
+}
+@media (prefers-reduced-motion:reduce){.ig-prog-fill{transition:none}}
 
 /* treatments carousel */
 .tr-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 18px 6px;margin:0 -18px}
@@ -496,7 +518,6 @@ button{font:inherit}
   .hs-main{width:min(46%,260px)}
   .hero-ctrl{bottom:18px}
   .section{padding:64px 0}
-  .styles-grid{grid-template-columns:repeat(4,1fr);gap:14px}
   .tr-track{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;overflow:visible;margin:0;padding:0}
   .tr-card{flex:none;max-width:none}
   .stylists-grid{gap:16px}
@@ -676,7 +697,7 @@ button{font:inherit}
       <span class="brand-txt" aria-hidden="true">ZELE HAIR<span class="brand-kr">젤르헤어</span></span>
     </a>
     <nav class="main-nav" aria-label="주요 메뉴">
-      <a href="#styles">실제 스타일</a>
+      <a href="#styles">젤르 인스타</a>
       <a href="#treatments">대표 시술</a>
       <a href="#stylists">원장·실장</a>
       <a href="#price">가격표</a>
@@ -696,7 +717,7 @@ button{font:inherit}
   <nav class="site-menu" id="site-menu" hidden aria-label="모바일 메뉴">
     <ul>
       <li class="sm-group">ZELE HAIR</li>
-      <li><a href="#styles">실제 스타일</a></li>
+      <li><a href="#styles">젤르 인스타</a></li>
       <li><a href="#treatments">대표 시술</a></li>
       <li><a href="#stylists">원장·실장</a></li>
       <li><a href="#price">시술 가격표</a></li>
@@ -862,33 +883,74 @@ button{font:inherit}
   </div>
 </section>
 
-<!-- ============ REAL STYLES (2x2 / 4col) ============ -->
-<section class="section" id="styles" aria-labelledby="styles-title">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-kicker">REAL STYLES · ZELE HAIR</p>
-      <h2 class="sec-title" id="styles-title">실제 스타일</h2>
-      <p class="sec-desc">문정동 미용실 젤르헤어에서 실제로 시술한 스타일입니다. 카드를 누르면 시술 상세로 이동합니다.</p>
-    </div>
-    <div class="styles-grid reveal">
-      <a class="st-card" href="treatments.html#as-perm"><img src="assets/style-asperm-1.jpg" width="807" height="739" alt="애즈펌 완성 정면 — 베이지 셔츠 차림, 이마를 살짝 비추는 시스루 앞머리와 자연스러운 볼륨" loading="lazy" decoding="async"><span class="st-cap"><span class="st-tag">AS PERM · PART</span><span class="st-name">애즈펌·가르마펌 — 가르마가 살아나는 볼륨</span></span></a><a class="st-card" href="treatments.html#drop-cut">
-        <img src="assets/style-dropcut-2.jpg" width="704" height="842" alt="드롭컷 완성 측면 — 귀 라인을 덮는 옆머리와 슬림한 뒷머리·네프" loading="lazy" decoding="async">
-        <span class="st-cap"><span class="st-tag">DROP CUT</span><span class="st-name">드롭컷 — 둥근 두상 라인</span></span>
+<!-- ============ INSTAGRAM (리팅TV 스타일 가로 자동 슬라이드) ============ -->
+<section class="section ig-sec" id="styles" aria-labelledby="styles-title">
+  <div class="ig-head reveal">
+    <p class="ig-kicker">INSTAGRAM</p>
+    <h2 class="ig-title" id="styles-title">젤르헤어의 모든 것!<br>젤르 인스타</h2>
+  </div>
+  <div class="ig-viewport reveal">
+    <div class="ig-track" id="ig-track" role="group" aria-roledescription="carousel" aria-label="젤르헤어 인스타그램 릴스 — 좌우로 넘겨 보세요">
+      <a class="ig-card" href="https://www.instagram.com/p/DhNRZqWTfv6/" target="_blank" rel="noopener" style="--ig-c:#ff8a3d" aria-label="인스타그램에서 보기 — 가르마가 살아나는 애즈펌·가르마펌 (새 창)">
+        <span class="ig-thumb"><img src="assets/ig-anje-partperm.jpg" width="640" height="800" alt="가르마가 살아나는 애즈펌·가르마펌 — 시스루 앞머리와 가르마 볼륨" loading="lazy" decoding="async"></span>
+        <span class="ig-meta">
+          <span class="ig-avatar"><img src="assets/logo-mark-ink.png" alt="" width="26" height="26" aria-hidden="true"></span>
+          <span class="ig-cap">가르마가 살아나는 애즈펌·가르마펌</span>
+        </span>
       </a>
-      <a class="st-card" href="treatments.html#leaf-perm">
-        <img src="assets/style-leafperm-2.jpg" width="900" height="1156" alt="리프펌 완성 측면 — 나뭇잎 곡선을 닮은 자연스러운 C컬" loading="lazy" decoding="async">
-        <span class="st-cap"><span class="st-tag">LEAF PERM</span><span class="st-name">리프펌 — 바람이 지나간 결</span></span>
+      <a class="ig-card" href="https://www.instagram.com/reel/DhKs0G-zO0h/" target="_blank" rel="noopener" style="--ig-c:#2bb3e6" aria-label="인스타그램에서 보기 — 새치염색, 까맣게 말고 자연스러운 톤 + 가르마 스타일 (새 창)">
+        <span class="ig-thumb"><img src="assets/ig-mens-gray-partperm.jpg" width="640" height="800" alt="남자 새치염색 + 가르마 스타일링 — BEFORE/AFTER 비교" loading="lazy" decoding="async"></span>
+        <span class="ig-meta">
+          <span class="ig-avatar"><img src="assets/logo-mark-ink.png" alt="" width="26" height="26" aria-hidden="true"></span>
+          <span class="ig-cap">새치염색, 까맣게 말고 자연스러운 톤 + 가르마 스타일</span>
+        </span>
       </a>
-      <a class="st-card" href="treatments.html#wind-perm">
-        <img src="assets/style-windperm-2.jpg" width="873" height="870" alt="윈드펌 완성 측면 — 가벼운 층감과 얼굴선을 감싸는 부드러운 C컬" loading="lazy" decoding="async">
-        <span class="st-cap"><span class="st-tag">WIND PERM</span><span class="st-name">윈드펌 — 가벼운 중단발</span></span>
+      <a class="ig-card" href="https://www.instagram.com/reel/DhIH4TzzwP1/" target="_blank" rel="noopener" style="--ig-c:#17b890" aria-label="인스타그램에서 보기 — 시크릿 투톤, 겉은 차분 안은 핑크 반전 (새 창)">
+        <span class="ig-thumb"><img src="assets/ig-secret-twotone.jpg" width="640" height="800" alt="시크릿 투톤 — 겉은 차분한 브라운, 안쪽은 핑크 반전 컬러" loading="lazy" decoding="async"></span>
+        <span class="ig-meta">
+          <span class="ig-avatar"><img src="assets/logo-mark-ink.png" alt="" width="26" height="26" aria-hidden="true"></span>
+          <span class="ig-cap">시크릿 투톤 — 겉은 차분, 안은 핑크 반전</span>
+        </span>
       </a>
-      <a class="st-card" href="treatments.html#jelly-perm">
-        <img src="assets/style-jellyperm-2.jpg" width="900" height="987" alt="젤리펌 완성 측면 — 탱글한 컬감과 자연스러운 볼륨" loading="lazy" decoding="async">
-        <span class="st-cap"><span class="st-tag">JELLY PERM</span><span class="st-name">젤리펌 — 탱글한 S컬</span></span>
+      <a class="ig-card" href="https://www.instagram.com/p/DhFjEwdz7rJ/" target="_blank" rel="noopener" style="--ig-c:#8b5cf6" aria-label="인스타그램에서 보기 — 가르마 하나로 달라지는 남자 머리 (새 창)">
+        <span class="ig-thumb"><img src="assets/ig-mens-partperm.jpg" width="640" height="800" alt="남자 가르마펌·애즈펌 — 가르마 하나로 달라지는 남자 머리" loading="lazy" decoding="async"></span>
+        <span class="ig-meta">
+          <span class="ig-avatar"><img src="assets/logo-mark-ink.png" alt="" width="26" height="26" aria-hidden="true"></span>
+          <span class="ig-cap">가르마 하나로 달라지는 남자 머리</span>
+        </span>
+      </a>
+      <a class="ig-card" href="https://www.instagram.com/p/DhC-QDkzoRs/" target="_blank" rel="noopener" style="--ig-c:#ff6584" aria-label="인스타그램에서 보기 — M자 이마, 아이롱 뿌리 모류교정 (새 창)">
+        <span class="ig-thumb"><img src="assets/ig-bangs-direction.jpg" width="640" height="800" alt="앞머리 모류교정 아이롱펌 — M자 이마, 아이롱 뿌리 모류교정" loading="lazy" decoding="async"></span>
+        <span class="ig-meta">
+          <span class="ig-avatar"><img src="assets/logo-mark-ink.png" alt="" width="26" height="26" aria-hidden="true"></span>
+          <span class="ig-cap">M자 이마, 아이롱 뿌리 모류교정</span>
+        </span>
+      </a>
+      <a class="ig-card" href="https://www.instagram.com/p/DhAZl-WTotA/" target="_blank" rel="noopener" style="--ig-c:#f4b400" aria-label="인스타그램에서 보기 — 축 처진 단발 정수리, 아이롱 뿌리펌 하나로 (새 창)">
+        <span class="ig-thumb"><img src="assets/ig-iron-root-bob.jpg" width="640" height="800" alt="아이롱 뿌리펌 보브단발 — 축 처진 단발 정수리, 아이롱 뿌리펌 하나로" loading="lazy" decoding="async"></span>
+        <span class="ig-meta">
+          <span class="ig-avatar"><img src="assets/logo-mark-ink.png" alt="" width="26" height="26" aria-hidden="true"></span>
+          <span class="ig-cap">축 처진 단발 정수리, 아이롱 뿌리펌 하나로</span>
+        </span>
+      </a>
+      <a class="ig-card" href="https://www.instagram.com/p/Dg90nPtzd7j/" target="_blank" rel="noopener" style="--ig-c:#4f7cff" aria-label="인스타그램에서 보기 — 가위 하나로 얼굴선 정리 끝, 긴머리 레이어드컷 (새 창)">
+        <span class="ig-thumb"><img src="assets/ig-layered-cut.jpg" width="640" height="800" alt="긴머리 레이어드컷 — 가위 하나로 얼굴선 정리 끝" loading="lazy" decoding="async"></span>
+        <span class="ig-meta">
+          <span class="ig-avatar"><img src="assets/logo-mark-ink.png" alt="" width="26" height="26" aria-hidden="true"></span>
+          <span class="ig-cap">가위 하나로 얼굴선 정리 끝 — 긴머리 레이어드컷</span>
+        </span>
+      </a>
+      <a class="ig-card" href="https://www.instagram.com/p/Dg7V3QnTRmR/" target="_blank" rel="noopener" style="--ig-c:#d65bd0" aria-label="인스타그램에서 보기 — 어깨라인 C컬 완성, 미디엄 레이어드 셋팅펌 (새 창)">
+        <span class="ig-thumb"><img src="assets/ig-medium-ccurl.jpg" width="640" height="800" alt="미디엄 레이어드 셋팅 C컬펌 — 어깨라인 C컬 완성" loading="lazy" decoding="async"></span>
+        <span class="ig-meta">
+          <span class="ig-avatar"><img src="assets/logo-mark-ink.png" alt="" width="26" height="26" aria-hidden="true"></span>
+          <span class="ig-cap">어깨라인 C컬 완성 — 미디엄 레이어드 셋팅펌</span>
+        </span>
       </a>
     </div>
   </div>
+  <div class="ig-prog reveal" aria-hidden="true"><span class="ig-prog-fill" id="ig-bar"></span></div>
+  <a class="ig-more reveal" href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">VIEW MORE</a>
 </section>
 
 <!-- ============ REPRESENTATIVE TREATMENTS (swipe / 3col PC) ============ -->
@@ -1307,6 +1369,111 @@ button{font:inherit}
     track.addEventListener('pointerdown', function(){ holdUntil = Date.now() + 9000; });
     document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else start(); });
     show(0); start();
+  }
+
+  /* instagram reel carousel: infinite loop + autoplay + swipe/drag + progress bar */
+  var igTrack = document.getElementById('ig-track');
+  if(igTrack){
+    var igBar = document.getElementById('ig-bar');
+    var igReal = Array.prototype.slice.call(igTrack.querySelectorAll('.ig-card:not([data-clone])'));
+    var igN = igReal.length;
+    if(igN){
+      function igClone(card){
+        var c = card.cloneNode(true);
+        c.setAttribute('data-clone','1');
+        c.setAttribute('aria-hidden','true');
+        c.setAttribute('tabindex','-1');
+        var ci = c.querySelector('img'); if(ci){ ci.alt = ''; }
+        return c;
+      }
+      igTrack.insertBefore(igClone(igReal[igN-1]), igReal[0]);
+      igTrack.appendChild(igClone(igReal[0]));
+      var igCards = Array.prototype.slice.call(igTrack.querySelectorAll('.ig-card'));
+      var igPos = 0, igHover = false, igDrag = null, igSuppressClick = false, igHoldUntil = 0, igInView = true;
+      var igReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(igBar) igBar.style.width = (100 / igN) + '%';
+      function igBarSet(p){ if(igBar) igBar.style.transform = 'translateX(' + (p * 100) + '%)'; }
+      function igNearest(){
+        var tr = igTrack.getBoundingClientRect(), cx = tr.left + tr.width / 2;
+        var best = 0, bd = Infinity;
+        for(var i = 0; i < igCards.length; i++){
+          var r = igCards[i].getBoundingClientRect();
+          var d = Math.abs(r.left + r.width / 2 - cx);
+          if(d < bd){ bd = d; best = i; }
+        }
+        return best;
+      }
+      function igScrollTo(i, smooth){
+        var r = igCards[i].getBoundingClientRect(), tr = igTrack.getBoundingClientRect();
+        var left = igTrack.scrollLeft + (r.left + r.width / 2) - (tr.left + tr.width / 2);
+        try{ igTrack.scrollTo({left:left, behavior:(smooth && !igReduce) ? 'smooth' : 'auto'}); }catch(e){ igTrack.scrollLeft = left; }
+      }
+      function igSettle(){
+        var best = igNearest();
+        if(best === 0){ igScrollTo(igN, false); igPos = igN - 1; }
+        else if(best === igCards.length - 1){ igScrollTo(1, false); igPos = 0; }
+        else { igPos = best - 1; }
+        igBarSet(igPos);
+      }
+      var igRaf = null, igSettleT = null;
+      igTrack.addEventListener('scroll', function(){
+        if(igRaf) return;
+        igRaf = requestAnimationFrame(function(){
+          igRaf = null;
+          var best = igNearest();
+          igBarSet(Math.max(0, Math.min(igN - 1, best - 1)));
+          if(igSettleT) clearTimeout(igSettleT);
+          igSettleT = setTimeout(igSettle, 140);
+        });
+      }, {passive:true});
+      function igStep(){
+        if(igHover || igDrag || document.hidden || !igInView) return;
+        if(Date.now() < igHoldUntil) return;
+        igScrollTo(igPos + 2, true);
+      }
+      var igTimer = setInterval(igStep, 3600);
+      igTrack.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' || typeof e.pointerType === 'undefined') igHover = true; });
+      igTrack.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse' || typeof e.pointerType === 'undefined'){ igHover = false; if(igDrag) igEndDrag(); } });
+      igTrack.addEventListener('focusin', function(){ igHover = true; });
+      igTrack.addEventListener('focusout', function(){ igHover = false; });
+      igTrack.addEventListener('touchstart', function(){ igHoldUntil = Date.now() + 7000; }, {passive:true});
+      igTrack.addEventListener('wheel', function(){ igHoldUntil = Date.now() + 7000; }, {passive:true});
+      function igEndDrag(){
+        if(!igDrag) return;
+        var moved = igDrag.moved; igDrag = null;
+        igTrack.classList.remove('is-dragging');
+        if(moved){
+          igSuppressClick = true;
+          igScrollTo(igNearest(), true);
+          setTimeout(function(){ igSuppressClick = false; }, 80);
+        }
+      }
+      igTrack.addEventListener('pointerdown', function(e){
+        if(e.pointerType !== 'mouse' || e.button !== 0) return;
+        igDrag = {x:e.clientX, sl:igTrack.scrollLeft, moved:false};
+        igTrack.classList.add('is-dragging');
+        igHoldUntil = Date.now() + 7000;
+      });
+      igTrack.addEventListener('pointermove', function(e){
+        if(!igDrag) return;
+        var dx = e.clientX - igDrag.x;
+        if(Math.abs(dx) > 6) igDrag.moved = true;
+        igTrack.scrollLeft = igDrag.sl - dx;
+      });
+      igTrack.addEventListener('pointerup', igEndDrag);
+      igTrack.addEventListener('pointercancel', igEndDrag);
+      igTrack.addEventListener('click', function(e){ if(igSuppressClick){ e.preventDefault(); e.stopPropagation(); } }, true);
+      igTrack.addEventListener('dragstart', function(e){ e.preventDefault(); });
+      if('IntersectionObserver' in window){
+        var igIO = new IntersectionObserver(function(ents){
+          ents.forEach(function(en){ igInView = en.isIntersecting; });
+        }, {threshold:0.15});
+        igIO.observe(igTrack);
+      }
+      document.addEventListener('visibilitychange', function(){ if(document.hidden) igHoldUntil = Date.now() + 3600; });
+      igScrollTo(1, false);
+      igBarSet(0);
+    }
   }
 
   /* price tabs */
