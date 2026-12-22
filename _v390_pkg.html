@@ -17,6 +17,6 @@ function jump(){
   }catch(e){}
 }
 f.addEventListener('load', function(){ jump(); setTimeout(jump, 400); setTimeout(jump, 1200); setTimeout(jump, 2400); });
-f.src = 'index.html#packages';
+f.src = 'index.html?v=' + Date.now() + '#packages';
 </script>
 </body></html>
