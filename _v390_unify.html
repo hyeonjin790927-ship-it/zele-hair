@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>390px preview harness (hero style slides)</title>
+<style>html,body{margin:0;background:#1b1b22}iframe{width:390px;height:844px;border:0;background:#fff;display:block;margin:0 auto}</style></head>
+<body>
+<iframe id="f" src="index.html?x=unify"></iframe>
+<script>
+var p = new URLSearchParams(location.search);
+var f = document.getElementById('f');
+f.addEventListener('load', function(){
+  try {
+    var d = f.contentDocument, w = f.contentWindow;
+    var pause = d.getElementById('hero-pause');
+    if (pause) pause.click();
+    var n = parseInt(p.get('slide') || '1', 10);
+    var tr = d.getElementById('hero-track');
+    var sl = d.querySelectorAll('[data-hero-slide]');
+    if (tr && sl.length && n >= 1 && n <= sl.length) {
+      tr.scrollLeft = sl[n-1].offsetLeft - sl[0].offsetLeft;
+      tr.dispatchEvent(new Event('scroll'));
+    }
+  } catch(e) {}
+});
+</script>
+</body></html>
