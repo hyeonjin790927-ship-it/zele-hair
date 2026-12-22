@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 390×844 SEO 검수 하네스 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#8a8a8a}
+  .wrap{width:390px;margin:0;background:#fff}
+  iframe{width:390px;height:844px;border:0;display:block;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap"><iframe id="f" src="index.html" title="index 390×844 모바일 검수"></iframe></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var view = q.get('view') || 'hero';
+  var f = document.getElementById('f');
+  function run(){
+    var d = f.contentDocument, w = f.contentWindow;
+    if(!d) return;
+    // 자동 슬라이드 정지(가능하면) + 첫 슬라이드 고정
+    var pause = d.getElementById('hero-pause');
+    if(pause && pause.getAttribute('aria-pressed') !== 'true'){ try{ pause.click(); }catch(e){} }
+    var track = d.getElementById('hero-track');
+    if(track) track.scrollLeft = 0;
+
+    if(view === 'hero'){
+      w.scrollTo(0,0);
+    } else if(view === 'faq' || view === 'faq2'){
+      var ds = d.querySelectorAll('#faq details');
+      if(view === 'faq'){
+        if(ds[0]) ds[0].open = true;
+        var el = d.getElementById('faq');
+        w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 6);
+      } else {
+        if(ds[8]) ds[8].open = true;
+        var el2 = d.getElementById('faq');
+        w.scrollTo(0, el2.getBoundingClientRect().top + w.scrollY + 640);
+      }
+    } else if(view === 'footer'){
+      var ft = d.querySelector('footer.site-footer');
+      w.scrollTo(0, ft.getBoundingClientRect().top + w.scrollY - 120);
+    }
+  }
+  f.addEventListener('load', function(){
+    setTimeout(run, 350);
+    setTimeout(run, 1200);
+  });
+})();
+</script>
+</body>
+</html>
