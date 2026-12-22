@@ -412,6 +412,42 @@ button{font:inherit}
 }
 @media (prefers-reduced-motion:reduce){.ig-prog-fill{transition:none}}
 
+/* naver review carousel (리팅처럼 아담한 네모 카드 가로 자동 슬라이드) */
+.rv-sec{padding:40px 0 34px;background:#fff}
+.rv-head{text-align:center;padding:0 18px}
+.rv-kicker{font-family:var(--serif);font-size:.74rem;font-weight:700;letter-spacing:.2em;color:var(--point);text-transform:uppercase;line-height:1}
+.rv-title{margin-top:8px;font-family:'Noto Sans KR',var(--sans);font-weight:800;font-size:clamp(1.55rem,5.6vw,2.2rem);letter-spacing:-.03em;line-height:1.28;color:var(--ink)}
+.rv-desc{margin-top:8px;font-size:.82rem;color:var(--muted);line-height:1.55}
+.rv-viewport{position:relative;margin-top:18px}
+.rv-track{--rv-card:50vw;position:relative;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px calc((100% - var(--rv-card)) / 2) 12px;cursor:grab}
+.rv-track::-webkit-scrollbar{display:none}
+.rv-track.is-dragging{scroll-snap-type:none;cursor:grabbing}
+.rv-track.is-dragging .rv-card{pointer-events:none}
+.rv-card{flex:0 0 var(--rv-card);scroll-snap-align:center;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(20,20,50,.07);color:var(--ink);-webkit-user-drag:none;user-select:none;transition:transform .2s,box-shadow .2s}
+.rv-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(20,20,50,.11)}
+.rv-thumb{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#f3f3fa}
+.rv-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none}
+.rv-vid{position:absolute;top:7px;right:7px;display:inline-flex;align-items:center;gap:2px;padding:3px 7px;border-radius:999px;background:rgba(18,20,48,.78);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.02em;line-height:1.3;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.rv-body{display:flex;flex-direction:column;gap:5px;padding:9px 10px 11px;min-width:0}
+.rv-stars{font-size:.68rem;letter-spacing:.05em;color:var(--gold);line-height:1}
+.rv-who{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
+.rv-author{min-width:0;font-size:.72rem;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-date{flex:0 0 auto;font-size:.62rem;color:var(--muted);white-space:nowrap}
+.rv-text{font-size:12.5px;line-height:1.5;letter-spacing:-.01em;color:#44445c;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.rv-prog{position:relative;width:calc(100% - 44px);max-width:900px;height:2px;margin:16px auto 0;border-radius:2px;background:#e3e3ec;overflow:hidden}
+.rv-prog-fill{position:absolute;left:0;top:-1px;height:4px;width:12.5%;border-radius:2px;background:var(--point);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.rv-more{display:block;width:max-content;margin:22px auto 0;padding-bottom:3px;font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.rv-more:hover{color:var(--point);border-color:var(--point)}
+@media (min-width:760px){
+  .rv-sec{padding:56px 0 48px}
+  .rv-track{--rv-card:min(19vw,220px);gap:14px;padding-top:8px}
+  .rv-card{border-radius:16px}
+  .rv-text{font-size:13px}
+  .rv-prog{width:calc(100% - 120px)}
+  .rv-more{margin-top:24px;font-size:.86rem}
+}
+@media (prefers-reduced-motion:reduce){.rv-prog-fill{transition:none}}
+
 /* treatments carousel */
 .tr-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 18px 6px;margin:0 -18px}
 .tr-track::-webkit-scrollbar{display:none}
@@ -988,6 +1024,104 @@ button{font:inherit}
   </div>
 </section>
 
+<!-- ============ NAVER REVIEW (네이버 플레이스 방문자 리뷰 · 가로 자동 슬라이드) ============ -->
+<section class="section rv-sec" id="reviews" aria-labelledby="reviews-title">
+  <div class="rv-head reveal">
+    <p class="rv-kicker">NAVER REVIEW</p>
+    <h2 class="rv-title" id="reviews-title">실제 방문 고객 리얼 리뷰</h2>
+    <p class="rv-desc">네이버 플레이스에 남겨 주신 방문자 리뷰를 실제 작성 내용 그대로 담았습니다.</p>
+  </div>
+  <div class="rv-viewport reveal">
+    <div class="rv-track" id="rv-track" role="group" aria-roledescription="carousel" aria-label="네이버 플레이스 방문자 리뷰 — 좌우로 넘겨 보세요">
+      <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — 문달콩누나님 방문 리뷰, 2026.12.10 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-1.jpg" width="600" height="450" alt="네이버 방문자 리뷰 영상 — 커트 후 머리 라인을 보여 주는 모습" loading="lazy" decoding="async">
+          <span class="rv-vid">▶ 영상</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">문달콩누나</span><span class="rv-date">2026.12.10 · 1번째 방문</span></span>
+          <span class="rv-text">소개 받고 왔는데 너무 만족스러워요!! 9개월 아기들 데리고 방문했는데 너무 친절하시고 얼굴형 모발상태따라 잘 어울리게끔 커트 꼼꼼하게 해주셔서 너무 좋습니다👍 다음에 돌잔치 전에 펌하러 올 생각이에요!!👍</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — sjpark88님 방문 리뷰, 2026.12.19 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-2.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 깔끔하게 정리한 남성 가일 스타일 뒷모습" loading="lazy" decoding="async">
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">sjpark88</span><span class="rv-date">2026.12.19 · 26번째 방문</span></span>
+          <span class="rv-text">항상 머리 깔끔하고 이쁘게 잘 해주세요 손질이나 관리방법까지 자세히 알려주시고 친절하세요~</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — jully2341님 방문 리뷰, 2026.12.10 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-3.jpg" width="600" height="450" alt="네이버 방문자 리뷰 영상 — 숏 커트 후 머리 라인을 보여 주는 모습" loading="lazy" decoding="async">
+          <span class="rv-vid">▶ 영상</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">jully2341</span><span class="rv-date">2026.12.10 · 1번째 방문</span></span>
+          <span class="rv-text">친절하시고 어울리는 커트로 추천 잘 해주셔서 만족스럽습니다 재방문할게요!! 커트 짱이에여</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — 수진P74님 방문 리뷰, 2026.11.05 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-4.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 빌드펌 시술 후 웨이브 뒷모습" loading="lazy" decoding="async">
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">수진P74</span><span class="rv-date">2026.11.05 · 1번째 방문</span></span>
+          <span class="rv-text">빌드펌 예쁘게 해주셨어요❤️ 꼼꼼하신 원장님 덕분에 거지존 탈출입니다~ 제 두상과 머리 스타일에 맞춰서 시술 잘 진행해주셨어요😆 쿠폰으로 영양도 서비스로 넣어주셔서 머릿결 손상도 없고 펌도 예쁘게 잘 됐어요! 원장님도 세심하신데 여자직원분도 머리 손질법 꼼꼼히 알려주셨어요~ 예쁘게 머리 하고 갑니다! 감사합니다☺️</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — rom****님 방문 리뷰, 2026.11.09 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-5.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 단발펌 시술 후 머리 모습" loading="lazy" decoding="async">
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">rom****</span><span class="rv-date">2026.11.09 · 1번째 방문</span></span>
+          <span class="rv-text">1. 고객이 어떤 스타일을 원하는지 굵기, 길이, 디자인 등을 세심하게 여러 번 확인해주셔서 좋아요 2. 남자 손님 많으신 듯하여 단발펌을 받을까 고민했는데, 대만족이요 3. 제 머리 모발량, 두상에 따라 관리 어떻게 해야 되는지 알려주셔서 좋았요 4. 남자 선생님께 받기 조금 부담스러웠는데, 친절하시고 넘치지도 모자라지도 않는 적정한 선에서 편하게 시술받을 수 있어서 좋아요 🥰 다음에 또 방문할게요 강추강추합니다🤗 커트만 잘 하시는 거 아니고, 펌도 잘 하세요</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — lul****님 방문 리뷰, 2026.11.14 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-6.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 앞머리 가르마펌 후 컬이 살아난 뒷모습" loading="lazy" decoding="async">
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">lul****</span><span class="rv-date">2026.11.14 · 1번째 방문</span></span>
+          <span class="rv-text">첫방문인데 시술전 꼼꼼하게 스타일추천해주시고 원하는대로 너무 잘해주셔서 기분좋게 머리하고 왔습니다~ 아들이 너무너무 맘에 들어하네요^^ 원장님 너무 친절하시고 직원분들도 좋으세요~ 재방문 하겠습니다~</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — 브라보26님 방문 리뷰, 2026.10.22 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-7.jpg" width="600" height="450" alt="네이버 방문자 리뷰 영상 — 빌드펌 시술 후 어깨선 웨이브 뒷모습" loading="lazy" decoding="async">
+          <span class="rv-vid">▶ 영상</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">브라보26</span><span class="rv-date">2026.10.22 · 1번째 방문</span></span>
+          <span class="rv-text">드디어 찾았습니다~ 문정동의 마음에 쏙 드는 미용실! 처음 생각했던 스타일은 아닌데 실장님 추천 스타일로 진행했어요! 제가 생각한 것 보다 훨~~~~씬 마음에 들고 관리하는 방법도 친절하게 잘 알려주셔서 너무나 만족합니다! 다음에 미용실 이용할 일 있으면 또 방문할 것 같아요!! 넘나 감사합니다ㅎㅎ</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — 2M3S3G4님 방문 리뷰, 2026.09.22 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-8.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 단발 태슬컷 시술 후 라인이 살아난 뒷모습" loading="lazy" decoding="async">
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">2M3S3G4</span><span class="rv-date">2026.09.22 · 3번째 방문</span></span>
+          <span class="rv-text">이번에도 단발 태슬컷 하러 재방문했는데, 역시 믿고 맡기길 잘했다 싶을 만큼 너무 마음에 들었어요! (*´∇｀*)ෆ 항상 깔끔하고 정갈하게 잘라주시고, 어떤 이유로 이렇게 커트하는지도 하나하나 친절하게 설명해 주셔서 믿고 맡길 수 있는 것 같아요! 이번에도 단발 라인을 너무 예쁘게 잡아주셔서 사진도 많이 건지고, 주변에서도 머리 잘 잘랐다고 칭찬을 많이 해주더라고요 ㅎㅎ 덕분에 지인들에게도 추천 많이 했어요 :D 첫 번째 사진은 커트하고 한 달 조금 넘게 기른 상태인데, 머리가 자란 후에도 라인이 예쁘게 유지돼서 더 만족스러워요! 단발이나 태슬컷 고민하시는 분들께 추천드려요! 머리가 제법 길어져서 조만간 또 자르러 갈게요. 늘 친절하고 예쁘게 잘라주셔서 감사합니다 🫶🏻</span>
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class="rv-prog reveal" aria-hidden="true"><span class="rv-prog-fill" id="rv-bar"></span></div>
+  <a class="rv-more reveal" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener">VIEW MORE</a>
+</section>
+
 <!-- ============ INSTAGRAM (리팅TV 스타일 가로 자동 슬라이드) ============ -->
 <section class="section ig-sec" id="styles" aria-labelledby="styles-title">
   <div class="ig-head reveal">
@@ -1474,6 +1608,111 @@ button{font:inherit}
       document.addEventListener('visibilitychange', function(){ if(document.hidden) igHoldUntil = Date.now() + 3600; });
       igScrollTo(1, false);
       igBarSet(0);
+    }
+  }
+
+  /* naver review carousel: infinite loop + autoplay + swipe/drag + progress bar */
+  var rvTrack = document.getElementById('rv-track');
+  if(rvTrack){
+    var rvBar = document.getElementById('rv-bar');
+    var rvReal = Array.prototype.slice.call(rvTrack.querySelectorAll('.rv-card:not([data-clone])'));
+    var rvN = rvReal.length;
+    if(rvN){
+      function rvClone(card){
+        var c = card.cloneNode(true);
+        c.setAttribute('data-clone','1');
+        c.setAttribute('aria-hidden','true');
+        c.setAttribute('tabindex','-1');
+        var ci = c.querySelector('img'); if(ci){ ci.alt = ''; }
+        return c;
+      }
+      rvTrack.insertBefore(rvClone(rvReal[rvN-1]), rvReal[0]);
+      rvTrack.appendChild(rvClone(rvReal[0]));
+      var rvCards = Array.prototype.slice.call(rvTrack.querySelectorAll('.rv-card'));
+      var rvPos = 0, rvHover = false, rvDrag = null, rvSuppressClick = false, rvHoldUntil = 0, rvInView = true;
+      var rvReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(rvBar) rvBar.style.width = (100 / rvN) + '%';
+      function rvBarSet(p){ if(rvBar) rvBar.style.transform = 'translateX(' + (p * 100) + '%)'; }
+      function rvNearest(){
+        var tr = rvTrack.getBoundingClientRect(), cx = tr.left + tr.width / 2;
+        var best = 0, bd = Infinity;
+        for(var i = 0; i < rvCards.length; i++){
+          var r = rvCards[i].getBoundingClientRect();
+          var d = Math.abs(r.left + r.width / 2 - cx);
+          if(d < bd){ bd = d; best = i; }
+        }
+        return best;
+      }
+      function rvScrollTo(i, smooth){
+        var r = rvCards[i].getBoundingClientRect(), tr = rvTrack.getBoundingClientRect();
+        var left = rvTrack.scrollLeft + (r.left + r.width / 2) - (tr.left + tr.width / 2);
+        try{ rvTrack.scrollTo({left:left, behavior:(smooth && !rvReduce) ? 'smooth' : 'auto'}); }catch(e){ rvTrack.scrollLeft = left; }
+      }
+      function rvSettle(){
+        var best = rvNearest();
+        if(best === 0){ rvScrollTo(rvN, false); rvPos = rvN - 1; }
+        else if(best === rvCards.length - 1){ rvScrollTo(1, false); rvPos = 0; }
+        else { rvPos = best - 1; }
+        rvBarSet(rvPos);
+      }
+      var rvRaf = null, rvSettleT = null;
+      rvTrack.addEventListener('scroll', function(){
+        if(rvRaf) return;
+        rvRaf = requestAnimationFrame(function(){
+          rvRaf = null;
+          var best = rvNearest();
+          rvBarSet(Math.max(0, Math.min(rvN - 1, best - 1)));
+          if(rvSettleT) clearTimeout(rvSettleT);
+          rvSettleT = setTimeout(rvSettle, 140);
+        });
+      }, {passive:true});
+      function rvStep(){
+        if(rvHover || rvDrag || document.hidden || !rvInView) return;
+        if(Date.now() < rvHoldUntil) return;
+        rvScrollTo(rvPos + 2, true);
+      }
+      if(!rvReduce) setInterval(rvStep, 3800);
+      rvTrack.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' || typeof e.pointerType === 'undefined') rvHover = true; });
+      rvTrack.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse' || typeof e.pointerType === 'undefined'){ rvHover = false; if(rvDrag) rvEndDrag(); } });
+      rvTrack.addEventListener('focusin', function(){ rvHover = true; });
+      rvTrack.addEventListener('focusout', function(){ rvHover = false; });
+      rvTrack.addEventListener('touchstart', function(){ rvHoldUntil = Date.now() + 7000; }, {passive:true});
+      rvTrack.addEventListener('wheel', function(){ rvHoldUntil = Date.now() + 7000; }, {passive:true});
+      function rvEndDrag(){
+        if(!rvDrag) return;
+        var moved = rvDrag.moved; rvDrag = null;
+        rvTrack.classList.remove('is-dragging');
+        if(moved){
+          rvSuppressClick = true;
+          rvScrollTo(rvNearest(), true);
+          setTimeout(function(){ rvSuppressClick = false; }, 80);
+        }
+      }
+      rvTrack.addEventListener('pointerdown', function(e){
+        if(e.pointerType !== 'mouse' || e.button !== 0) return;
+        rvDrag = {x:e.clientX, sl:rvTrack.scrollLeft, moved:false};
+        rvTrack.classList.add('is-dragging');
+        rvHoldUntil = Date.now() + 7000;
+      });
+      rvTrack.addEventListener('pointermove', function(e){
+        if(!rvDrag) return;
+        var dx = e.clientX - rvDrag.x;
+        if(Math.abs(dx) > 6) rvDrag.moved = true;
+        rvTrack.scrollLeft = rvDrag.sl - dx;
+      });
+      rvTrack.addEventListener('pointerup', rvEndDrag);
+      rvTrack.addEventListener('pointercancel', rvEndDrag);
+      rvTrack.addEventListener('click', function(e){ if(rvSuppressClick){ e.preventDefault(); e.stopPropagation(); } }, true);
+      rvTrack.addEventListener('dragstart', function(e){ e.preventDefault(); });
+      if('IntersectionObserver' in window){
+        var rvIO = new IntersectionObserver(function(ents){
+          ents.forEach(function(en){ rvInView = en.isIntersecting; });
+        }, {threshold:0.15});
+        rvIO.observe(rvTrack);
+      }
+      document.addEventListener('visibilitychange', function(){ if(document.hidden) rvHoldUntil = Date.now() + 3800; });
+      rvScrollTo(1, false);
+      rvBarSet(0);
     }
   }
 
