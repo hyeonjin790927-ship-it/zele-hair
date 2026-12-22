@@ -448,6 +448,26 @@ button{font:inherit}
 }
 @media (prefers-reduced-motion:reduce){.rv-prog-fill{transition:none}}
 
+/* ---------- 2번 메뉴: 젤르헤어 남성 추천 패키지 (리팅 이벤트 섹션 스타일 가로 스와이프) ---------- */
+.pkg-sec{padding:40px 0 34px;background:#fff}
+.pkg-sec .sec-head{margin-bottom:0}
+.pkg-viewport{position:relative;margin-top:18px}
+.pkg-track{--pkg-card:78vw;position:relative;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 18px 10px;cursor:grab}
+.pkg-track::-webkit-scrollbar{display:none}
+.pkg-track.is-dragging{scroll-snap-type:none;cursor:grabbing}
+.pkg-card{flex:0 0 var(--pkg-card);max-width:420px;scroll-snap-align:start;margin:0;border-radius:20px;overflow:hidden;background:#f3f3fa;box-shadow:0 10px 24px rgba(20,20,50,.12);aspect-ratio:1/1;-webkit-user-drag:none;user-select:none}
+.pkg-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pkg-prog{position:relative;width:calc(100% - 44px);max-width:900px;height:3px;margin:14px auto 0;border-radius:3px;background:#e3e3ec;overflow:hidden}
+.pkg-prog-thumb{position:absolute;left:0;top:0;bottom:0;width:16%;border-radius:3px;background:var(--point);transform:translateX(0%);transition:transform .18s linear}
+@media (min-width:760px){
+  .pkg-sec{padding:56px 0 48px}
+  .pkg-viewport{max-width:var(--maxw);margin:22px auto 0}
+  .pkg-track{--pkg-card:min(30vw,320px);gap:16px;padding:6px 32px 12px}
+  .pkg-card{border-radius:24px}
+  .pkg-prog{width:calc(100% - 120px)}
+}
+@media (prefers-reduced-motion:reduce){.pkg-prog-thumb{transition:none}}
+
 /* treatments carousel */
 .tr-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 18px 6px;margin:0 -18px}
 .tr-track::-webkit-scrollbar{display:none}
@@ -918,6 +938,39 @@ button{font:inherit}
     </button>
     <button type="button" class="hc-btn" id="hero-next" aria-label="다음 배너"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
+</section>
+
+<!-- ============ 2번 메뉴: 젤르헤어 남성 추천 패키지 (가로 스와이프 6종) ============ -->
+<section class="section pkg-sec" id="packages" aria-labelledby="packages-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">PACKAGE</p>
+      <h2 class="sec-title" id="packages-title">젤르헤어 남성 추천 패키지</h2>
+    </div>
+  </div>
+  <div class="pkg-viewport">
+    <div class="pkg-track" id="pkg-track" role="group" aria-label="젤르헤어 남성 추천 패키지 6종 — 좌우로 넘겨 보세요">
+      <article class="pkg-card">
+        <img src="assets/pkg-card-1.png" width="1024" height="1024" alt="남성컷 + 다운펌 패키지 45,000원 — 뜨는 옆머리를 자연스럽게 밀착 정리" loading="lazy" decoding="async">
+      </article>
+      <article class="pkg-card">
+        <img src="assets/pkg-card-2.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆) + 두피보호제 패키지 50,000원 — 보호와 밀착, 2단계 두피케어" loading="lazy" decoding="async">
+      </article>
+      <article class="pkg-card">
+        <img src="assets/pkg-card-3.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆+윗머리) 패키지 60,000원 — 옆·윗머리까지 딱 붙는 핏" loading="lazy" decoding="async">
+      </article>
+      <article class="pkg-card">
+        <img src="assets/pkg-card-4.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆) + 모류교정(앞) 패키지 60,000원 — 갈라지는 앞머리를 모류부터 교정" loading="lazy" decoding="async">
+      </article>
+      <article class="pkg-card">
+        <img src="assets/pkg-card-5.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆) + 다운펌(뒤) 패키지 60,000원 — 옆부터 뒤통수까지 깔끔한 두상" loading="lazy" decoding="async">
+      </article>
+      <article class="pkg-card">
+        <img src="assets/pkg-card-6.png" width="1024" height="1024" alt="남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌 패키지 75,000원 — 앞머리 볼륨까지 한 번에 풀패키지" loading="lazy" decoding="async">
+      </article>
+    </div>
+  </div>
+  <div class="pkg-prog" aria-hidden="true"><span class="pkg-prog-thumb" id="pkg-prog-thumb"></span></div>
 </section>
 
 <!-- ============ REPRESENTATIVE TREATMENTS (swipe / 3col PC) ============ -->
@@ -1740,6 +1793,43 @@ button{font:inherit}
       });
     });
   }
+
+  /* 2번 메뉴 · 젤르헤어 남성 추천 패키지: 가로 스와이프 진행바 + 마우스 드래그 */
+  var pkgTrack = document.getElementById('pkg-track');
+  var pkgProgThumb = document.getElementById('pkg-prog-thumb');
+  if(pkgTrack && pkgProgThumb){
+    var pkgProg = function(){
+      var cw = pkgTrack.clientWidth;
+      var sw = pkgTrack.scrollWidth;
+      if(!cw || sw <= cw){ pkgProgThumb.style.width = '100%'; pkgProgThumb.style.transform = 'translateX(0%)'; return; }
+      var vis = cw / sw;
+      var p = pkgTrack.scrollLeft / (sw - cw);
+      if(p < 0) p = 0;
+      if(p > 1) p = 1;
+      pkgProgThumb.style.width = (vis * 100).toFixed(2) + '%';
+      pkgProgThumb.style.transform = 'translateX(' + (p * (1 - vis) / vis * 100).toFixed(2) + '%)';
+    };
+    pkgTrack.addEventListener('scroll', pkgProg, {passive:true});
+    window.addEventListener('resize', pkgProg);
+    window.addEventListener('load', pkgProg);
+    pkgProg();
+    var pkgDrag = null;
+    pkgTrack.addEventListener('pointerdown', function(e){
+      if(e.pointerType === 'touch') return;
+      pkgDrag = {x:e.clientX, sl:pkgTrack.scrollLeft};
+      pkgTrack.classList.add('is-dragging');
+      try{ pkgTrack.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    pkgTrack.addEventListener('pointermove', function(e){
+      if(!pkgDrag) return;
+      pkgTrack.scrollLeft = pkgDrag.sl - (e.clientX - pkgDrag.x);
+    });
+    var pkgDragEnd = function(){ if(!pkgDrag) return; pkgDrag = null; pkgTrack.classList.remove('is-dragging'); };
+    pkgTrack.addEventListener('pointerup', pkgDragEnd);
+    pkgTrack.addEventListener('pointercancel', pkgDragEnd);
+    pkgTrack.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  }
+
 })();
 </script>
 </body>
