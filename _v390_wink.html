@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>mobile 390 preview harness (wink)</title>
+<style>html,body{margin:0;background:#1b1b22}iframe{width:390px;height:844px;border:0;background:#fff;display:block;margin:0 auto}iframe.noclick{pointer-events:none}</style></head>
+<body>
+<iframe id="f" class="noclick"></iframe>
+<script>
+var p = new URLSearchParams(location.search);
+var f = document.getElementById('f');
+f.addEventListener('load', function(){
+  try{
+    var d = f.contentDocument, w = f.contentWindow;
+    var st = d.createElement('style');
+    st.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}';
+    d.head.appendChild(st);
+    setTimeout(function(){
+      try{
+        var track = d.getElementById('hero-track');
+        var slides = track.querySelectorAll('[data-hero-slide]');
+        var n = parseInt(p.get('slide') || '1', 10);
+        var pause = d.getElementById('hero-pause');
+        if (pause) pause.click();
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = slides[n].offsetLeft - slides[0].offsetLeft;
+        track.dispatchEvent(new Event('scroll'));
+        var hero = d.querySelector('.hero');
+        w.scrollTo(0, hero.getBoundingClientRect().top + w.scrollY - parseInt(p.get('off') || '0', 10));
+        var at = p.get('at');
+        if (at != null) {
+          var lid = d.querySelector('.hb-logo-lid');
+          if (lid && lid.getAnimations) {
+            var a = lid.getAnimations()[0];
+            if (a) { a.pause(); a.currentTime = parseFloat(at); }
+          }
+        }
+      }catch(e){}
+    }, 500);
+  }catch(e){}
+});
+f.src = 'index.html';
+</script>
+</body></html>
