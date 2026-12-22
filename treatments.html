@@ -835,6 +835,8 @@ button{font:inherit}
 .bp-step-fig{position:relative;margin:11px 0 0;border-radius:16px;overflow:hidden;background:#efe7e5;box-shadow:inset 0 0 0 1px rgba(93,53,65,.08)}
 .bp-step-fig>img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%}
 .bp-step-fig.tall>img{aspect-ratio:4/5;object-position:50% 20%}
+.bp-step-fig.bp-flow-fig{background:#fff8f6}
+.bp-step-fig.bp-flow-fig>svg{display:block;width:100%;height:auto}
 .bp-guide{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .bp-flag{position:absolute;display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 8px;border-radius:999px;background:rgba(46,25,30,.84);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;z-index:3;box-shadow:0 4px 10px rgba(40,20,24,.22)}
 .bp-flag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc-2,#d99b8c)}
@@ -2012,15 +2014,157 @@ button{font:inherit}
             <p class="bp-step-s">뿌리 볼륨 → 중간 S컬 → 끝단 C컬이 끊기지 않고 이어지게 말습니다.</p>
           </div>
         </div>
-        <figure class="bp-step-fig tall">
-          <img src="assets/build-flow-02.jpg" width="450" height="600" alt="빌드펌 S+C컬 흐름 — 정수리 뿌리에서 끝단까지 이어지는 S컬과 끝단 C컬을 흰 점선으로 표시한 모습" loading="lazy" decoding="async">
-          <svg class="bp-guide" viewBox="0 0 450 600" aria-hidden="true">
-            <path d="M245 30C305 55 350 105 358 170C366 225 330 258 348 305C366 352 400 372 386 430C374 478 330 500 282 492" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 7" opacity=".95"/>
-            <circle cx="245" cy="30" r="5" fill="#fff"/>
+        <figure class="bp-step-fig bp-flow-fig">
+          <svg class="bp-flow-svg" viewBox="0 0 440 560" role="img" aria-label="빌드펌 S+C컬 연결 도해 — 01 뿌리 볼륨은 정수리 모근이 위로 살아나는 화살표, 02 중간 S컬 흐름은 볼 옆을 감싸며 흐르는 S자 웨이브, 03 끝단 C컬 마감은 쇄골선에서 안팎으로 감기는 C컬로 표현한 그림">
+            <defs>
+              <linearGradient id="bp02-bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff8f6"/>
+                <stop offset=".55" stop-color="#fdf1ec"/>
+                <stop offset="1" stop-color="#fbe9e4"/>
+              </linearGradient>
+              <radialGradient id="bp02-blob" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#f4d3ca" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#f4d3ca" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="bp02-hair" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d9a49b"/>
+                <stop offset=".45" stop-color="#c3838f"/>
+                <stop offset="1" stop-color="#a05d6e"/>
+              </linearGradient>
+              <linearGradient id="bp02-haircap" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#cf8f96"/>
+                <stop offset="1" stop-color="#b06c7b"/>
+              </linearGradient>
+              <linearGradient id="bp02-acc" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#b76e79"/>
+                <stop offset="1" stop-color="#d99b8c"/>
+              </linearGradient>
+              <linearGradient id="bp02-accv" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d99b8c"/>
+                <stop offset="1" stop-color="#b76e79"/>
+              </linearGradient>
+              <linearGradient id="bp02-skin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fdf3ec"/>
+                <stop offset="1" stop-color="#f8e2d7"/>
+              </linearGradient>
+              <filter id="bp02-sh" x="-30%" y="-50%" width="160%" height="220%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5d3541" flood-opacity=".16"/>
+              </filter>
+              <filter id="bp02-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#5d3541" flood-opacity=".22"/>
+              </filter>
+            </defs>
+
+            <!-- 배경 -->
+            <rect width="440" height="560" fill="url(#bp02-bg)"/>
+            <circle cx="398" cy="90" r="132" fill="url(#bp02-blob)"/>
+            <circle cx="36" cy="530" r="150" fill="url(#bp02-blob)" opacity=".85"/>
+            <circle cx="398" cy="90" r="86" fill="none" stroke="#b76e79" stroke-width="1.4" opacity=".22"/>
+
+            <!-- 우측 여백 장식 — 흐르는 결 -->
+            <g fill="none" stroke="#b76e79" stroke-width="2" stroke-linecap="round" opacity=".22">
+              <path d="M408 100 C428 134 390 170 408 206 C426 242 388 280 408 318 C428 354 392 392 412 430 C424 452 408 470 390 464"/>
+              <path d="M421 122 C438 150 404 184 420 216 C436 248 404 286 422 322 C438 356 406 392 422 428 C430 446 418 458 406 454" opacity=".7"/>
+            </g>
+
+            <!-- 의상 · 목 -->
+            <path d="M252 250 L276 286 L300 250 L320 250 C344 258 360 270 368 290 L368 470 L184 470 L184 290 C192 270 208 258 232 250 Z" fill="#fdf7f2" stroke="#ecd6cc" stroke-width="1.5"/>
+            <path d="M258 196 C258 214 256 228 246 238 C238 246 228 250 220 252 L332 252 C324 250 314 246 306 238 C296 228 294 214 294 196 Z" fill="url(#bp02-skin)"/>
+            <circle cx="276" cy="330" r="3" fill="#e8cfc2"/>
+            <circle cx="276" cy="380" r="3" fill="#e8cfc2"/>
+
+            <!-- 머리카락 기본 실루엣 -->
+            <path d="M276 64 C234 64 210 94 208 136 C206 168 200 190 204 216 C220 236 246 246 276 246 C306 246 332 236 348 216 C352 190 346 168 344 136 C342 94 318 64 276 64 Z" fill="url(#bp02-hair)"/>
+            <path d="M218 106 C210 118 209 128 209 140 C208 168 200 190 202 222 C204 252 192 280 195 312 C198 342 186 368 193 398 C199 426 218 448 242 452 C252 453 262 446 266 434 C262 424 256 412 258 396 C264 372 252 350 256 322 C260 296 250 274 252 246 C254 222 248 204 246 184 C244 164 240 140 246 118 C250 108 254 100 262 92 Z" fill="url(#bp02-hair)"/>
+            <path d="M334 106 C342 118 343 128 343 140 C344 168 352 190 350 222 C348 252 360 280 357 312 C354 342 366 368 359 398 C353 426 334 448 310 452 C300 453 290 446 286 434 C290 424 296 412 294 396 C288 372 300 350 296 322 C292 296 302 274 300 246 C298 222 304 204 306 184 C308 164 312 140 306 118 C302 108 298 100 290 92 Z" fill="url(#bp02-hair)"/>
+
+            <!-- 얼굴 -->
+            <ellipse cx="276" cy="160" rx="45" ry="57" fill="url(#bp02-skin)" stroke="#e6c0b2" stroke-width="1.4"/>
+            <path d="M231 146 C231 106 252 82 276 82 C300 82 321 106 321 146 C313 116 298 102 276 102 C254 102 239 116 231 146 Z" fill="url(#bp02-haircap)"/>
+            <path d="M262 86 C246 98 236 118 232 140" fill="none" stroke="#fff8f6" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+            <path d="M286 86 C302 98 314 118 320 140" fill="none" stroke="#fff8f6" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+            <g fill="none" stroke="#b9807e" stroke-linecap="round" opacity=".72">
+              <path d="M249 151 C255 147 264 147 270 150" stroke-width="1.8"/>
+              <path d="M282 150 C288 147 297 147 303 151" stroke-width="1.8"/>
+              <path d="M251 171 C257 176 265 176 271 171" stroke-width="1.8"/>
+              <path d="M281 171 C287 176 295 176 301 171" stroke-width="1.8"/>
+              <path d="M268 198 C273 202 279 202 284 198" stroke-width="1.7" stroke="#c98e88"/>
+            </g>
+
+            <!-- 머리결 텍스처 -->
+            <g fill="none" stroke="#fff8f6" stroke-width="2.2" stroke-linecap="round" opacity=".3">
+              <path d="M224 112 C212 136 218 166 212 194 C206 224 214 252 206 284 C198 316 210 346 202 380 C197 404 206 428 222 446"/>
+              <path d="M244 122 C236 146 240 170 234 198 C228 226 236 254 228 286 C220 318 232 348 224 382 C219 408 226 428 238 438" opacity=".75"/>
+              <path d="M328 112 C340 136 334 166 340 194 C346 224 338 252 346 284 C354 316 342 346 350 380 C355 404 346 428 330 446"/>
+              <path d="M308 122 C316 146 312 170 318 198 C324 226 316 254 324 286 C332 318 320 348 328 382 C333 408 326 428 314 438" opacity=".75"/>
+            </g>
+            <g fill="none" stroke="#7e4250" stroke-width="1.8" stroke-linecap="round" opacity=".28">
+              <path d="M236 108 C224 134 230 164 224 192 C218 222 226 250 218 282 C210 314 222 344 214 378 C209 404 216 426 230 440"/>
+              <path d="M316 108 C328 134 322 164 328 192 C334 222 326 250 334 282 C342 314 330 344 338 378 C343 404 336 426 322 440"/>
+            </g>
+
+            <!-- 흐르는 S+C컬 리본 (좌: 보조 / 우: 메인) -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M270 84 C236 84 218 108 218 138 C218 168 238 188 240 216 C242 246 214 262 210 292 C206 322 230 342 234 372 C240 402 224 418 212 428 C202 438 208 452 224 450 C235 448 240 438 235 430" stroke="#fff8f6" stroke-width="8.5" opacity=".72"/>
+              <path d="M270 84 C236 84 218 108 218 138 C218 168 238 188 240 216 C242 246 214 262 210 292 C206 322 230 342 234 372 C240 402 224 418 212 428 C202 438 208 452 224 450 C235 448 240 438 235 430" stroke="#b76e79" stroke-width="1.8" opacity=".55"/>
+              <path d="M282 84 C318 84 336 108 336 138 C336 168 316 188 314 216 C312 246 340 262 344 292 C348 322 324 342 320 372 C316 400 334 416 346 426 C360 436 352 456 332 454 C318 452 312 440 318 431" stroke="#fff8f6" stroke-width="10" filter="url(#bp02-glow)"/>
+              <path d="M282 84 C318 84 336 108 336 138 C336 168 316 188 314 216 C312 246 340 262 344 292 C348 322 324 342 320 372 C316 400 334 416 346 426 C360 436 352 456 332 454 C318 452 312 440 318 431" stroke="#b76e79" stroke-width="2" opacity=".85"/>
+            </g>
+
+            <!-- 흐름 방향 셰브론 -->
+            <g fill="none" stroke="#5d3541" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+              <path d="M325 146 L331 154 L337 146"/>
+              <path d="M336 294 L342 302 L348 294"/>
+              <path d="M316 394 L322 402 L328 394"/>
+            </g>
+
+            <!-- 01 뿌리 볼륨 — 위쪽 화살표 -->
+            <path d="M234 94 C242 80 256 71 268 68" fill="none" stroke="#fff8f6" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+            <path d="M318 94 C310 80 296 71 284 68" fill="none" stroke="#fff8f6" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+            <path d="M276 66 L276 44" fill="none" stroke="#fff8f6" stroke-width="15" stroke-linecap="round"/>
+            <path d="M276 66 L276 32" fill="none" stroke="url(#bp02-accv)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M276 8 L256 38 L268 38 L268 52 L284 52 L284 38 L296 38 Z" fill="url(#bp02-accv)" stroke="#fff8f6" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"/>
+
+            <!-- 03 끝단 C컬 회전 표시 -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M366 422 C380 444 368 470 340 474 C326 476 312 470 304 456" stroke="#fff8f6" stroke-width="7" opacity=".92"/>
+              <path d="M366 422 C380 444 368 470 340 474 C326 476 312 470 304 456" stroke="#b76e79" stroke-width="2.6"/>
+              <path d="M318 452 L305 456 L310 469" stroke="#b76e79" stroke-width="2.6" stroke-linejoin="round"/>
+            </g>
+
+            <!-- 01 라벨 -->
+            <g filter="url(#bp02-sh)">
+              <rect x="14" y="38" width="146" height="40" rx="20" fill="#fffaf8" stroke="#e7c3b9" stroke-width="1.5"/>
+            </g>
+            <circle cx="36" cy="58" r="13.5" fill="url(#bp02-acc)"/>
+            <text x="36" y="63" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">01</text>
+            <text x="56" y="64.5" font-size="18" font-weight="800" fill="#5d3541" letter-spacing="-.4">뿌리 볼륨</text>
+            <path d="M162 58 C194 58 220 62 242 69" fill="none" stroke="#b76e79" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 6"/>
+            <circle cx="246" cy="71" r="3.6" fill="#b76e79"/>
+
+            <!-- 02 라벨 -->
+            <g filter="url(#bp02-sh)">
+              <rect x="14" y="226" width="174" height="40" rx="20" fill="#fffaf8" stroke="#e7c3b9" stroke-width="1.5"/>
+            </g>
+            <circle cx="36" cy="246" r="13.5" fill="url(#bp02-acc)"/>
+            <text x="36" y="251" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">02</text>
+            <text x="56" y="252.5" font-size="18" font-weight="800" fill="#5d3541" letter-spacing="-.4">중간 S컬 흐름</text>
+            <path d="M190 250 C196 268 200 282 205 288" fill="none" stroke="#b76e79" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 6"/>
+            <circle cx="209" cy="291" r="3.6" fill="#b76e79"/>
+
+            <!-- 03 라벨 -->
+            <g filter="url(#bp02-sh)">
+              <rect x="14" y="428" width="174" height="40" rx="20" fill="#fffaf8" stroke="#e7c3b9" stroke-width="1.5"/>
+            </g>
+            <circle cx="36" cy="448" r="13.5" fill="url(#bp02-acc)"/>
+            <text x="36" y="453" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">03</text>
+            <text x="56" y="454.5" font-size="18" font-weight="800" fill="#5d3541" letter-spacing="-.4">끝단 C컬 마감</text>
+            <path d="M190 448 C194 446 199 445 204 444" fill="none" stroke="#b76e79" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 6"/>
+            <circle cx="208" cy="444" r="3.6" fill="#b76e79"/>
+
+            <!-- 캡션 -->
+            <text x="220" y="540" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="16" font-weight="600" letter-spacing="3.2" fill="#a35e6c" opacity=".9">ROOT · S WAVE · C CURL</text>
           </svg>
-          <span class="bp-flag" style="left:3%;top:2%">뿌리 볼륨</span>
-          <span class="bp-flag" style="right:2%;top:38%">S컬 흐름</span>
-          <span class="bp-flag" style="right:2%;top:80%">C컬 마감</span>
         </figure>
         <p class="bp-step-txt"><b>뿌리에서 살아나는 볼륨이 S컬로 중간을 타고, 끝단에서 C컬로 마감됩니다.</b> 층마다 롯드 굵기와 방향을 달리해 말리기만 해도 자연스럽게 안팎으로 감기는 결이 잡힙니다.</p>
       </li>
