@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>원장님 스토리 — 해외 5년 &amp; 라이프 | 젤르헤어 ZELE HAIR</title>
-<meta name="description" content="문정동 젤르헤어 조현진 원장의 스토리. 아일랜드 3년 · 뉴질랜드 1년 · 호주 1년 (총 5년)의 해외 살롱 경력과 유럽 여행, 하키와 스쿠버 다이빙까지 사진으로 담았습니다.">
+<meta name="description" content="문정동 젤르헤어 조현진 원장의 스토리. 아일랜드 3년 · 뉴질랜드 1년 · 호주 1년 (총 5년)의 해외 살롱 경력과 유럽 여행, 하키와 스쿠버 다이빙까지 사진으로 담았습니다. 문정역 도보 8분, 20년차 원장이 전하는 해외 5년의 기록.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#17130f">
 <meta name="author" content="젤르헤어 (ZELE HAIR)">
@@ -31,7 +31,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap"></noscript>
 
 <!-- Structured data: Breadcrumb + ImageGallery -->
 <script type="application/ld+json">
@@ -57,6 +58,8 @@
 </script>
 
 <style>
+@font-face{font-family:"Noto Sans KR Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica Neue"),local("Roboto");font-display:swap;size-adjust:101.00%;ascent-override:114.85%;descent-override:28.51%;line-gap-override:0%}
+@font-face{font-family:"Noto Serif KR Fallback";src:local("Times New Roman"),local("Liberation Serif");font-display:swap;size-adjust:119.31%;ascent-override:96.47%;descent-override:23.97%;line-gap-override:0%}
 :root{
   --ink:#17130f;
   --ink-2:#1f1a15;
@@ -71,8 +74,8 @@
   --muted:#6c6156;
   --line:rgba(201,169,106,.30);
   --line-soft:rgba(23,19,15,.12);
-  --serif:'Cormorant Garamond','Noto Serif KR',Georgia,'Times New Roman',serif;
-  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  --serif:'Cormorant Garamond','Noto Serif KR','Noto Serif KR Fallback',Georgia,'Times New Roman',serif;
+  --sans:'Noto Sans KR','Noto Sans KR Fallback','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',system-ui,-apple-system,sans-serif;
   --radius:16px;
   --shadow:0 22px 50px rgba(23,19,15,.16);
   --maxw:1160px;
@@ -494,7 +497,7 @@ button{font:inherit}
     <div class="album">
       <figure class="album-card reveal">
         <div class="album-photo">
-          <img src="assets/story-cutting.jpg" width="400" height="600" loading="lazy" decoding="async" alt="고객의 머리를 가위로 섬세하게 커트하고 있는 조현진 원장">
+          <img src="assets/story-cutting.jpg" width="400" height="600" fetchpriority="high" decoding="async" alt="고객의 머리를 가위로 섬세하게 커트하고 있는 조현진 원장">
         </div>
         <figcaption>
           <span class="g-tag">SIGNATURE CUT</span>
@@ -553,7 +556,7 @@ button{font:inherit}
       </figure>
       <figure class="album-card reveal">
         <div class="album-photo">
-          <img src="assets/story-louvre.jpg" width="1200" height="892" loading="lazy" decoding="async" alt="루브르 박물관 유리 피라미드 앞에 서 있는 조현진 원장">
+          <img src="assets/story-louvre.jpg" width="800" height="595" loading="lazy" decoding="async" alt="루브르 박물관 유리 피라미드 앞에 서 있는 조현진 원장">
         </div>
         <figcaption>
           <span class="g-tag">PARIS · LOUVRE</span>
@@ -571,7 +574,7 @@ button{font:inherit}
       </figure>
       <figure class="album-card reveal">
         <div class="album-photo">
-          <img src="assets/story-trafalgar.jpg" width="1200" height="878" loading="lazy" decoding="async" alt="런던 트라팔가 광장 분수 앞에서 영국 국기를 들고 있는 조현진 원장">
+          <img src="assets/story-trafalgar.jpg" width="800" height="585" loading="lazy" decoding="async" alt="런던 트라팔가 광장 분수 앞에서 영국 국기를 들고 있는 조현진 원장">
         </div>
         <figcaption>
           <span class="g-tag">LONDON · TRAFALGAR SQUARE</span>
@@ -625,7 +628,7 @@ button{font:inherit}
       </figure>
       <figure class="album-card reveal">
         <div class="album-photo">
-          <img src="assets/story-oslo-winter.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="눈 내린 오슬로 거리에서 겨울 옷을 입고 포즈를 취한 조현진 원장">
+          <img src="assets/story-oslo-winter.jpg" width="800" height="800" loading="lazy" decoding="async" alt="눈 내린 오슬로 거리에서 겨울 옷을 입고 포즈를 취한 조현진 원장">
         </div>
         <figcaption>
           <span class="g-tag">OSLO · WINTER STREET</span>
@@ -634,7 +637,7 @@ button{font:inherit}
       </figure>
       <figure class="album-card reveal">
         <div class="album-photo">
-          <img src="assets/story-glendalough-view.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="아일랜드 글렌달로 계곡과 호수를 뒤로하고 팔을 뻗은 조현진 원장">
+          <img src="assets/story-glendalough-view.jpg" width="800" height="533" loading="lazy" decoding="async" alt="아일랜드 글렌달로 계곡과 호수를 뒤로하고 팔을 뻗은 조현진 원장">
         </div>
         <figcaption>
           <span class="g-tag">IRELAND · GLENDALOUGH</span>
@@ -643,7 +646,7 @@ button{font:inherit}
       </figure>
       <figure class="album-card reveal">
         <div class="album-photo">
-          <img src="assets/story-glendalough-valley.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="아일랜드 글렌달로 계곡 바위에 앉아 있는 조현진 원장">
+          <img src="assets/story-glendalough-valley.jpg" width="800" height="533" loading="lazy" decoding="async" alt="아일랜드 글렌달로 계곡 바위에 앉아 있는 조현진 원장">
         </div>
         <figcaption>
           <span class="g-tag">IRELAND · GLENDALOUGH</span>
@@ -661,7 +664,7 @@ button{font:inherit}
       </figure>
       <figure class="album-card reveal">
         <div class="album-photo">
-          <img src="assets/story-vatican-gallery.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="바티칸 미술관의 황금빛 천장 복도에서 셀피를 찍는 조현진 원장">
+          <img src="assets/story-vatican-gallery.jpg" width="600" height="800" loading="lazy" decoding="async" alt="바티칸 미술관의 황금빛 천장 복도에서 셀피를 찍는 조현진 원장">
         </div>
         <figcaption>
           <span class="g-tag">VATICAN · GALLERY OF MAPS</span>
@@ -670,7 +673,7 @@ button{font:inherit}
       </figure>
       <figure class="album-card reveal">
         <div class="album-photo">
-          <img src="assets/story-sagrada.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="바르셀로나 사그라다 파밀리아 성당 앞에서 손을 든 조현진 원장">
+          <img src="assets/story-sagrada.jpg" width="600" height="800" loading="lazy" decoding="async" alt="바르셀로나 사그라다 파밀리아 성당 앞에서 손을 든 조현진 원장">
         </div>
         <figcaption>
           <span class="g-tag">BARCELONA · SAGRADA FAMILIA</span>

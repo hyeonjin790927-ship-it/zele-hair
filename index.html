@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>젤르헤어 ZELE HAIR | 문정동 미용실 · 문정역 헤어살롱</title>
-<meta name="description" content="서울 송파구 문정동 젤르헤어(ZELE HAIR). 20년차 원장·실장이 1:1로 전담하는 헤어살롱. 다운펌·레이어드컷·셋팅펌·젤리펌·시스루 애즈펌, 문정역 2번 출구 도보 8분(584m), 매장 앞 무료 주차, English consultation available. 02-431-1525">
+<meta name="description" content="서울 송파구 문정동 미용실 젤르헤어(ZELE HAIR). 20년차 원장·실장이 1:1로 전담하는 헤어살롱. 다운펌·레이어드컷·셋팅펌·젤리펌·시스루 애즈펌, 문정역 2번 출구 도보 8분, 무료 주차, English consultation available. 02-431-1525">
 <meta name="keywords" content="문정동 미용실, 문정역 미용실, 문정동 레이어드컷, 문정동 영어 가능 미용실, 문정동 미용실 추천, 송파구 미용실, 젤르헤어, ZELE HAIR, 문정동 다운펌, 문정동 셋팅펌, 문정동 아이롱펌, 문정동 젤리펌">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#1c1e42">
@@ -32,7 +32,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700&display=swap"></noscript>
+<link rel="preload" as="image" href="assets/story-cutting.jpg" fetchpriority="high">
 
 <script type="application/ld+json">
 {
@@ -238,6 +240,8 @@
 </script>
 
 <style>
+@font-face{font-family:"Noto Sans KR Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica Neue"),local("Roboto");font-display:swap;size-adjust:101.00%;ascent-override:114.85%;descent-override:28.51%;line-gap-override:0%}
+@font-face{font-family:"Noto Serif KR Fallback";src:local("Times New Roman"),local("Liberation Serif");font-display:swap;size-adjust:119.31%;ascent-override:96.47%;descent-override:23.97%;line-gap-override:0%}
 :root{
   --ink:#1b1b21;
   --ink-2:#2b2b33;
@@ -252,8 +256,8 @@
   --navy:#1c1e42;
   --navy-2:#2b2e5c;
   --point:#5b4fd6;
-  --serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif;
-  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  --serif:'Cormorant Garamond','Noto Serif KR','Noto Serif KR Fallback',Georgia,serif;
+  --sans:'Noto Sans KR','Noto Sans KR Fallback','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',system-ui,-apple-system,sans-serif;
   --maxw:1120px;
   --header-h:58px;
   --bb-h:66px;
@@ -464,6 +468,11 @@ button{font:inherit}
 .footer-info a{color:#f0de96;font-weight:700}
 .copyright{margin-top:10px;font-size:.72rem;color:#8d8da6}
 
+.footer-links{display:flex;flex-wrap:wrap;gap:7px 6px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(240,222,150,.18)}
+.footer-links li{display:inline-block}
+.footer-links a{display:inline-block;font-size:.76rem;color:#d6d6e8;padding:6px 11px;border:1px solid rgba(240,222,150,.24);border-radius:999px;transition:border-color .18s,color .18s}
+.footer-links a:hover{color:#f0de96;border-color:#f0de96}
+
 /* bottom fixed bar */
 .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(20,20,50,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
 .bb-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:10px;color:#3a3a48;font-size:.7rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
@@ -614,6 +623,25 @@ button{font:inherit}
   .hb-sp4{left:-18px;top:316px;width:20px;height:20px}
 }
 
+/* ---------- FAQ (2026-12-22 SEO: FAQPage 가시 콘텐츠) ---------- */
+.faq-sec{background:var(--paper)}
+.faq-list{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{position:relative;display:block;list-style:none;cursor:pointer;padding:17px 40px 17px 36px;font-weight:700;font-size:.95rem;line-height:1.5;letter-spacing:-.02em;color:var(--ink);border-radius:8px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"Q";position:absolute;left:0;top:15px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--navy);color:#f0de96;font-family:var(--serif);font-size:.8rem;font-weight:700;line-height:1}
+.faq-item summary::after{content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s}
+.faq-item[open] summary::after{transform:rotate(-135deg);margin-top:-1px}
+.faq-item summary:hover{color:var(--navy)}
+.faq-item summary:focus-visible{outline:2px solid var(--point);outline-offset:2px}
+.faq-a{padding:0 8px 18px 36px;font-size:.9rem;line-height:1.75;color:#44444f}
+.faq-a a{color:var(--point);text-decoration:underline;text-underline-offset:2px}
+@media (min-width:760px){
+  .faq-item summary{font-size:1.02rem;padding:20px 44px 20px 36px}
+  .faq-item summary::before{top:18px}
+  .faq-a{font-size:.95rem;padding:0 8px 20px 36px}
+}
+
 </style>
 </head>
 <body>
@@ -668,7 +696,7 @@ button{font:inherit}
 
     <!-- 1 · director -->
     <a class="hslide hslide-dir is-active" href="director.html" data-hero-slide data-hero-dark data-title="맨즈펌의 선두주자 · 원장님 소개" aria-label="맨즈펌의 선두주자, 젤르헤어가 남자 머리를 잘 하는 이유 — 조현진 대표원장 소개 보기">
-      <img class="hd-bgimg" src="assets/story-cutting.jpg" width="400" height="600" alt="" aria-hidden="true" decoding="async">
+      <img class="hd-bgimg" src="assets/story-cutting.jpg" width="400" height="600" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
       <div class="hd-inner">
         <h1 class="hd-title"><span class="gold">맨즈펌의 선두주자</span><br>젤르헤어가 남자 머리를<br>잘 하는 이유</h1>
         <p class="hd-body">모발 굵기, 모류(자라는 방향), 두상까지 함께 진단합니다. 열 부담 없는 <strong>1제·2제 냉펌</strong>과 <strong>1:1 맞춤 압착</strong>으로 뜨는 옆머리·백머리·갈라지는 가르마까지 차분하게 잡는 맨즈펌·다운펌·모류교정 전문입니다.</p>
@@ -830,7 +858,7 @@ button{font:inherit}
     <div class="sec-head reveal">
       <p class="sec-kicker">REAL STYLES · ZELE HAIR</p>
       <h2 class="sec-title" id="styles-title">실제 스타일</h2>
-      <p class="sec-desc">매장에서 실제로 시술한 스타일입니다. 카드를 누르면 시술 상세로 이동합니다.</p>
+      <p class="sec-desc">문정동 미용실 젤르헤어에서 실제로 시술한 스타일입니다. 카드를 누르면 시술 상세로 이동합니다.</p>
     </div>
     <div class="styles-grid reveal">
       <a class="st-card" href="treatments.html#as-perm"><img src="assets/style-asperm-1.jpg" width="807" height="739" alt="애즈펌 완성 정면 — 베이지 셔츠 차림, 이마를 살짝 비추는 시스루 앞머리와 자연스러운 볼륨" loading="lazy" decoding="async"><span class="st-cap"><span class="st-tag">AS PERM · PART</span><span class="st-name">애즈펌·가르마펌 — 가르마가 살아나는 볼륨</span></span></a><a class="st-card" href="treatments.html#drop-cut">
@@ -859,7 +887,7 @@ button{font:inherit}
     <div class="sec-head reveal">
       <p class="sec-kicker">PROGRAM · ZELE HAIR</p>
       <h2 class="sec-title" id="treatments-title">젤르헤어 대표 시술</h2>
-      <p class="sec-desc">카드를 누르면 시술별 원리·과정·가격을 이해하기 쉽게 정리한 상세 페이지로 이동합니다.</p>
+      <p class="sec-desc">문정동 다운펌, 문정동 레이어드컷 등 대표 시술의 원리·과정·가격을 이해하기 쉽게 정리한 상세 페이지로 이동합니다.</p>
     </div>
     <div class="tr-track reveal" role="group" aria-label="대표 스타일 6종 — 좌우로 넘겨 보세요">
       <a class="tr-card" href="treatments.html#drop-cut">
@@ -982,7 +1010,7 @@ button{font:inherit}
         <li><span class="pname">학생 커트<small>남학생 20,000~ · 여학생 25,000~ (원장·실장)</small></span><span class="pprice">20,000원~</span></li>
         <li><span class="pname">앞머리 컷</span><span class="pprice">7,000원</span></li>
       </ul>
-      <p class="pnote"><a href="treatments.html#layered-cut">레이어드컷 상세·원리 보기 →</a> · <a href="treatments.html#drop-cut">드롭컷 상세 보기 →</a></p>
+      <p class="pnote"><a href="treatments.html#layered-cut">문정동 레이어드컷 상세·원리 보기 →</a> · <a href="treatments.html#drop-cut">드롭컷 상세 보기 →</a></p>
     </div>
 
     <div class="ppanel reveal" id="ppanel-perm" role="tabpanel" aria-labelledby="ptab-perm" hidden>
@@ -1019,7 +1047,7 @@ button{font:inherit}
         <li><span class="pname">남성컷 + 다운펌(옆) + 모류교정(앞)</span><span class="pprice">60,000원</span></li>
         <li><span class="pname">남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌</span><span class="pprice">75,000원</span></li>
       </ul>
-      <p class="pnote"><a href="treatments.html#down-perm">다운펌 상세·원리 보기 →</a></p>
+      <p class="pnote"><a href="treatments.html#down-perm">문정동 다운펌 상세·원리 보기 →</a></p>
     </div>
   </div>
 </section>
@@ -1033,7 +1061,7 @@ button{font:inherit}
     </div>
     <div class="reveal">
       <p class="visit-addr"><a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">서울 송파구 송이로36길 62-19 1층 <span aria-hidden="true">↗</span><span class="sr-only">네이버 플레이스에서 보기</span></a></p>
-      <p class="visit-sub">8호선 문정역 2번 출구 도보 8분(584m) · 문정고등학교 후문 쪽 1층 · 매장 앞 무료 주차</p>
+      <p class="visit-sub">문정역 미용실 젤르헤어는 8호선 문정역 2번 출구에서 도보 8분(584m) · 문정고등학교 후문 쪽 1층 · 매장 앞 무료 주차</p>
       <dl class="visit-rows">
         <div class="vrow">
           <dt>영업시간</dt>
@@ -1049,7 +1077,7 @@ button{font:inherit}
         </div>
       </dl>
       <figure class="visit-map">
-        <img src="assets/visit-map-card.png" width="1278" height="1280" alt="젤르헤어 위치 약도 — 문정역 2번 출구에서 도보 8분, 문정고 후문 쪽" loading="lazy" decoding="async">
+        <img src="assets/visit-map-card.png" width="1000" height="1080" alt="젤르헤어 위치 약도 — 문정역 2번 출구에서 도보 8분, 문정고 후문 쪽" loading="lazy" decoding="async">
       </figure>
       <div class="visit-actions">
         <a class="vbtn vbtn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기</a>
@@ -1074,6 +1102,63 @@ button{font:inherit}
   </div>
 </section>
 
+<!-- ============ FAQ (FAQPage JSON-LD와 동일 문항·답변) ============ -->
+<section class="section faq-sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">FAQ · ZELE HAIR</p>
+      <h2 class="sec-title" id="faq-title">자주 묻는 질문</h2>
+      <p class="sec-desc">문정동 미용실 젤르헤어에 오시기 전에 자주 묻는 질문 11가지를 모았습니다.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>문정역에서 걸어서 얼마나 걸리나요?</summary>
+        <div class="faq-a"><p>문정역 2번 출구에서 약 584m, 도보 8분입니다. 2번 출구에서 송파대로20길·문정로 남쪽으로 걸어오시면 문정고등학교 후문 쪽 1층이고 매장 앞에 바로 주차할 수 있습니다. 버스로 오시면 문덕초·문정고 정류장에서 내려 문정고등학교 남쪽 골목으로 들어오시면 됩니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>주차가 되나요?</summary>
+        <div class="faq-a"><p>네. 매장 앞 무료 주차가 가능합니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>어떤 시술을 하나요?</summary>
+        <div class="faq-a"><p>여성 시술은 레이어드컷·허쉬컷·셋팅펌·C컬펌·볼륨매직, 남성 시술은 남성컷·다운펌·아이롱펌·댄디컷·가르마펌, 두피는 두피 클리닉·디톡스 케어·헤어스파를 합니다. 시술 메뉴와 가격은 홈페이지의 시술·가격 표에서 확인하실 수 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>여성 레이어드컷 가격은 얼마인가요?</summary>
+        <div class="faq-a"><p>여성 디자인컷 기준 35,000원입니다. 얼굴형·두상·모질을 먼저 보고 층의 위치를 정하는 레이어드컷을 주로 합니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>남성 다운펌 가격은 얼마인가요?</summary>
+        <div class="faq-a"><p>남성컷과 다운펌을 함께 하는 패키지 상품 5종이 있습니다. 남성컷 + 다운펌(옆) 45,000원, 남성컷 + 다운펌(옆) + 두피보호제 50,000원, 남성컷 + 다운펌 (옆+윗머리) 60,000원, 남성컷 + 다운펌(옆) + 모류교정(앞) 60,000원, 남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌 75,000원입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>디지털펌 가격이 왜 기장별로 다른가요?</summary>
+        <div class="faq-a"><p>약제 양과 시술 시간이 기장에 따라 달라서입니다. 열펌 기준 숏 132,000원, 보브 132,000원, 미디움 165,000원, 롱 198,000원이고, 일반펌은 숏 77,000원, 보브 99,000원, 미디움 120,000원, 롱 140,000원이며 커트와 스타일링이 포함됩니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>영어로 상담할 수 있나요?</summary>
+        <div class="faq-a"><p>네. 해외 5년 근무 경력의 조현진 원장이 English consultation available — 외국인 고객님도 영어로 시술 상담을 받으실 수 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>언제 쉬나요?</summary>
+        <div class="faq-a"><p>매주 수요일과 일요일이 휴무입니다. 월·화·목·금·토는 10:00~20:00이고, 마지막 예약은 커트 19:30 / 염색 18:30 / 펌 18:00입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>예약은 어떻게 하나요?</summary>
+        <div class="faq-a"><p>네이버 예약(<a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">https://naver.me/GhEgFLyt</a>)으로 하시거나 매장으로 전화(<a href="tel:+8224311525">02-431-1525</a>) 주세요. 당일 빈 시간은 전화가 가장 빠릅니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>펌하면 머리가 상하나요?</summary>
+        <div class="faq-a"><p>펌은 1제로 시스틴 결합을 풀고, 와인딩·열로 모양을 옮긴 뒤 2제로 다시 잠그는 과정입니다. 젤르헤어는 상담에서 모발 굵기·탄력·큐티클·시술 이력을 확인해 건강모는 기준대로, 손상모는 짧게·낮게, 극손상모는 최소로 — 약제·방치 시간·열 온도를 달리해 시술합니다. 펌 종류별 원리와 시술 순서는 홈페이지의 시술 상세·원리 가이드(<a href="treatments.html">treatments.html</a>)에서 보실 수 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>매직과 디지털펌은 어떻게 다른가요?</summary>
+        <div class="faq-a"><p>스트레이트·매직 계열은 1제로 결합을 풀고 고열 아이롱으로 모발을 펴서 2제로 고정하는 열펌이고, 디지털펌은 로드에 감은 모발에 디지털 기기로 열을 전해 탄력 있는 C컬·S컬을 만드는 열펌입니다. 같은 열펌이라도 모발 상태와 원하는 결과에 따라 약제·시간·열 온도를 달리합니다.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="site-footer">
@@ -1083,6 +1168,16 @@ button{font:inherit}
       <b lang="en">ZELE HAIR</b><span>젤르헤어</span>
     </div>
     <p class="footer-info">서울 송파구 송이로36길 62-19 1층 (문정고 후문)<br><a href="tel:+8224311525">02-431-1525</a> · 월·화·목·금·토 10:00~20:00 (수·일 휴무)</p>
+    <ul class="footer-links" aria-label="공식 채널">
+      <li><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a></li>
+      <li><a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">네이버 플레이스</a></li>
+      <li><a href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">인스타그램</a></li>
+      <li><a href="https://www.youtube.com/@zelehair" target="_blank" rel="noopener">유튜브</a></li>
+      <li><a href="https://www.threads.com/@zelehair._.official" target="_blank" rel="noopener">스레드</a></li>
+      <li><a href="https://pf.kakao.com/_hsCdG" target="_blank" rel="noopener">카카오톡 채널</a></li>
+      <li><a href="https://blog.naver.com/nomari79" target="_blank" rel="noopener">네이버 블로그</a></li>
+      <li><a href="https://g.page/r/CSsCJd5ziJMhECE/review" target="_blank" rel="noopener">구글 리뷰</a></li>
+    </ul>
     <p class="copyright">© 2026 젤르헤어 ZELE HAIR. All rights reserved.</p>
   </div>
 </footer>
