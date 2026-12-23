@@ -708,11 +708,9 @@ button{font:inherit}
 .wp-zooms-t{margin:3px 0 0;text-align:center;font-weight:900;font-size:clamp(1.36rem,6.8vw,1.92rem);letter-spacing:-.05em;line-height:1.2;color:#122d29}
 .wp-zooms-t em{font-style:normal;color:var(--acc,#2f8a7d)}
 .wp-zooms-sub{margin:6px auto 0;max-width:30em;text-align:center;font-size:.76rem;line-height:1.6;color:#48655f;letter-spacing:-.02em;word-break:keep-all}
-/* 2026-12-23 윈드펌 클로즈업 — 중복 카드 제거 후 3장 가로 스크롤 */
-.wp-zoom-slide{display:flex;gap:10px;margin:14px -12px 0;padding:2px 12px 8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;scrollbar-width:none}
-.wp-zoom-slide::-webkit-scrollbar{display:none}
-.wp-zoom-hint{margin:4px 0 0;text-align:center;font-size:.68rem;font-weight:700;color:#6f9b93;letter-spacing:.02em}
-.wp-zoom-card{flex:0 0 74%;scroll-snap-align:center;border-radius:16px;background:#fff;border:1px solid var(--acc-line,#cbe7e1);overflow:hidden;box-shadow:0 10px 22px rgba(9,46,41,.09)}
+/* 2026-12-23 윈드펌 클로즈업 — 겹치던 FRONT·CROWN 카드를 1장으로 합쳐 2장 2열 그리드 */
+.wp-zoom-slide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.wp-zoom-card{border-radius:16px;background:#fff;border:1px solid var(--acc-line,#cbe7e1);overflow:hidden;box-shadow:0 10px 22px rgba(9,46,41,.09)}
 .wp-zoom-card>img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 .wp-zoom-card figcaption{padding:9px 9px 11px;text-align:center}
 .wp-zoom-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--acc-soft,#e0f2ee);color:var(--acc,#2f8a7d);font-family:var(--serif);font-weight:700;font-size:.58rem;letter-spacing:.08em;line-height:1.4}
@@ -762,9 +760,7 @@ button{font:inherit}
 @media (min-width:760px){
   .wp-call-lbl b{font-size:.84rem}
   .wp-call-lbl small{font-size:.7rem}
-  .wp-zoom-slide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;overflow:visible;margin:16px 0 0;padding:0}
-  .wp-zoom-card{flex:auto}
-  .wp-zoom-hint{display:none}
+  .wp-zoom-slide{gap:12px;margin:16px auto 0;max-width:640px}
   .wp-rec-list,.wp-why-item,.wp-since{max-width:640px;margin-left:auto;margin-right:auto}
   .wp-zoom-card p{font-size:.78rem}
   .wp-zoom-card b{font-size:.98rem}
@@ -1685,31 +1681,22 @@ button{font:inherit}
     <p class="wp-zooms-sub">실제 시술 사진을 부위별로 확대해, 어디에 어떻게 층과 컬이 들어갔는지 확인하세요.</p>
     <div class="wp-zoom-slide">
       <figure class="wp-zoom-card">
-        <img src="assets/wind-zoom-1.jpg" width="540" height="540" alt="클로즈업 — 광대와 턱선을 감싸며 떨어지는 레이어드·페이스라인" loading="lazy" decoding="async">
+        <img src="assets/wind-zoom-1.jpg" width="540" height="540" alt="클로즈업 — 광대와 턱선을 감싸며 떨어지는 레이어드·페이스라인과 가볍게 세워진 정수리 뿌리·공기감 있는 층 결" loading="lazy" decoding="async">
         <figcaption>
           <span class="wp-zoom-tag">ZOOM 01 · FRONT</span>
-          <b><span lang="en">Jawline Contour</span><small>턱선·광대 커버</small></b>
-          <p>광대와 턱선을 따라 흐르는 레이어드·페이스라인(<span lang="en">Layer Cut &amp; Face-framing</span>)이 각진 얼굴선을 부드럽게 감싸 줍니다.</p>
-        </figcaption>
-      </figure>
-      <figure class="wp-zoom-card">
-        <img src="assets/wind-zoom-3.jpg" width="540" height="540" alt="클로즈업 — 정수리 뿌리 볼륨과 가볍게 떨어지는 층 결" loading="lazy" decoding="async">
-        <figcaption>
-          <span class="wp-zoom-tag">ZOOM 02 · CROWN</span>
-          <b><span lang="en">Airy Texture</span><small>가벼운 공기감 텍스처</small></b>
-          <p>정수리 뿌리는 가볍게 세우고 층을 자연스럽게 떨어뜨려, 눌리지 않고 바람이 통하는 공기감 있는 질감을 살립니다.</p>
+          <b><span lang="en">Jawline Contour &amp; Airy Texture</span><small>턱선·광대 커버 &amp; 공기감 텍스처</small></b>
+          <p>광대와 턱선을 따라 흐르는 레이어드·페이스라인(<span lang="en">Layer Cut &amp; Face-framing</span>)이 각진 얼굴선을 부드럽게 감싸고, 정수리 뿌리는 가볍게 세워 층을 자연스럽게 떨어뜨려 눌리지 않고 바람이 통하는 공기감 있는 질감(<span lang="en">Airy Texture</span>)을 살립니다.</p>
         </figcaption>
       </figure>
       <figure class="wp-zoom-card">
         <img src="assets/wind-zoom-2.jpg" width="540" height="540" alt="클로즈업 — 중단발 끝으로 갈수록 가벼워지는 굵은 C컬" loading="lazy" decoding="async">
         <figcaption>
-          <span class="wp-zoom-tag">ZOOM 03 · SIDE</span>
+          <span class="wp-zoom-tag">ZOOM 02 · SIDE</span>
           <b><span lang="en">Medium C-Curl Perm</span><small>중단발 굵은 C컬</small></b>
           <p>중단발 중간부터 굵은 C컬을 안팎 방향으로 나눠 말아, 바람에 날린 듯 자연스러운 움직임을 만듭니다.</p>
         </figcaption>
       </figure>
     </div>
-    <p class="wp-zoom-hint" aria-hidden="true">← 카드를 옆으로 넘겨 보세요 →</p>
   </section>
 
   <!-- ④ 이런 분들께 추천해요! 01~05 -->
