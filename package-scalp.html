@@ -277,13 +277,13 @@ button{font:inherit}
 
 /* ---- 3. close-up 2x2 grid ---- */
 .tw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto}
-.tw-cell{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#F6E3F0;box-shadow:0 14px 28px rgba(110,32,95,.12);aspect-ratio:1/1}
-.tw-cell img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tw-cell{position:relative;display:flex;flex-direction:column;margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #EBD3E4;box-shadow:0 14px 28px rgba(110,32,95,.12)}
+.tw-cell img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .5s}
 .tw-cell:hover img{transform:scale(1.05)}
-.tw-cell .cn{position:absolute;left:9px;top:9px;display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;background:rgba(155,44,132,.94);color:#fff;font-family:var(--serif);font-size:.72rem;font-weight:700;letter-spacing:.04em;line-height:1}
-.tw-cell figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(60,20,52,.15)}
-.tw-cell figcaption b{display:block;font-size:.8rem;font-weight:800;letter-spacing:-.03em;color:var(--plum-ink);line-height:1.25}
-.tw-cell figcaption span{display:block;margin-top:2px;font-size:.64rem;font-weight:500;color:#7a6076;line-height:1.35}
+.tw-cell .cn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:19px;padding:0 6px;border-radius:999px;background:rgba(155,44,132,.94);color:#fff;font-family:var(--serif);font-size:.62rem;font-weight:700;letter-spacing:.04em;line-height:1}
+.tw-cell figcaption{position:static;padding:9px 10px 10px;background:#fff;border-top:1px solid #F4E3EE;text-align:left}
+.tw-cell figcaption b{display:flex;align-items:center;gap:5px;font-size:.8rem;font-weight:800;letter-spacing:-.03em;color:var(--plum-ink);line-height:1.25}
+.tw-cell figcaption>span{display:block;margin-top:3px;font-size:.64rem;font-weight:500;color:#7a6076;line-height:1.35}
 
 /* ---- 4. dark trust callout ---- */
 .tw-trust{padding:8px 0 46px;background:#fff}
@@ -366,9 +366,9 @@ button{font:inherit}
   .tw-vs{padding:14px 18px}
   .tw-vs-item{font-size:.82rem}
   .tw-grid{gap:14px}
-  .tw-cell figcaption{left:12px;right:12px;bottom:12px;padding:11px 14px}
+  .tw-cell figcaption{padding:12px 14px 13px}
   .tw-cell figcaption b{font-size:.94rem}
-  .tw-cell figcaption span{font-size:.74rem}
+  .tw-cell figcaption>span{font-size:.74rem}
   .tw-trust{padding:8px 0 64px}
   .tw-trust-card{padding:44px 46px 36px}
   .tw-trust-p{font-size:.9rem;max-width:46em}
@@ -531,23 +531,19 @@ button{font:inherit}
     <div class="tw-grid">
       <figure class="tw-cell">
         <img src="assets/pkg2-detail-side.webp" width="640" height="640" alt="다운펌으로 밀착 정리한 옆머리 클로즈업" loading="lazy" decoding="async">
-        <span class="cn" aria-hidden="true">01</span>
-        <figcaption><b>옆머리 밀착</b><span>뜨지 않고 착 감기는 옆선</span></figcaption>
+        <figcaption><b><span class="cn" aria-hidden="true">01</span>옆머리 밀착</b><span>뜨지 않고 착 감기는 옆선</span></figcaption>
       </figure>
       <figure class="tw-cell">
         <img src="assets/pkg2-detail-temple.webp" width="640" height="640" alt="관자와 귀선 주변을 정리한 옆머리 클로즈업" loading="lazy" decoding="async">
-        <span class="cn" aria-hidden="true">02</span>
-        <figcaption><b>관자·귀선 정리</b><span>구레나룻까지 깔끔한 라인</span></figcaption>
+        <figcaption><b><span class="cn" aria-hidden="true">02</span>관자·귀선 정리</b><span>구레나룻까지 깔끔한 라인</span></figcaption>
       </figure>
       <figure class="tw-cell">
         <img src="assets/pkg2-detail-scalp.webp" width="640" height="640" alt="정수리 뿌리와 두피를 따라 두피보호제로 케어하는 부위 클로즈업" loading="lazy" decoding="async">
-        <span class="cn" aria-hidden="true">03</span>
-        <figcaption><b>두피·가르마 보호</b><span>뿌리와 가르마까지 진정 케어</span></figcaption>
+        <figcaption><b><span class="cn" aria-hidden="true">03</span>두피·가르마 보호</b><span>뿌리와 가르마까지 진정 케어</span></figcaption>
       </figure>
       <figure class="tw-cell">
         <img src="assets/pkg2-detail-crown.webp" width="640" height="640" alt="윗머리와 정수리 볼륨 밸런스를 맞춘 두상 클로즈업" loading="lazy" decoding="async">
-        <span class="cn" aria-hidden="true">04</span>
-        <figcaption><b>정수리 볼륨 밸런스</b><span>옆은 누르고 윗머리는 살려</span></figcaption>
+        <figcaption><b><span class="cn" aria-hidden="true">04</span>정수리 볼륨 밸런스</b><span>옆은 누르고 윗머리는 살려</span></figcaption>
       </figure>
     </div>
   </div>
