@@ -19,7 +19,20 @@ function jump(){
     if (el) { w.scrollTo(0, el.getBoundingClientRect().top + w.pageYOffset - off); }
   }catch(e){}
 }
-f.addEventListener('load', function(){ jump(); setTimeout(jump, 400); setTimeout(jump, 1200); setTimeout(jump, 2400); });
+var cardIdx = parseInt(p.get('card') || '0', 10);
+function slide(){
+  if (!cardIdx) return;
+  try{
+    var d = f.contentDocument;
+    var tr = d.getElementById('pkg-track');
+    if (!tr) return;
+    var c = tr.querySelectorAll('.pkg-card')[cardIdx - 1];
+    if (!c) return;
+    tr.scrollLeft = c.offsetLeft - 18;
+    tr.dispatchEvent(new Event('scroll'));
+  }catch(e){}
+}
+f.addEventListener('load', function(){ jump(); slide(); setTimeout(jump, 400); setTimeout(slide, 400); setTimeout(jump, 1200); setTimeout(slide, 1200); setTimeout(jump, 2400); setTimeout(slide, 2400); });
 f.src = page + '?v=' + Date.now();
 </script>
 </body></html>
