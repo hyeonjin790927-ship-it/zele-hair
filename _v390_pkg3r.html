@@ -23,7 +23,7 @@
   var f=document.getElementById('frame');
   f.style.height=h+'px';
   f.src=p+'?cb='+encodeURIComponent(cb);
-  f.addEventListener('load',function(){
+  function apply(){
     try{
       var w=f.contentWindow, d=f.contentDocument;
       if(sel){
@@ -39,6 +39,10 @@
         }
       }
     }catch(e){ document.title='ERR '+e.message; }
+  }
+  f.addEventListener('load',function(){
+    apply();
+    [250,700,1400,2200].forEach(function(t){ setTimeout(apply,t); });
   });
 })();
 </script>
