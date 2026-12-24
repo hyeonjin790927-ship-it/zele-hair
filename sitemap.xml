@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hyeonjin790927-ship-it.github.io/zele-hair/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -33,6 +33,10 @@
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/gallery-bangs-direction.jpg</image:loc>
       <image:title>앞머리 모류교정·아이롱펌</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/ig-iron-as-perm.webp</image:loc>
+      <image:title>인스타그램 릴스 — 아이롱 애즈펌 · 자연스러운 컬 결 남자 펌</image:title>
     </image:image>
     <image:image>
       <image:loc>https://hyeonjin790927-ship-it.github.io/zele-hair/assets/ig-short-shadow-perm.webp</image:loc>
