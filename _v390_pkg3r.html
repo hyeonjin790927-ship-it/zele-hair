@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>390 preview</title>
+<style>
+  html,body{margin:0;padding:0;background:#1b1b22;}
+  #frame{position:absolute;left:60px;top:0;width:390px;border:0;display:block;background:#fff;}
+</style>
+</head>
+<body>
+<iframe id="frame" title="preview"></iframe>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var p=q.get('p')||'package-sidetop.html';
+  var h=parseInt(q.get('h')||'900',10);
+  var off=parseInt(q.get('off')||'0',10);
+  var sel=q.get('sel');
+  var at=q.get('at');
+  var cb=q.get('cb')||String(Date.now());
+  var f=document.getElementById('frame');
+  f.style.height=h+'px';
+  f.src=p+'?cb='+encodeURIComponent(cb);
+  f.addEventListener('load',function(){
+    try{
+      var w=f.contentWindow, d=f.contentDocument;
+      if(sel){
+        var el=d.querySelector(sel);
+        if(el){ w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY + off); }
+      }
+      if(at){
+        var card=d.querySelector(at);
+        if(card){
+          var track=card.closest('.pkg-track, .pk3-track') || card.parentElement;
+          var cw=card.getBoundingClientRect().width;
+          track.scrollLeft = card.offsetLeft - (390 - cw)/2;
+        }
+      }
+    }catch(e){ document.title='ERR '+e.message; }
+  });
+})();
+</script>
+</body>
+</html>
