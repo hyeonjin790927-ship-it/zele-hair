@@ -35,6 +35,13 @@ f.addEventListener('load', function () {
       var r = el.getBoundingClientRect();
       w.scrollTo(0, Math.max(0, Math.round(r.top + w.scrollY - off)));
     }
+    if (cb) {
+      var imgs = d.querySelectorAll('img');
+      for (var i = 0; i < imgs.length; i++) {
+        var s = imgs[i].getAttribute('src') || '';
+        if (s.indexOf('assets/') === 0 && s.indexOf('?') < 0) imgs[i].setAttribute('src', s + '?cb=' + cb);
+      }
+    }
   } catch (e) {}
 });
 </script>
