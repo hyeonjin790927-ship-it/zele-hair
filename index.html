@@ -431,6 +431,13 @@ button{font:inherit}
 .rv-quiet .rv-qmark{font-family:var(--serif);font-size:2rem;line-height:.8;color:var(--point);opacity:.85}
 .rv-quiet .rv-qtag{font-size:.6rem;font-weight:700;line-height:1.45;letter-spacing:-.01em;color:#55556e;word-break:keep-all}
 .rv-vid{position:absolute;top:7px;right:7px;display:inline-flex;align-items:center;gap:2px;padding:3px 7px;border-radius:999px;background:rgba(18,20,48,.78);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.02em;line-height:1.3;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.rv-src{position:absolute;top:7px;left:7px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-family:var(--sans);font-size:.55rem;font-weight:800;letter-spacing:.08em;line-height:1.3;box-shadow:0 1px 4px rgba(20,20,50,.16);pointer-events:none}
+.rv-src::before{content:"";width:5px;height:5px;border-radius:50%;background:#03c75a}
+.rv-src-gg::before{background:#4285f4}
+.rv-thumb.rv-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(150deg,#eef1ff 0%,#ffffff 58%,#f8f3e6 100%)}
+.rv-brand img{width:42px;height:42px;object-fit:contain}
+.rv-brand-name{font-family:var(--serif);font-weight:700;font-size:.98rem;letter-spacing:.16em;line-height:1.1;color:var(--ink)}
+.rv-brand-sub{font-size:.54rem;font-weight:800;letter-spacing:.2em;color:#4285f4}
 .rv-body{display:flex;flex-direction:column;gap:5px;padding:9px 10px 11px;min-width:0}
 .rv-stars{font-size:.68rem;letter-spacing:.05em;color:var(--gold);line-height:1}
 .rv-who{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
@@ -441,13 +448,18 @@ button{font:inherit}
 .rv-prog-fill{position:absolute;left:0;top:-1px;height:4px;width:12.5%;border-radius:2px;background:var(--point);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
 .rv-more{display:block;width:max-content;margin:22px auto 0;padding-bottom:3px;font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--ink);border-bottom:1.5px solid var(--ink)}
 .rv-more:hover{color:var(--point);border-color:var(--point)}
+.rv-links{display:flex;align-items:center;justify-content:center;gap:10px 20px;flex-wrap:wrap;margin-top:22px}
+.rv-links .rv-more{margin:0}
+.rv-more-g{display:inline-flex;align-items:center;gap:3px;padding-bottom:2px;font-size:.76rem;font-weight:700;letter-spacing:.01em;color:var(--muted);border-bottom:1px solid #cfcfdc}
+.rv-more-g:hover{color:var(--point);border-color:var(--point)}
 @media (min-width:760px){
   .rv-sec{padding:56px 0 48px}
   .rv-track{--rv-card:min(19vw,220px);gap:14px;padding-top:8px}
   .rv-card{border-radius:16px}
   .rv-text{font-size:13px}
   .rv-prog{width:calc(100% - 120px)}
-  .rv-more{margin-top:24px;font-size:.86rem}
+  .rv-more{font-size:.86rem}
+  .rv-more-g{font-size:.8rem}
 }
 @media (prefers-reduced-motion:reduce){.rv-prog-fill{transition:none}}
 
@@ -1082,19 +1094,20 @@ button{font:inherit}
   </div>
 </section>
 
-<!-- ============ NAVER REVIEW (네이버 플레이스 방문자 리뷰 · 가로 자동 슬라이드) ============ -->
+<!-- ============ NAVER · GOOGLE REVIEW (네이버 플레이스 · 구글 지도 방문자 리뷰 · 가로 자동 슬라이드) ============ -->
 <section class="section rv-sec" id="reviews" aria-labelledby="reviews-title">
   <div class="rv-head reveal">
-    <p class="rv-kicker">NAVER REVIEW</p>
+    <p class="rv-kicker">NAVER · GOOGLE REVIEW</p>
     <h2 class="rv-title" id="reviews-title">실제 방문 고객 리얼 리뷰</h2>
-    <p class="rv-desc">네이버 플레이스에 남겨 주신 방문자 리뷰를 실제 작성 내용 그대로 담았습니다.</p>
+    <p class="rv-desc">네이버 플레이스 · 구글 지도에 남겨 주신 실제 방문 고객 리뷰를 담았습니다.</p>
   </div>
   <div class="rv-viewport reveal">
-    <div class="rv-track" id="rv-track" role="group" aria-roledescription="carousel" aria-label="네이버 플레이스 방문자 리뷰 — 좌우로 넘겨 보세요">
+    <div class="rv-track" id="rv-track" role="group" aria-roledescription="carousel" aria-label="네이버 플레이스 · 구글 지도 실제 방문 고객 리뷰 — 좌우로 넘겨 보세요">
       <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — Yonxyun님 방문 리뷰, 2026.12.21 (새 창)">
         <span class="rv-thumb rv-quiet" aria-hidden="true">
           <span class="rv-qmark">“</span>
           <span class="rv-qtag">친절해요 · 상담이 자세해요</span>
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1106,6 +1119,7 @@ button{font:inherit}
         <span class="rv-thumb rv-quiet" aria-hidden="true">
           <span class="rv-qmark">“</span>
           <span class="rv-qtag">스타일 추천을 잘해줘요 · 시술이 꼼꼼해요</span>
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1117,6 +1131,7 @@ button{font:inherit}
         <span class="rv-thumb">
           <img src="assets/review-1.jpg" width="600" height="450" alt="네이버 방문자 리뷰 영상 — 커트 후 머리 라인을 보여 주는 모습" loading="lazy" decoding="async">
           <span class="rv-vid">▶ 영상</span>
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1127,6 +1142,7 @@ button{font:inherit}
       <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — sjpark88님 방문 리뷰, 2026.12.19 (새 창)">
         <span class="rv-thumb">
           <img src="assets/review-2.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 깔끔하게 정리한 남성 가일 스타일 뒷모습" loading="lazy" decoding="async">
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1138,6 +1154,7 @@ button{font:inherit}
         <span class="rv-thumb">
           <img src="assets/review-3.jpg" width="600" height="450" alt="네이버 방문자 리뷰 영상 — 숏 커트 후 머리 라인을 보여 주는 모습" loading="lazy" decoding="async">
           <span class="rv-vid">▶ 영상</span>
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1148,6 +1165,7 @@ button{font:inherit}
       <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — 수진P74님 방문 리뷰, 2026.11.05 (새 창)">
         <span class="rv-thumb">
           <img src="assets/review-4.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 빌드펌 시술 후 웨이브 뒷모습" loading="lazy" decoding="async">
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1158,6 +1176,7 @@ button{font:inherit}
       <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — rom****님 방문 리뷰, 2026.11.09 (새 창)">
         <span class="rv-thumb">
           <img src="assets/review-5.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 단발펌 시술 후 머리 모습" loading="lazy" decoding="async">
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1168,6 +1187,7 @@ button{font:inherit}
       <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — lul****님 방문 리뷰, 2026.11.14 (새 창)">
         <span class="rv-thumb">
           <img src="assets/review-6.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 앞머리 가르마펌 후 컬이 살아난 뒷모습" loading="lazy" decoding="async">
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1179,6 +1199,7 @@ button{font:inherit}
         <span class="rv-thumb">
           <img src="assets/review-7.jpg" width="600" height="450" alt="네이버 방문자 리뷰 영상 — 빌드펌 시술 후 어깨선 웨이브 뒷모습" loading="lazy" decoding="async">
           <span class="rv-vid">▶ 영상</span>
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1189,6 +1210,7 @@ button{font:inherit}
       <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — 2M3S3G4님 방문 리뷰, 2026.09.22 (새 창)">
         <span class="rv-thumb">
           <img src="assets/review-8.jpg" width="600" height="450" alt="네이버 방문자 리뷰 사진 — 단발 태슬컷 시술 후 라인이 살아난 뒷모습" loading="lazy" decoding="async">
+          <span class="rv-src">NAVER</span>
         </span>
         <span class="rv-body">
           <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
@@ -1196,10 +1218,103 @@ button{font:inherit}
           <span class="rv-text">이번에도 단발 태슬컷 하러 재방문했는데, 역시 믿고 맡기길 잘했다 싶을 만큼 너무 마음에 들었어요! (*´∇｀*)ෆ 항상 깔끔하고 정갈하게 잘라주시고, 어떤 이유로 이렇게 커트하는지도 하나하나 친절하게 설명해 주셔서 믿고 맡길 수 있는 것 같아요! 이번에도 단발 라인을 너무 예쁘게 잡아주셔서 사진도 많이 건지고, 주변에서도 머리 잘 잘랐다고 칭찬을 많이 해주더라고요 ㅎㅎ 덕분에 지인들에게도 추천 많이 했어요 :D 첫 번째 사진은 커트하고 한 달 조금 넘게 기른 상태인데, 머리가 자란 후에도 라인이 예쁘게 유지돼서 더 만족스러워요! 단발이나 태슬컷 고민하시는 분들께 추천드려요! 머리가 제법 길어져서 조만간 또 자르러 갈게요. 늘 친절하고 예쁘게 잘라주셔서 감사합니다 🫶🏻</span>
         </span>
       </a>
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — 김미정님 리뷰, 2026.12.25 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-g-1.webp" width="600" height="450" alt="구글 방문자 리뷰 사진 — 컬이 살아 있는 긴 웨이브 펌 시술 후 옆모습" loading="lazy" decoding="async">
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author" title="김미정(언어연구교육원 한국어학당)">김미정</span><span class="rv-date">2026.12.25</span></span>
+          <span class="rv-text">시술 전 모발 체크도 꼼꼼히 해 주시고 원하는 방향을 충분히 들어주신 후 시술을 진행하셔서 믿고 맡길 수 있었습니닼 컬도 잘 나오고 원하는 대로 시술이 돼서 만족스러워요.</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — 에투찡찡님 리뷰, 2026.12.24 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-g-2.webp" width="600" height="450" alt="구글 방문자 리뷰 사진 — 옆·뒷머리를 깔끔하게 다듬은 남성 커트 뒷모습" loading="lazy" decoding="async">
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">에투찡찡</span><span class="rv-date">2026.12.24</span></span>
+          <span class="rv-text">3년 정도 다니는 미용실입니다. 실력도 서비스도 최고입니다</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — 손민기님 리뷰, 2026.12.24 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-g-3.webp" width="600" height="450" alt="구글 방문자 리뷰 사진 — 옆 다운펌으로 정리한 남성 커트 뒤통수 모습" loading="lazy" decoding="async">
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author" title="손민기[운영기술팀_선임]">손민기</span><span class="rv-date">2026.12.24</span></span>
+          <span class="rv-text">8년째 여기만 다니는데, 펌 / 염색 / 컷 모두 마음에 드네요♡♡</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — Tae Sang Kim님 리뷰, 2026.12.24 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-g-4.webp" width="600" height="450" alt="구글 방문자 리뷰 사진 — 앞머리와 옆 라인을 정돈한 커트 정면 모습" loading="lazy" decoding="async">
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">Tae Sang Kim</span><span class="rv-date">2026.12.24</span></span>
+          <span class="rv-text">예쁘게 섬세히 잘라주셔서 감사합니다.<br>다음에 또 오겠습니다.</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — 얌고님 리뷰, 2026.12.24 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-g-5.webp" width="600" height="450" alt="구글 방문자 리뷰 사진 — 풍성한 볼륨의 남성 텍스처 펌 정면 모습" loading="lazy" decoding="async">
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">얌고</span><span class="rv-date">2026.12.24</span></span>
+          <span class="rv-text">매번 방문할때마다 저한테 맞는 스타일을 잘 추천해주시고, 또 원하는 스타일로 꼼꼼하게 잘 해주세요.</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — 이형민님 리뷰, 2026.12.24 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-g-6.webp" width="600" height="450" alt="구글 방문자 리뷰 사진 — 깔끔하게 커트한 남성 뒤통수 모습" loading="lazy" decoding="async">
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">이형민</span><span class="rv-date">2026.12.24</span></span>
+          <span class="rv-text">늘 맘에 드는 헤어스타일을 추구해주시는 원장님에 손길에 기분이 좋아집니다…^^ 메리 크리스마스!!!</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — 박종우님 리뷰, 2026.12.22 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-g-7.webp" width="600" height="450" alt="구글 방문자 리뷰 사진 — 옆 라인을 정리한 남성 커트 뒷모습" loading="lazy" decoding="async">
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">박종우</span><span class="rv-date">2026.12.22</span></span>
+          <span class="rv-text">몇년째 다니고 있는데 원하는 머리를 잘 알고 해주세요.</span>
+        </span>
+      </a>
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — 서지혜님 리뷰, 2026.12.22 (새 창)">
+        <span class="rv-thumb rv-brand" aria-hidden="true">
+          <img src="assets/logo-mark-ink.png" alt="" width="42" height="42" loading="lazy" decoding="async">
+          <span class="rv-brand-name">ZELE HAIR</span>
+          <span class="rv-brand-sub">GOOGLE REVIEW</span>
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">서지혜</span><span class="rv-date">2026.12.22</span></span>
+          <span class="rv-text">원장님 정말 친절하시고 상담부터 시술까지 하나하나 꼼꼼하게 신경 써주셔서 좋았어요! 편안한 분위기에서 기분 좋게 머리하고 갑니다. 세심하게 챙겨주시는 게 느껴져서 만족스러웠어요. 다음에도 또 방문하고 싶어요</span>
+        </span>
+      </a>
     </div>
   </div>
   <div class="rv-prog reveal" aria-hidden="true"><span class="rv-prog-fill" id="rv-bar"></span></div>
-  <a class="rv-more reveal" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener">VIEW MORE</a>
+  <div class="rv-links reveal">
+    <a class="rv-more" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener">VIEW MORE</a>
+    <a class="rv-more-g" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 젤르헤어 리뷰 전체 보기 (새 창)">구글 지도 리뷰 보기 ↗</a>
+  </div>
 </section>
 
 <!-- ============ INSTAGRAM (리팅TV 스타일 가로 자동 슬라이드) ============ -->
