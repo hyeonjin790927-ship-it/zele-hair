@@ -758,23 +758,13 @@ button{font:inherit}
   .faq-a{font-size:.95rem;padding:0 8px 20px 36px}
 }
 
-/* ---------- 커트 공부 노트 (블로그) 연결 카드 (2026-12-27) ---------- */
-.note-sec{padding:28px 0 34px;background:#fff}
-.note-card{position:relative;display:flex;flex-direction:column;padding:18px 20px 16px 22px;border-radius:18px;background:linear-gradient(135deg,#FFF6EF 0%,#FFEADF 100%);border:1px solid #F2D6C5;box-shadow:0 8px 22px rgba(224,82,31,.08);color:#2F1D13;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.note-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#E0521F}
-.note-card:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(224,82,31,.14)}
-.note-kicker{display:block;font-family:var(--serif);font-size:.64rem;font-weight:700;letter-spacing:.2em;line-height:1.2;color:#E0521F}
-.note-title{display:block;margin-top:5px;font-size:1.04rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#2F1D13}
-.note-desc{display:block;margin-top:5px;font-size:.8rem;line-height:1.55;color:#6b4a37}
-.note-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #EBC3AC;font-size:.66rem;font-weight:700;letter-spacing:.02em;line-height:1.4;color:#8A6A5A}
-@media (min-width:760px){
-  .note-sec{padding:34px 0 42px}
-  .note-card{max-width:760px;margin:0 auto;padding:22px 26px 18px 28px}
-  .note-title{font-size:1.14rem}
-  .note-desc{font-size:.86rem}
-  .note-foot{font-size:.7rem}
-}
-@media (prefers-reduced-motion:reduce){.note-card{transition:none}}
+/* ---------- 대표 시술 성별 필터 (2026-12-27) ---------- */
+.tr-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tr-fbtn{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;padding:9px 15px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tr-fbtn:hover{border-color:var(--point);color:var(--point)}
+.tr-fbtn[aria-pressed="true"]{background:var(--point);border-color:var(--point);color:#fff}
+.tr-fbtn:focus-visible{outline:2px solid var(--point);outline-offset:2px}
+.tr-card[hidden]{display:none}
 
 </style>
 </head>
@@ -1014,61 +1004,111 @@ button{font:inherit}
     <div class="sec-head reveal">
       <p class="sec-kicker">PROGRAM · ZELE HAIR</p>
       <h2 class="sec-title" id="treatments-title">젤르헤어 대표 시술</h2>
-      <p class="sec-desc">문정동 다운펌, 문정동 레이어드컷 등 대표 시술의 원리·과정·가격을 이해하기 쉽게 정리한 상세 페이지로 이동합니다.</p>
+      <p class="sec-desc">젤르헤어가 자신 있게 선보이는 대표 시술 11종. 스타일마다 다른 분위기로 정리한 상세 페이지에서 시술 구성과 어울리는 얼굴형·모발을 확인해 보세요.</p>
     </div>
-    <div class="tr-track reveal" role="group" aria-label="대표 스타일 6종 — 좌우로 넘겨 보세요">
-      <a class="tr-card" href="treatments.html#drop-cut">
-        <img src="assets/style-dropcut-1.jpg" width="704" height="841" alt="드롭컷 완성 정면 — 자연스럽게 떨어진 앞머리와 둥근 옆 라인" loading="lazy" decoding="async">
+    <div class="tr-filter reveal" role="group" aria-label="대표 시술 성별 필터">
+      <button type="button" class="tr-fbtn" data-filter="all" aria-pressed="true">전체 (11)</button>
+      <button type="button" class="tr-fbtn" data-filter="female" aria-pressed="false">여성 (6)</button>
+      <button type="button" class="tr-fbtn" data-filter="male" aria-pressed="false">남성 (5)</button>
+    </div>
+    <div class="tr-track reveal" id="tr-track" role="group" aria-label="대표 시술 11종 — 좌우로 넘겨 보세요">
+      <a class="tr-card" href="style-grace-s.html" data-gender="female">
+        <img src="assets/rep-w1-1.webp" width="952" height="1080" alt="그레이스 뿌리볼륨 S컬펌 정면 — 정수리 볼륨과 흐르는 부드러운 S컬" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">DROP CUT</span>
-          <span class="tr-name">드롭컷</span>
-          <span class="tr-line">M자 커버 크롭 앞머리, 옆머리가 떠도 반듯한 둥근 숏컷</span>
-          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">GRACE S-CURL</span>
+          <span class="tr-name">그레이스 뿌리볼륨 S컬펌</span>
+          <span class="tr-line">정수리 볼륨 위로 흐르는 부드러운 S컬 · 여성 롱</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
-      <a class="tr-card" href="treatments.html#leaf-perm">
-        <img src="assets/style-leafperm-1.jpg" width="900" height="1152" alt="리프펌 완성 정면 — 나뭇잎 곡선을 닮은 앞머리와 옆머리의 자연스러운 C컬" loading="lazy" decoding="async">
+      <a class="tr-card" href="style-honey-glam.html" data-gender="female">
+        <img src="assets/rep-w2-1.webp" width="1062" height="1080" alt="허니 글램 뿌리펌 정면 — 둥근 결이 겹겹이 쌓인 부드러운 웨이브" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">LEAF PERM</span>
-          <span class="tr-name">리프펌</span>
-          <span class="tr-line">나뭇잎 곡선을 따라 흐르는 옆라인 C컬, 가벼운 네프</span>
-          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">HONEY GLAM</span>
+          <span class="tr-name">허니 글램 뿌리펌</span>
+          <span class="tr-line">각진 얼굴선을 감싸는 둥근 글램 웨이브 · 여성 미디움</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
-      <a class="tr-card" href="treatments.html#as-perm">
-        <img src="assets/style-asperm-1.jpg" width="807" height="739" alt="애즈펌 완성 정면 — 이마를 살짝 비추는 시스루 앞머리와 자연스러운 볼륨" loading="lazy" decoding="async">
+      <a class="tr-card" href="style-jelly-hippie.html" data-gender="female">
+        <img src="assets/rep-w3-1.webp" width="883" height="981" alt="젤리 히피 웨이브 정면 — 곱슬머리를 살린 탄력 있는 웨이브" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">AS PERM</span>
-          <span class="tr-name">애즈펌</span>
-          <span class="tr-line">이마가 살짝 비치는 시스루 가르마 볼륨, 직모도 자연스럽게</span>
-          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">JELLY HIPPIE</span>
+          <span class="tr-name">젤리 히피 웨이브</span>
+          <span class="tr-line">곱슬을 살려 탄력 있게 떨어지는 웨이브 · 여성 롱</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
-      <a class="tr-card" href="treatments.html#wind-perm">
-        <img src="assets/style-windperm-1.jpg" width="873" height="869" alt="윈드펌 완성 정면 — 가벼운 층감과 얼굴선을 감싸는 부드러운 C컬" loading="lazy" decoding="async">
+      <a class="tr-card" href="style-flower-perm.html" data-gender="female">
+        <img src="assets/rep-w4-1.webp" width="718" height="803" alt="플라워 레이어드 뿌리펌 정면 — 꽃잎처럼 겹겹이 살아나는 레이어드 웨이브" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">WIND PERM</span>
-          <span class="tr-name">윈드펌</span>
-          <span class="tr-line">바람에 흩날리는 중단발 레이어드와 턱선을 감싸는 C컬</span>
-          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">FLOWER LAYERED</span>
+          <span class="tr-name">플라워 레이어드 뿌리펌</span>
+          <span class="tr-line">숱 적은 모발에 겹겹이 살아나는 층 · 여성 롱</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
-      <a class="tr-card" href="treatments.html#jelly-perm">
-        <img src="assets/style-jellyperm-1.jpg" width="896" height="1053" alt="젤리펌 완성 정면 — 탱글한 컬감과 자연스러운 볼륨의 레이어드 펌" loading="lazy" decoding="async">
+      <a class="tr-card" href="style-soft-layer.html" data-gender="female">
+        <img src="assets/rep-w5-1.webp" width="867" height="1080" alt="소프트 레이어드 C컬 뿌리펌 정면 — 얼굴선을 감싸는 잔잔한 C컬과 정수리 볼륨" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">JELLY PERM</span>
-          <span class="tr-name">젤리펌</span>
-          <span class="tr-line">뿌리부터 탄탄한 탱글 S컬, 숱 많은 긴머리도 가볍게</span>
-          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">SOFT LAYERED C</span>
+          <span class="tr-name">소프트 레이어드 C컬 뿌리펌</span>
+          <span class="tr-line">숱 많은 직모를 가볍게 감싸는 C컬 · 여성 롱</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
-      <a class="tr-card" href="treatments.html#build-perm">
-        <img src="assets/style-buildperm-1.jpg" width="752" height="825" alt="빌드펌 완성 정면 — 레이어드 층과 얼굴선을 감싸는 자연스러운 볼륨 컬" loading="lazy" decoding="async">
+      <a class="tr-card" href="style-silky-sleek.html" data-gender="female">
+        <img src="assets/rep-w6-2.webp" width="802" height="977" alt="실키 슬릭 C컬 볼륨매직 정면 — 얼굴 주변만 자연스럽게 감기는 C컬" loading="lazy" decoding="async">
         <span class="tr-info">
-          <span class="tr-kicker">BUILD PERM</span>
-          <span class="tr-name">빌드펌</span>
-          <span class="tr-line">안팎으로 감기는 여신 S+C컬, 둥근·직모 얼굴형을 감싸는 사이드 볼륨</span>
-          <span class="tr-more">상세·원리 보기 <span aria-hidden="true">→</span></span>
+          <span class="tr-kicker">SILKY SLEEK</span>
+          <span class="tr-name">실키 슬릭 C컬 볼륨매직</span>
+          <span class="tr-line">곱슬을 정돈하고 끝으로 흐르는 C컬 · 여성 롱</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="tr-card" href="style-shadow-iron.html" data-gender="male">
+        <img src="assets/rep-m1-1.webp" width="1000" height="1080" alt="쉐도우 애즈 아이롱펌 정면 — 결이 살아있는 애즈 앞머리와 볼륨" loading="lazy" decoding="async">
+        <span class="tr-info">
+          <span class="tr-kicker">SHADOW AS IRON</span>
+          <span class="tr-name">쉐도우 애즈 아이롱펌</span>
+          <span class="tr-line">흑발에도 결이 사는 애즈 앞머리 · 아이롱펌 + 다운펌</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="tr-card" href="style-soft-iron.html" data-gender="male">
+        <img src="assets/rep-m2-1.webp" width="562" height="601" alt="소프트 볼륨 아이롱펌 정면 — 부드럽게 뜬 앞머리와 자연스러운 볼륨" loading="lazy" decoding="async">
+        <span class="tr-info">
+          <span class="tr-kicker">SOFT VOLUME IRON</span>
+          <span class="tr-name">소프트 볼륨 아이롱펌</span>
+          <span class="tr-line">숱 적은 모발에 부드러운 볼륨을 더하는 아이롱펌 · 남성 미디움</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="tr-card" href="style-clean-drop.html" data-gender="male">
+        <img src="assets/rep-m3-1.webp" width="849" height="1080" alt="클린 드롭 다운펌 정면 — 반듯하게 떨어지는 드롭 앞머리와 정리된 옆선" loading="lazy" decoding="async">
+        <span class="tr-info">
+          <span class="tr-kicker">CLEAN DROP</span>
+          <span class="tr-name">클린 드롭 다운펌</span>
+          <span class="tr-line">반듯한 드롭 앞머리와 슬림한 옆선 · 다운펌 + 아이롱펌</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="tr-card" href="style-shaggy-swallow.html" data-gender="male">
+        <img src="assets/rep-m4-1.webp" width="1072" height="1080" alt="텍스처 샤기 스핀스왈로펌 정면 — 나선형 결이 살아있는 가벼운 샤기" loading="lazy" decoding="async">
+        <span class="tr-info">
+          <span class="tr-kicker">TEXTURE SHAGGY</span>
+          <span class="tr-name">텍스처 샤기 스핀스왈로펌</span>
+          <span class="tr-line">나선형 결이 가볍게 흔들리는 샤기 · 스핀스왈로펌 + 다운펌</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="tr-card" href="style-slim-side.html" data-gender="male">
+        <img src="assets/rep-m5-1.webp" width="704" height="841" alt="슬림 사이드 다운·아이롱펌 정면 — 단정하게 정리된 앞머리와 옆선" loading="lazy" decoding="async">
+        <span class="tr-info">
+          <span class="tr-kicker">SLIM SIDE</span>
+          <span class="tr-name">슬림 사이드 다운·아이롱펌</span>
+          <span class="tr-line">옆선을 슬림하게, 곱슬도 차분하게 · 다운펌 + 아이롱펌</span>
+          <span class="tr-more">상세 보기 <span aria-hidden="true">→</span></span>
         </span>
       </a>
     </div>
@@ -1121,6 +1161,17 @@ button{font:inherit}
   </div>
   <div class="rv-viewport reveal">
     <div class="rv-track" id="rv-track" role="group" aria-roledescription="carousel" aria-label="네이버 플레이스 · 구글 지도 실제 방문 고객 리뷰 — 좌우로 넘겨 보세요">
+      <a class="rv-card" href="https://maps.google.com/?cid=2419427456057672235&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" aria-label="구글 지도에서 리뷰 보기 — Jason Huang님 리뷰, 2026.12.26 (새 창)">
+        <span class="rv-thumb">
+          <img src="assets/review-g-8.webp" width="600" height="450" alt="구글 방문자 리뷰 사진 — 자연스러운 볼륨의 남성 커트 정면 모습" loading="lazy" decoding="async">
+          <span class="rv-src rv-src-gg">GOOGLE</span>
+        </span>
+        <span class="rv-body">
+          <span class="rv-stars" aria-label="별점 5점">★★★★★</span>
+          <span class="rv-who"><span class="rv-author">Jason Huang</span><span class="rv-date">2026.12.26</span></span>
+          <span class="rv-text" lang="en">Very good hairstyle</span>
+        </span>
+      </a>
       <a class="rv-card" href="https://m.place.naver.com/hairshop/38729463/review/visitor" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 리뷰 보기 — Yonxyun님 방문 리뷰, 2026.12.21 (새 창)">
         <span class="rv-thumb rv-quiet" aria-hidden="true">
           <span class="rv-qmark">“</span>
@@ -1424,18 +1475,6 @@ button{font:inherit}
   </div>
   <div class="ig-prog reveal" aria-hidden="true"><span class="ig-prog-fill" id="ig-bar"></span></div>
   <a class="ig-more reveal" href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">VIEW MORE</a>
-</section>
-
-<!-- ============ 커트 공부 노트 (블로그) 연결 (2026-12-27) ============ -->
-<section class="section note-sec" id="cut-note" aria-label="커트 공부 노트 — 네이버 블로그 연결">
-  <div class="wrap">
-    <a class="note-card reveal" href="https://blog.naver.com/nomari79/224530429655" target="_blank" rel="noopener noreferrer" aria-label="커트 공부 노트 (블로그) — 네이버 블로그 [커트 공부 1편] 원랭스 보브커트 보기 (새 창)">
-      <span class="note-kicker">CUT STUDY NOTE</span>
-      <span class="note-title">커트 공부 노트 (블로그) →</span>
-      <span class="note-desc">원랭스 보브커트의 두상·각도 기본기, 스텝 바이 스텝으로 정리한 커트 공부 기록</span>
-      <span class="note-foot"><span>NAVER BLOG</span><span>조현진 원장 · 현 실장</span></span>
-    </a>
-  </div>
 </section>
 
 <!-- ============ PRICE TABS ============ -->
@@ -2043,6 +2082,24 @@ button{font:inherit}
     pkgTrack.addEventListener('dragstart', function(e){ e.preventDefault(); });
   }
 
+  /* 대표 시술 성별 필터 (전체 / 여성 / 남성) */
+  var trFilter = document.querySelector('.tr-filter');
+  if(trFilter){
+    var trCards = Array.prototype.slice.call(document.querySelectorAll('#treatments .tr-card'));
+    var trBtns = Array.prototype.slice.call(trFilter.querySelectorAll('.tr-fbtn'));
+    var trTrack = document.getElementById('tr-track');
+    var applyTrFilter = function(val, btn){
+      trBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      trCards.forEach(function(c){
+        var show = (val === 'all' || c.getAttribute('data-gender') === val);
+        if(show){ c.removeAttribute('hidden'); } else { c.setAttribute('hidden',''); }
+      });
+      if(trTrack) trTrack.scrollLeft = 0;
+    };
+    trBtns.forEach(function(b){
+      b.addEventListener('click', function(){ applyTrFilter(b.getAttribute('data-filter'), b); });
+    });
+  }
 })();
 </script>
 </body>
