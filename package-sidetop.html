@@ -401,6 +401,22 @@ button{font:inherit}
 
 /* ---- 8. price & booking ---- */
 .pk3-book{background:linear-gradient(180deg,#FDF6EF 0%,#F6E1CE 100%)}
+/* TRANSPARENT PRICE · 심플 투명 가격 박스 */
+.pk3-pz-box{max-width:540px;margin:0 auto 16px;background:#fff;border:1.5px solid var(--terra);padding:20px 18px}
+.pk3-pz-k{font-family:var(--serif);font-size:.82rem;font-weight:600;letter-spacing:.14em;color:var(--terra-deep)}
+.pk3-pz-h{margin-top:5px;font-family:var(--serif-kr);font-weight:700;font-size:1.42rem;line-height:1.3;color:var(--esp);letter-spacing:-.02em}
+.pk3-pz-main{margin-top:12px;border-top:2px solid var(--terra);list-style:none}
+.pk3-pz-main li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.pk3-pz-main .nm b{display:block;font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.4;letter-spacing:-.02em}
+.pk3-pz-main .nm small{display:block;font-size:.8rem;color:var(--muted);line-height:1.4}
+.pk3-pz-num{flex:0 0 auto;font-size:1.2rem;font-weight:800;color:var(--terra-deep);letter-spacing:-.01em;white-space:nowrap}
+.pk3-pz-sub{margin-top:16px;font-family:var(--serif-kr);font-size:1rem;font-weight:700;color:var(--esp);line-height:1.4}
+.pk3-pz-opt{margin-top:8px;display:grid;gap:7px;list-style:none}
+.pk3-pz-opt li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--cream);padding:11px 13px}
+.pk3-pz-opt .nm{min-width:0;font-size:.95rem;font-weight:800;color:var(--ink);line-height:1.4;letter-spacing:-.02em}
+.pk3-pz-opt .pk3-pz-num{font-size:1.05rem}
+.pk3-pz-link{display:block;margin-top:2px;width:max-content;font-size:.76rem;font-weight:700;color:var(--terra-deep);line-height:1.4;text-decoration:underline;text-underline-offset:2px}
+.pk3-pz-safe{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:.8rem;color:#6F5B4E;line-height:1.6;text-align:center}
 .pk3-price-card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;max-width:540px;margin:0 auto;padding:17px;border-radius:24px;background:#fff;border:1.5px solid #E4C8B0;box-shadow:0 20px 44px rgba(120,70,30,.16)}
 .pk3-price-card > img{width:84px;height:84px;border-radius:18px;object-fit:cover;border:1px solid #F1E0D0;background:#F6E6D6}
 .pk3-price-name{font-size:.78rem;font-weight:700;color:var(--terra-deep);letter-spacing:-.01em;line-height:1.4}
@@ -675,7 +691,7 @@ button{font:inherit}
       <div class="pk3-card-body">
         <p class="pk3-card-k">POINT 03 · IVY LEAGUE CUT</p>
         <h3>아이비리그 컷 마무리</h3>
-        <p class="pk3-card-x">옆 라인과 앞머리 끝을 날렵하게 다듬어 정면·측면 모두 반듯한 아이비리그 컷 실루엣으로 완성합니다.</p>
+        <p class="pk3-card-x">옆 라인과 앞머리 끝을 날렵하게 다듬어 정면·측면 모두 반듯한 두상 실루엣으로 완성합니다.</p>
         <span class="pk3-card-tag">정면 · 측면 반듯</span>
       </div>
     </li>
@@ -709,7 +725,7 @@ button{font:inherit}
         <tbody>
           <tr><th scope="row">적용 부위</th><td>옆머리</td><td class="is-current">옆머리 + 윗머리</td></tr>
           <tr><th scope="row">윗머리 처리</th><td>그대로</td><td class="is-current">뜬 부분만 차등 다운<br>반듯하게 정리</td></tr>
-          <tr><th scope="row">완성 실루엣</th><td>옆선만 정리</td><td class="is-current">정면·측면 반듯한<br>아이비리그 컷 실루엣</td></tr>
+          <tr><th scope="row">완성 실루엣</th><td>옆선만 정리</td><td class="is-current">정면·측면 반듯한<br>두상 실루엣</td></tr>
           <tr><th scope="row">추천 대상</th><td>옆머리만 뜨는 분</td><td class="is-current">윗머리까지 부해<br>보여 고민인 분</td></tr>
           <tr><th scope="row">소요 시간</th><td>약 40~50분</td><td class="is-current">약 50~60분</td></tr>
           <tr><th scope="row">가격</th><td><b>45,000원</b></td><td class="is-current"><b>60,000원</b></td></tr>
@@ -784,6 +800,18 @@ button{font:inherit}
   <p class="pk3-sec-lead">네이버 예약으로 시간을 고르면 기다림 없이 바로 시술받아요.</p>
 
   <div class="wrap">
+    <div class="pk3-pz-box">
+      <p class="pk3-pz-k">TRANSPARENT PRICE</p>
+      <h3 class="pk3-pz-h">다운펌(옆 + 윗머리) 가격</h3>
+      <ul class="pk3-pz-main">
+        <li><span class="nm"><b>옆머리 + 윗머리 다운펌</b><small>남성컷 · 1:1 상담 포함</small></span><span class="pk3-pz-num">60,000원</span></li>
+      </ul>
+      <p class="pk3-pz-sub">필요 시 참고</p>
+      <ul class="pk3-pz-opt">
+        <li><span class="nm">기본 다운펌 (옆머리만)<a class="pk3-pz-link" href="package-downperm.html">기본 다운펌 보기 →</a></span><span class="pk3-pz-num">45,000원</span></li>
+      </ul>
+      <p class="pk3-pz-safe">추가 요금은 시술 전 모발 상태·두상을 확인한 후 미리 안내드리고 동의 후 진행합니다.</p>
+    </div>
     <div class="pk3-price-card">
       <img src="assets/pkg3-model.webp" width="800" height="800" alt="남성컷 + 다운펌(옆 + 윗머리) 아이비리그 컷 모델 사진" loading="lazy" decoding="async">
       <div>

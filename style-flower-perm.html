@@ -96,12 +96,14 @@ figcaption{padding:9px 4px 0;font-size:13.5px;color:var(--muted);line-height:1.5
 .pz-num.txt{font-size:16px}
 .pz-note{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.6}
 .pz-note b{color:var(--lav-d);font-weight:800}
-.len-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;margin-top:14px;padding:12px 8px 8px;background:#fff;border:1.5px solid var(--line);border-radius:20px;box-shadow:0 6px 16px rgba(108,99,201,.07)}
-.len-item{display:flex;flex-direction:column;align-items:center;text-align:center}
-.len-item img{display:block;height:148px;width:auto;max-width:100%}
-.len-item b{display:block;margin-top:2px;font-size:14px;font-weight:800;color:var(--ink);line-height:1.4;letter-spacing:-.02em}
-.len-item b i{font-style:normal;font-weight:700;color:var(--lav-d)}
-@media(min-width:560px){.len-item img{height:200px}}
+.len-box{display:grid;grid-template-columns:1.36fr 1fr 1fr;align-items:end;margin-top:12px;padding:10px 6px 9px;background:#fff;border:1.5px solid var(--line);border-radius:20px;box-shadow:0 6px 16px rgba(108,99,201,.07)}
+.len-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;min-width:0;padding:0 4px}
+.len-item + .len-item::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.len-figs{display:flex;align-items:flex-end;justify-content:center;gap:1px}
+.len-item img{display:block;height:68px;width:auto;max-width:100%}
+.len-item b{display:block;margin-top:5px;font-size:13px;font-weight:800;color:var(--ink);line-height:1.35;letter-spacing:-.02em;white-space:nowrap}
+.len-item b i{display:block;margin-top:1px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--lav-d);letter-spacing:-.01em}
+@media(min-width:560px){.len-item img{height:76px}}
 .pz-sub{margin-top:18px;font-family:'Gowun Batang',serif;font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
 .pz-sub small{font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
 .pz-opt{margin-top:8px;display:grid;gap:7px;list-style:none}
@@ -210,11 +212,10 @@ figcaption{padding:9px 4px 0;font-size:13.5px;color:var(--muted);line-height:1.5
         <li><span class="nm"><b>롱</b><small>쇄골 밑~</small></span><span class="pz-num">198,000원</span></li>
       </ul>
       <p class="pz-note"><b>커트 · 스타일링 포함</b> · 기장 추가 요금은 시술 시간과 약제 사용량에 따라 결정됩니다.</p>
-      <div class="len-box" role="group" aria-label="기장 기준 — 숏 턱선까지, 보브 턱선~어깨, 미디엄 쇄골까지, 롱 쇄골 밑~">
-        <div class="len-item"><img src="assets/len-short.webp" width="320" height="480" alt="숏 기장 라인 일러스트" loading="lazy" decoding="async"><b>숏 <i>· 턱선까지</i></b></div>
-        <div class="len-item"><img src="assets/len-bob.webp" width="320" height="480" alt="보브 기장 라인 일러스트" loading="lazy" decoding="async"><b>보브 <i>· 턱선~어깨</i></b></div>
-        <div class="len-item"><img src="assets/len-medium.webp" width="320" height="480" alt="미디엄 기장 라인 일러스트" loading="lazy" decoding="async"><b>미디엄 <i>· 쇄골까지</i></b></div>
-        <div class="len-item"><img src="assets/len-long.webp" width="320" height="480" alt="롱 기장 라인 일러스트" loading="lazy" decoding="async"><b>롱 <i>· 쇄골 밑~</i></b></div>
+      <div class="len-box" role="group" aria-label="기장 기준 — 숏·보브 턱선~어깨, 미디엄 쇄골까지, 롱 쇄골 밑~">
+        <div class="len-item"><span class="len-figs"><img src="assets/len-short.webp" width="320" height="480" alt="숏 기장 라인 일러스트" loading="lazy" decoding="async"><img src="assets/len-bob.webp" width="320" height="480" alt="보브 기장 라인 일러스트" loading="lazy" decoding="async"></span><b>숏 · 보브<i>턱선~어깨</i></b></div>
+        <div class="len-item"><img src="assets/len-medium.webp" width="320" height="480" alt="미디엄 기장 라인 일러스트" loading="lazy" decoding="async"><b>미디엄<i>쇄골까지</i></b></div>
+        <div class="len-item"><img src="assets/len-long.webp" width="320" height="480" alt="롱 기장 라인 일러스트" loading="lazy" decoding="async"><b>롱<i>쇄골 밑~</i></b></div>
       </div>
       <h3 class="pz-sub">필요 시 선택</h3>
       <ul class="pz-opt">
