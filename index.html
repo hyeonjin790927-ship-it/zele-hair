@@ -1772,15 +1772,17 @@ button{font:inherit}
     }, {passive:true});
     if(prevBtn) prevBtn.addEventListener('click', function(){ goTo(idx - 1); holdUntil = Date.now() + 7000; });
     if(nextBtn) nextBtn.addEventListener('click', function(){ goTo(idx + 1); holdUntil = Date.now() + 7000; });
-    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    function stop(){ if(timer){ clearTimeout(timer); timer = null; } }
+    function heroDelay(){ return idx === 0 ? 2500 : 3500; }
     function start(){
       stop();
       if(reduce || userPaused) return;
-      timer = setInterval(function(){
-        if(document.hidden || hovering) return;
-        if(Date.now() < holdUntil) return;
+      timer = setTimeout(function(){
+        timer = null;
+        if(document.hidden || hovering || Date.now() < holdUntil){ start(); return; }
         goTo(idx + 1);
-      }, 5000);
+        start();
+      }, heroDelay());
     }
     if(pauseBtn){
       pauseBtn.addEventListener('click', function(){

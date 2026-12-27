@@ -13,82 +13,123 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
 <style>
-:root{--mag:#A12789;--mag-d:#7C1668;--pink:#F8DCEF;--pink2:#FBEFF8;--bg:#FDF7FC;--ink:#35102E;--muted:#8C6485;--line:#EBCBE2}
+:root{--mag:#A12789;--mag-d:#7C1668;--pink:#F8DCEF;--pink2:#FBEFF8;--bg:#FDF7FC;--ink:#35102E;--muted:#7E5777;--line:#EBCBE2}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:16px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p,figure,ol,ul,li{margin:0;padding:0}
 .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(253,247,252,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top a{font-size:.8rem;font-weight:700}
-.top .no{font-family:'Do Hyeon',sans-serif;font-size:.86rem;letter-spacing:.06em;color:var(--mag)}
+.top a{font-size:14px;font-weight:700}
+.top .no{font-family:'Do Hyeon',sans-serif;font-size:16px;letter-spacing:.04em;color:var(--mag)}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 .hero{padding:26px 0 0;background:
   linear-gradient(rgba(161,39,137,.07) 1px,transparent 1px) 0 0/22px 22px,
   linear-gradient(90deg,rgba(161,39,137,.07) 1px,transparent 1px) 0 0/22px 22px,
   linear-gradient(180deg,#FBE3F3 0%,#FDF7FC 100%);
   padding-bottom:22px;margin-bottom:6px}
-.hero .kick{display:inline-block;font-family:'Do Hyeon',sans-serif;font-size:.82rem;letter-spacing:.08em;color:#fff;background:var(--mag);padding:4px 12px;border-radius:4px}
+.hero .kick{display:inline-block;font-family:'Do Hyeon',sans-serif;font-size:15px;letter-spacing:.06em;color:#fff;background:var(--mag);padding:4px 12px;border-radius:4px}
 .hero h1{margin-top:14px;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:clamp(2.9rem,15vw,4.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--mag-d)}
-.hero .en{display:block;margin-top:4px;font-family:'Do Hyeon',sans-serif;font-size:1rem;letter-spacing:.14em;color:var(--mag)}
-.hero .lead{margin-top:14px;max-width:32em;font-size:.92rem;color:#5A3453;line-height:1.8}
+.hero .en{display:block;margin-top:4px;font-family:'Do Hyeon',sans-serif;font-size:16px;letter-spacing:.12em;color:var(--mag)}
+.hero .lead{margin-top:14px;max-width:32em;font-size:16px;color:#5A3453;line-height:1.8}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chips span{font-size:.72rem;font-weight:700;background:#fff;border:1.5px solid var(--line);color:var(--mag-d);border-radius:4px;padding:3px 10px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.chips span{font-size:13.5px;font-weight:700;background:#fff;border:1.5px solid var(--line);color:var(--mag-d);border-radius:4px;padding:3px 10px}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
 .gallery .ph{background:var(--pink);border-radius:6px;overflow:hidden}
 .gallery img{width:100%}
-figcaption{padding:8px 2px 0;font-size:.72rem;color:var(--muted);line-height:1.5}
+.gallery img{width:100%}
+figcaption{padding:8px 2px 0;font-size:13.5px;color:var(--muted);line-height:1.5}
 figcaption b{font-family:'Do Hyeon',sans-serif;font-weight:400;color:var(--mag);margin-right:6px}
 .sec{padding-top:46px}
-.pt-label{display:inline-flex;align-items:center;gap:8px;background:var(--mag);color:#fff;font-family:'Do Hyeon',sans-serif;font-size:.88rem;letter-spacing:.06em;padding:4px 12px;border-radius:4px}
-.sec h2{margin-top:12px;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:1.7rem;line-height:1.24;letter-spacing:-.01em;color:var(--ink)}
+.pt-label{display:inline-flex;align-items:center;gap:8px;background:var(--mag);color:#fff;font-family:'Do Hyeon',sans-serif;font-size:15px;letter-spacing:.05em;padding:4px 12px;border-radius:4px}
+.sec h2{margin-top:12px;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:27px;line-height:1.26;letter-spacing:-.01em;color:var(--ink)}
 .sec h2 em{font-style:normal;color:var(--mag)}
 .up{margin-top:16px;background:#fff;border:2px solid var(--mag);border-radius:6px;padding:18px 16px}
-.up h3{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:1.22rem;line-height:1.35;color:var(--ink)}
-.up p{margin-top:8px;font-size:.84rem;color:#6C4A66;line-height:1.75}
+.up h3{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:20px;line-height:1.35;color:var(--ink)}
+.up p{margin-top:8px;font-size:15px;color:#6C4A66;line-height:1.75}
 .bars{margin-top:14px;display:grid;gap:12px}
-.bar-row{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px}
-.bar-row .nm{font-size:.78rem;font-weight:800;color:var(--ink)}
-.bar-row .nm small{display:block;font-weight:500;font-size:.66rem;color:var(--muted)}
-.bar{height:26px;border-radius:3px;background:var(--pink2);overflow:hidden;position:relative}
+.bar-row{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px}
+.bar-row .nm{font-size:14px;font-weight:800;color:var(--ink);line-height:1.35}
+.bar-row .nm small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.bar{height:28px;border-radius:3px;background:var(--pink2);overflow:hidden;position:relative}
 .bar i{display:block;height:100%;border-radius:3px;background:repeating-linear-gradient(90deg,var(--mag) 0 8px,var(--mag-d) 8px 10px)}
-.bar.low i{width:34%;background:var(--pink);}
+.bar.low i{width:34%;background:var(--pink)}
 .bar.high i{width:92%}
 .bar.mid i{width:66%}
-.bar span{position:absolute;right:8px;top:0;line-height:26px;font-size:.68rem;font-weight:800;color:var(--mag-d)}
+.bar span{position:absolute;right:8px;top:0;line-height:28px;font-size:13px;font-weight:800;color:var(--mag-d)}
+.ratio{margin-top:16px;background:#fff;border:2px solid var(--mag);border-radius:6px;padding:14px 10px 8px}
+.ratio svg{display:block;width:100%;height:auto}
+.ratio text{font-family:'Noto Sans KR',sans-serif}
+.ratio-cap{margin-top:4px;padding:0 8px 8px;font-size:13.5px;color:#6C4A66;line-height:1.6;text-align:center}
+.ratio-cap b{color:var(--mag-d);font-weight:800}
 .up2{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .up2 div{background:var(--pink2);border-radius:6px;padding:14px 12px}
-.up2 b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:1rem;color:var(--mag-d)}
-.up2 span{display:block;margin-top:4px;font-size:.76rem;color:#6C4A66;line-height:1.6}
+.up2 b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:17px;color:var(--mag-d);line-height:1.35}
+.up2 span{display:block;margin-top:4px;font-size:15px;color:#6C4A66;line-height:1.65}
 .rlist{margin-top:18px;display:grid;gap:0;border-top:2px solid var(--mag)}
-.rlist li{list-style:none;display:grid;grid-template-columns:64px 1fr;gap:10px;padding:14px 2px;border-bottom:1px solid var(--line);align-items:baseline}
-.rlist b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:.95rem;color:var(--mag)}
-.rlist span{font-size:.86rem;font-weight:600;line-height:1.6}
-.rlist small{display:block;font-weight:400;font-size:.74rem;color:var(--muted);margin-top:2px}
+.rlist li{list-style:none;display:grid;grid-template-columns:76px 1fr;gap:10px;padding:14px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+.rlist b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:15px;color:var(--mag)}
+.rlist span{font-size:16px;font-weight:600;line-height:1.55}
+.rlist small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px;line-height:1.55}
 .dark{margin-top:36px;background:linear-gradient(160deg,#4B0B3E 0%,#7C1668 100%);border-radius:8px;padding:24px 20px;color:#fff}
-.dark .lab{font-family:'Do Hyeon',sans-serif;font-size:.8rem;letter-spacing:.1em;color:#F3B7E3}
-.dark h2{margin-top:6px;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:1.45rem;line-height:1.3}
-.dark p{margin-top:10px;font-size:.84rem;line-height:1.8;color:#F3D9EC}
-.dark .note{margin-top:14px;border:1.5px solid rgba(243,183,227,.6);border-radius:4px;padding:9px 11px;font-size:.8rem;font-weight:700;color:#fff}
-.dark .who{margin-top:16px;padding-top:14px;border-top:1px solid rgba(243,183,227,.35);font-size:.84rem;font-weight:800}
+.dark .lab{font-family:'Do Hyeon',sans-serif;font-size:15px;letter-spacing:.08em;color:#F3B7E3}
+.dark h2{margin-top:6px;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:24px;line-height:1.3}
+.dark p{margin-top:10px;font-size:15px;line-height:1.8;color:#F3D9EC}
+.dark .note{margin-top:14px;border:1.5px solid rgba(243,183,227,.6);border-radius:4px;padding:9px 11px;font-size:14.5px;font-weight:700;color:#fff}
+.dark .who{margin-top:16px;padding-top:14px;border-top:1px solid rgba(243,183,227,.35);font-size:15px;font-weight:800}
 .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .stat div{background:rgba(255,255,255,.1);border-radius:6px;padding:12px 6px;text-align:center}
-.stat b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:1.1rem;color:#FFD6F1}
-.stat span{display:block;font-size:.66rem;color:#E9C3DD;margin-top:2px}
+.stat b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:17px;color:#FFD6F1}
+.stat span{display:block;font-size:13px;color:#E9C3DD;margin-top:2px}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
 .flow li{list-style:none;background:#fff;border-top:4px solid var(--mag);border-radius:0 0 6px 6px;padding:12px 8px}
-.flow b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:1.05rem;color:var(--mag)}
-.flow span{display:block;margin-top:2px;font-size:.7rem;color:#6C4A66;line-height:1.5}
+.flow b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:17px;color:var(--mag)}
+.flow span{display:block;margin-top:2px;font-size:13px;color:#6C4A66;line-height:1.45}
 .foot{margin-top:44px;padding:26px 18px 30px;border-top:1px solid var(--line);text-align:center}
-.foot .fb{font-family:'Do Hyeon',sans-serif;font-size:1.05rem;letter-spacing:.14em;color:var(--mag-d)}
-.foot p{margin-top:6px;font-size:.72rem;color:var(--muted);line-height:1.7}
-.foot .cr{margin-top:12px;font-size:.8rem;font-weight:800}
+.foot .fb{font-family:'Do Hyeon',sans-serif;font-size:17px;letter-spacing:.12em;color:var(--mag-d)}
+.foot p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7}
+.foot .cr{margin-top:12px;font-size:14px;font-weight:800}
 .bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(253,247,252,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.bookbar a{display:flex;justify-content:center;align-items:center;height:52px;border-radius:5px;background:var(--mag);color:#fff;font-family:'Do Hyeon',sans-serif;font-size:1.05rem;letter-spacing:.03em}
+.bookbar a{display:flex;justify-content:center;align-items:center;height:52px;border-radius:5px;background:var(--mag);color:#fff;font-family:'Do Hyeon',sans-serif;font-size:18px;letter-spacing:.02em}
 .bookbar a span{margin-left:8px}
 @media (min-width:760px){.wrap{padding:0 32px}.rlist{grid-template-columns:1fr 1fr;column-gap:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* === 투명 가격표 · 자주 묻는 질문 === */
+.pr-sec{padding-top:46px}
+.pr-box{background:#fff;border:2px solid var(--mag);border-radius:6px;padding:22px 18px;box-shadow:none
+.pr-k{font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--mag-d)}
+.pr-h{margin-top:6px;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:24px;line-height:1.32;color:var(--ink);letter-spacing:-.01em}
+.pr-lead{margin-top:10px;font-size:15.5px;line-height:1.75;color:#5A3453}
+.pr-lead b{color:var(--mag-d);font-weight:800}
+.len-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px}
+.len-item{text-align:center}
+.len-item svg{display:block;width:100%;height:auto}
+.len-item .hair{fill:var(--pink);stroke:var(--mag);stroke-width:2.4}
+.len-item .line{fill:none;stroke:#5A3453;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.len-item .head{fill:#fff;stroke:#5A3453;stroke-width:2.2}
+.len-item b{display:block;margin-top:4px;font-size:14px;font-weight:800;color:var(--ink);line-height:1.3}
+.len-item b i{font-style:normal;font-size:13px;font-weight:700;color:var(--mag-d)}
+.len-item span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.ptable{margin-top:18px;border-top:2px solid var(--mag);list-style:none}
+.ptable li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.ptable .nm b{display:block;font-size:16px;font-weight:800;color:var(--ink);line-height:1.4}
+.ptable .nm small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.ptable .pnum{flex:0 0 auto;font-size:18px;font-weight:700;color:var(--mag-d);letter-spacing:-.01em}
+.pr-note{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
+.pr-sub{margin-top:26px;font-family:'Do Hyeon',sans-serif;font-size:20px;font-weight:400;color:var(--ink);line-height:1.35}
+.reasons{margin-top:10px;display:grid;gap:10px;list-style:none}
+.reasons li{background:var(--pink2);border-radius:4px;padding:12px 14px}
+.reasons b{display:block;font-size:15.5px;font-weight:800;color:var(--mag-d);line-height:1.45}
+.reasons p{margin-top:3px;font-size:15px;line-height:1.65;color:#5A3453}
+.pfaq{margin-top:16px;display:grid;gap:10px}
+.pfaq > div{background:var(--pink2);border-left:4px solid var(--mag);border-radius:0 4px 4px 0;padding:12px 14px}
+.pfaq dt{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.5}
+.pfaq dd{margin:4px 0 0;font-size:15px;line-height:1.7;color:#5A3453}
+.pfaq dd b{color:var(--mag-d)}
+.pr-cta{margin-top:16px;text-align:center;font-size:14.5px;color:var(--muted);line-height:1.6}
+@media (min-width:760px){}
 </style>
 </head>
 <body>
@@ -137,6 +178,35 @@ figcaption b{font-family:'Do Hyeon',sans-serif;font-weight:400;color:var(--mag);
   <section class="sec wrap">
     <span class="pt-label">Upgrade Point 02</span>
     <h2>정수리부터 <em>둥근 얼굴선</em>까지<br>두 가지를 함께 봅니다</h2>
+
+    <div class="ratio">
+      <svg viewBox="0 0 360 258" role="img" aria-label="히피펌 비율 도식 — 왼쪽 정수리 높이, 오른쪽 옆 볼륨과 둥근 얼굴선">
+        <defs>
+          <marker id="hm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A12789"/></marker>
+        </defs>
+        <!-- A: 정수리 높이 -->
+        <text x="88" y="20" text-anchor="middle" font-size="16" font-weight="800" fill="#7C1668">정수리 높이</text>
+        <path d="M42 206 C26 158 32 92 88 66 C144 92 150 158 134 206" fill="#FBEFF8" stroke="#A12789" stroke-width="3.5"/>
+        <ellipse cx="88" cy="148" rx="32" ry="44" fill="#FFFFFF" stroke="#EBCBE2" stroke-width="2"/>
+        <path d="M60 86 Q88 54 116 86" fill="none" stroke="#A12789" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <line x1="88" y1="66" x2="158" y2="66" stroke="#EBCBE2" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="88" y1="204" x2="158" y2="204" stroke="#EBCBE2" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="150" y1="72" x2="150" y2="198" stroke="#A12789" stroke-width="2.5" marker-start="url(#hm)" marker-end="url(#hm)"/>
+        <text x="88" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#8C6485">뿌리펌으로 세운 볼륨</text>
+        <!-- B: 옆 볼륨 · 둥근 얼굴선 -->
+        <line x1="180" y1="10" x2="180" y2="248" stroke="#EBCBE2" stroke-width="1.5"/>
+        <text x="272" y="20" text-anchor="middle" font-size="16" font-weight="800" fill="#7C1668">옆 볼륨 · 둥근 얼굴선</text>
+        <path d="M230 206 C218 160 224 96 272 66 C320 96 326 160 314 206" fill="#FBEFF8" stroke="#A12789" stroke-width="3.5"/>
+        <ellipse cx="272" cy="148" rx="30" ry="44" fill="#FFFFFF" stroke="#EBCBE2" stroke-width="2"/>
+        <path d="M304 116 C330 152 320 198 276 206" fill="none" stroke="#7C1668" stroke-width="3" stroke-dasharray="5 4"/>
+        <line x1="226" y1="96" x2="226" y2="218" stroke="#EBCBE2" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="318" y1="96" x2="318" y2="218" stroke="#EBCBE2" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="232" y1="104" x2="312" y2="104" stroke="#A12789" stroke-width="2.5" marker-start="url(#hm)" marker-end="url(#hm)"/>
+        <text x="272" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#8C6485">옆 볼륨 비율을 맞춰 갸름하게</text>
+      </svg>
+      <p class="ratio-cap"><b>왼쪽</b> 뿌리펌으로 정수리 높이를 먼저 세우고 · <b>오른쪽</b> 옆 볼륨과 둥근 얼굴선의 비율을 함께 맞춥니다.</p>
+    </div>
+
     <div class="up2">
       <div><b>뿌리펌 + 결 정돈</b><span>뿌리펌으로 정수리 볼륨을 먼저 세우고, 곱슬은 매직·세팅으로 탄력과 결을 함께 정리합니다.</span></div>
       <div><b>둥근 얼굴선 보정</b><span>정수리 높이와 옆 볼륨의 비율을 맞춰 둥근형 얼굴도 갸름하게 보이도록 설계합니다.</span></div>
@@ -182,6 +252,49 @@ figcaption b{font-family:'Do Hyeon',sans-serif;font-weight:400;color:var(--mag);
       <li><b>03</b><span>뿌리펌 · 세팅</span></li>
       <li><b>04</b><span>마무리 · 홈케어</span></li>
     </ol>
+  </section>
+
+  <section class="pr-sec wrap" id="price">
+    <div class="pr-box">
+      <p class="pr-k">TRANSPARENT PRICE</p>
+      <h2 class="pr-h">투명 가격표 · 자주 묻는 질문</h2>
+      <p class="pr-lead">기장 추가 요금은 시술 시간과 약제 사용량에 따라 결정됩니다.<br><b>모든 열펌 기본 가격에는 커트 · 스타일링이 포함</b>되어 있습니다.</p>
+
+      <div class="len-grid" role="group" aria-label="기장 기준 — 숏 턱선 위, 보브 턱선~어깨, 미디엄 어깨~쇄골 아래, 롱 가슴선 이상">
+      <div class="len-item"><svg viewBox="0 0 80 158" aria-hidden="true"><path class="line" d="M12 102 Q26 88 40 88 Q54 88 68 102"/><path class="hair" d="M22 28 C16 36 17 46 24 52 L56 52 C63 46 64 36 58 28 C52 20 28 20 22 28 Z"/><ellipse class="head" cx="40" cy="40" rx="16" ry="19"/></svg><b>숏 <i>Short</i><span>턱선 위</span></b></div>
+      <div class="len-item"><svg viewBox="0 0 80 158" aria-hidden="true"><path class="line" d="M12 102 Q26 88 40 88 Q54 88 68 102"/><path class="hair" d="M22 28 C14 42 14 62 18 76 L62 76 C66 62 66 42 58 28 C52 20 28 20 22 28 Z"/><ellipse class="head" cx="40" cy="40" rx="16" ry="19"/></svg><b>보브 <i>Bob</i><span>턱선~어깨</span></b></div>
+      <div class="len-item"><svg viewBox="0 0 80 158" aria-hidden="true"><path class="line" d="M12 102 Q26 88 40 88 Q54 88 68 102"/><path class="hair" d="M22 28 C12 44 12 86 15 116 L65 116 C68 86 68 44 58 28 C52 20 28 20 22 28 Z"/><ellipse class="head" cx="40" cy="40" rx="16" ry="19"/></svg><b>미디엄 <i>Medium</i><span>어깨~쇄골 아래</span></b></div>
+      <div class="len-item"><svg viewBox="0 0 80 158" aria-hidden="true"><path class="line" d="M12 102 Q26 88 40 88 Q54 88 68 102"/><path class="hair" d="M22 28 C10 46 10 100 13 150 L67 150 C70 100 70 46 58 28 C52 20 28 20 22 28 Z"/><ellipse class="head" cx="40" cy="40" rx="16" ry="19"/></svg><b>롱 <i>Long</i><span>가슴선 이상</span></b></div>
+      </div>
+
+      <ul class="ptable">
+        <li><span class="nm"><b>열펌 · 숏 (Short)</b><small>턱선 위</small></span><span class="pnum">132,000원</span></li>
+        <li><span class="nm"><b>열펌 · 보브 (Bob)</b><small>턱선~어깨</small></span><span class="pnum">132,000원</span></li>
+        <li><span class="nm"><b>열펌 · 미디엄 (Medium)</b><small>어깨~쇄골 아래</small></span><span class="pnum">165,000원</span></li>
+        <li><span class="nm"><b>열펌 · 롱 (Long)</b><small>가슴선 이상</small></span><span class="pnum">198,000원</span></li>
+        <li><span class="nm"><b>매직셋팅 (일괄)</b><small>곱슬 매직 + 셋팅 동시 진행</small></span><span class="pnum">250,000원</span></li>
+        <li><span class="nm"><b>젤리펌 (일괄)</b><small>일괄 가격</small></span><span class="pnum">198,000원</span></li>
+        <li><span class="nm"><b>복구펌 (일괄)</b><small>잦은 염색으로 인한 손상된 모발 펌</small></span><span class="pnum">250,000원</span></li>
+        <li><span class="nm"><b>뿌리펌 (별도/추가)</b><small>정수리·가르마 볼륨 전용</small></span><span class="pnum">99,000원</span></li>
+        <li><span class="nm"><b>모발 클리닉 (필요 시 선택)</b><small>손상·건조 모발 수분·단백질 보충</small></span><span class="pnum">33,000원</span></li>
+      </ul>
+      <p class="pr-note">※ 모든 열펌 기본 가격에는 커트 · 스타일링이 포함되어 있습니다. 시술 시간은 모발 상태와 길이에 따라 달라질 수 있습니다.</p>
+
+      <h3 class="pr-sub">왜 이 가격인가요?</h3>
+      <ul class="reasons">
+        <li><b>기장 추가</b><p>길이가 길어질수록 약제 사용량 · 와인딩(롯드) 수 · 열처리 시간이 함께 늘어납니다.</p></li>
+        <li><b>뿌리펌 (99,000원)</b><p>아래쪽 컬(열펌)과 달리 정수리·가르마 볼륨을 세우는 전용 약제와 별도 공정이 들어가기 때문입니다.</p></li>
+        <li><b>모발 클리닉 (33,000원 · 필요 시)</b><p>모든 분께 권하지 않고, 손상·건조가 있는 모발에만 수분·단백질을 채워 컬 탄력과 윤기를 오래 유지합니다.</p></li>
+        <li><b>매직셋팅·복구펌 (250,000원 일괄)</b><p>곱슬 매직과 컬 세팅을 동시에 진행(또는 손상모 복구 설계)하는 2중 공정이라 기장 상관없이 일괄 적용합니다.</p></li>
+      </ul>
+
+      <h3 class="pr-sub">자주 묻는 질문</h3>
+      <dl class="pfaq">
+        <div><dt>Q. 말 없이 추가 요금이 생기나요?</dt><dd>아니요! 시술 전 모발 상태와 기장을 함께 확인해 <b>미리 정확한 금액을 안내드리고 동의 후 진행</b>합니다.</dd></div>
+        <div><dt>Q. 탈색모·손상모도 펌이 가능한가요?</dt><dd>모발 상태에 따라 복구펌이나 클리닉이 필요할 수 있어요. 방문 전 네이버 문의로 사진을 보내주시면 미리 확인해 드립니다.</dd></div>
+      </dl>
+      <p class="pr-cta">가격과 모발 상태가 궁금하시면 예약 전 편하게 문의해 주세요.<br>아래 <b>네이버 예약하기</b>로 바로 이어집니다.</p>
+    </div>
   </section>
 </main>
 

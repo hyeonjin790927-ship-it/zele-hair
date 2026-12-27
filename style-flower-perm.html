@@ -13,71 +13,107 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
-:root{--lav:#6C63C9;--lav-d:#4B43A6;--lilac:#EFEAFF;--lilac2:#F7F4FF;--bg:#FAF8FF;--ink:#2E2A52;--muted:#76719A;--line:#DDD6F5}
+:root{--lav:#6C63C9;--lav-d:#4B43A6;--lilac:#EFEAFF;--lilac2:#F7F4FF;--bg:#FAF8FF;--ink:#2E2A52;--muted:#6F6A93;--line:#DDD6F5}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:15px;line-height:1.74;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:16px;line-height:1.74;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p,figure,ol,ul,li{margin:0;padding:0}
 .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(250,248,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top a{font-size:.8rem;font-weight:700}
-.top .no{font-family:'Gowun Batang',serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--lav)}
+.top a{font-size:14px;font-weight:700}
+.top .no{font-family:'Gowun Batang',serif;font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--lav)}
 .wrap{max-width:700px;margin:0 auto;padding:0 18px}
 .hero{padding-top:28px;text-align:center}
-.hero .kick{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.2em;color:var(--lav-d);background:var(--lilac);border-radius:999px;padding:4px 14px}
+.hero .kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--lav-d);background:var(--lilac);border-radius:999px;padding:4px 14px}
 .hero h1{margin-top:12px;font-family:'Gowun Batang',serif;font-weight:700;font-size:clamp(2.5rem,12vw,3.7rem);line-height:1.08;letter-spacing:-.02em}
 .hero h1 em{display:block;font-style:normal;font-size:.34em;letter-spacing:.24em;color:var(--lav);font-weight:400;margin-bottom:4px}
-.hero .lead{margin:14px auto 0;max-width:31em;font-size:.9rem;color:#524D7C;line-height:1.82}
-.bubbles{display:grid;gap:8px;margin-top:20px}
-.bub{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:12px 16px;font-size:.82rem;line-height:1.55;color:#4A4573;text-align:left;position:relative;box-shadow:0 4px 12px rgba(108,99,201,.07)}
-.bub b{color:var(--lav-d);font-weight:700}
-.bub:nth-child(2){margin-left:22px}
-.bub:nth-child(3){margin-right:22px}
+.hero .lead{margin:14px auto 0;max-width:31em;font-size:16px;color:#524D7C;line-height:1.82}
+.worries{list-style:none;display:grid;gap:8px;margin-top:20px;text-align:left}
+.worries li{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;font-size:17px;line-height:1.5;color:#3E396B;box-shadow:0 4px 12px rgba(108,99,201,.07)}
+.worries .qm{font-family:'Gowun Batang',serif;font-size:26px;color:var(--lav);line-height:1;font-weight:700;align-self:start;margin-top:5px}
+.worries b{color:var(--lav-d);font-weight:700}
 .shot{margin-top:22px}
 .shot .ph{border-radius:24px;overflow:hidden;background:var(--lilac)}
 .shot img{width:100%}
-figcaption{padding:9px 4px 0;font-size:.72rem;color:var(--muted);line-height:1.5;text-align:center}
+figcaption{padding:9px 4px 0;font-size:13.5px;color:var(--muted);line-height:1.5;text-align:center}
 .sec{padding-top:46px}
-.sec .k{display:block;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.18em;color:var(--lav)}
-.sec h2{margin-top:6px;text-align:center;font-family:'Gowun Batang',serif;font-weight:700;font-size:1.55rem;line-height:1.35}
+.sec .k{display:block;text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.16em;color:var(--lav)}
+.sec h2{margin-top:6px;text-align:center;font-family:'Gowun Batang',serif;font-weight:700;font-size:25px;line-height:1.35}
 .chart{margin-top:18px;background:#fff;border-radius:22px;padding:18px 16px;border:1px solid var(--line)}
-.chart .row{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.chart .row{display:grid;grid-template-columns:98px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
 .chart .row:last-child{border-bottom:0}
-.chart .nm{font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.35}
+.chart .nm{font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
 .chart .bs{display:grid;gap:4px}
-.chart .b{height:12px;border-radius:999px;background:var(--lilac2);overflow:hidden}
+.chart .b{height:14px;border-radius:999px;background:var(--lilac2);overflow:hidden}
 .chart .b i{display:block;height:100%;border-radius:999px}
 .chart .b.old i{width:42%;background:#D4CFEA}
 .chart .b.new i{background:linear-gradient(90deg,#8D85E0,#6C63C9)}
-.chart .legend{display:flex;gap:14px;margin-top:10px;font-size:.68rem;color:var(--muted);justify-content:center}
+.chart .legend{display:flex;gap:16px;margin-top:12px;font-size:13.5px;color:var(--muted);justify-content:center}
 .chart .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:#D4CFEA}
 .chart .legend span.new::before{background:#6C63C9}
 .recs{display:grid;gap:10px;margin-top:18px}
-.rec{background:#fff;border-radius:22px;padding:16px 16px;border:1px solid var(--line);display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
-.rec b.n{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--lilac);color:var(--lav-d);font-family:'Gowun Batang',serif;font-size:.92rem}
-.rec h3{font-size:.92rem;font-weight:700;line-height:1.45}
-.rec p{margin-top:3px;font-size:.78rem;color:var(--muted);line-height:1.65}
+.rec{background:#fff;border-radius:20px;padding:15px 16px;border:1px solid var(--line);display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center}
+.rec .ic{width:54px;height:54px;border-radius:50%;background:var(--lilac);display:flex;align-items:center;justify-content:center}
+.rec .ic svg{width:38px;height:38px;display:block}
+.rec h3{font-size:18px;font-weight:700;line-height:1.4}
+.rec p{margin-top:3px;font-size:15px;color:#5B5684;line-height:1.65}
 .petals{display:grid;gap:10px;margin-top:18px}
-.petal{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:13px 14px;border:1px solid var(--line)}
-.petal .pt{width:52px;height:52px;border-radius:50% 50% 50% 12px;background:var(--lilac);display:flex;align-items:center;justify-content:center;color:var(--lav-d);font-family:'Gowun Batang',serif;font-weight:700;font-size:.86rem}
-.petal h3{font-size:.9rem;font-weight:700}
-.petal p{font-size:.77rem;color:var(--muted);line-height:1.6;margin-top:1px}
+.petal{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;background:#fff;border-radius:18px;padding:15px 16px;border:1px solid var(--line)}
+.petal .pt{width:52px;height:52px;border-radius:50% 50% 50% 12px;background:var(--lilac);display:flex;align-items:center;justify-content:center;color:var(--lav-d);font-family:'Gowun Batang',serif;font-weight:700;font-size:17px}
+.petal h3{font-size:18px;font-weight:700;line-height:1.4}
+.petal .term{display:inline-block;margin-top:5px;font-size:13px;font-weight:700;color:var(--lav-d);background:var(--lilac);border-radius:999px;padding:2px 9px}
+.petal p{font-size:15px;color:#5B5684;line-height:1.68;margin-top:6px}
 .presc{margin-top:34px;background:linear-gradient(160deg,#6C63C9,#4B43A6);border-radius:24px;padding:24px 20px;color:#fff}
-.presc .lab{font-size:.68rem;font-weight:700;letter-spacing:.18em;color:#D7D1FF}
-.presc h2{margin-top:6px;font-family:'Gowun Batang',serif;font-weight:700;font-size:1.4rem;line-height:1.4}
-.presc p{margin-top:10px;font-size:.84rem;line-height:1.82;color:#E8E4FF}
-.presc .note{margin-top:14px;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-size:.8rem;font-weight:700}
-.presc .who{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);font-size:.84rem;font-weight:700}
+.presc .lab{font-size:13px;font-weight:700;letter-spacing:.16em;color:#D7D1FF}
+.presc h2{margin-top:6px;font-family:'Gowun Batang',serif;font-weight:700;font-size:24px;line-height:1.4}
+.presc p{margin-top:10px;font-size:15.5px;line-height:1.82;color:#E8E4FF}
+.presc .note{margin-top:14px;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-size:14.5px;font-weight:700}
+.presc .who{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);font-size:15px;font-weight:700}
 .foot{margin-top:44px;padding:26px 18px 30px;border-top:1px solid var(--line);text-align:center}
 .foot .fb{font-family:'Gowun Batang',serif;font-weight:700;letter-spacing:.16em;color:var(--lav-d)}
-.foot p{margin-top:6px;font-size:.72rem;color:var(--muted);line-height:1.7}
-.foot .cr{margin-top:12px;font-size:.8rem;font-weight:700}
+.foot p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7}
+.foot .cr{margin-top:12px;font-size:14px;font-weight:700}
 .bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(250,248,255,.96);border-top:1px solid var(--line)}
-.bookbar a{display:flex;justify-content:center;align-items:center;height:52px;border-radius:999px;background:var(--lav);color:#fff;font-weight:700;font-size:.95rem}
+.bookbar a{display:flex;justify-content:center;align-items:center;height:52px;border-radius:999px;background:var(--lav);color:#fff;font-weight:700;font-size:16px}
 .bookbar a span{margin-left:8px}
-@media (min-width:760px){.wrap{padding:0 30px}.bubbles{grid-template-columns:repeat(3,1fr)}.bub:nth-child(2),.bub:nth-child(3){margin:0}.recs{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){.wrap{padding:0 30px}.worries{grid-template-columns:repeat(3,1fr)}.recs{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* === 투명 가격표 · 자주 묻는 질문 === */
+.pr-sec{padding-top:46px}
+.pr-box{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 18px;box-shadow:0 6px 18px rgba(108,99,201,.07)
+.pr-k{font-family:'Gowun Dodum',sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--lav-d)}
+.pr-h{margin-top:6px;font-family:'Gowun Batang',serif;font-weight:700;font-size:24px;line-height:1.32;color:var(--ink);letter-spacing:-.01em}
+.pr-lead{margin-top:10px;font-size:15.5px;line-height:1.75;color:#4A4573}
+.pr-lead b{color:var(--lav-d);font-weight:800}
+.len-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px}
+.len-item{text-align:center}
+.len-item svg{display:block;width:100%;height:auto}
+.len-item .hair{fill:#DCD5FA;stroke:var(--lav);stroke-width:2.4}
+.len-item .line{fill:none;stroke:#4A4573;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.len-item .head{fill:#fff;stroke:#4A4573;stroke-width:2.2}
+.len-item b{display:block;margin-top:4px;font-size:14px;font-weight:800;color:var(--ink);line-height:1.3}
+.len-item b i{font-style:normal;font-size:13px;font-weight:700;color:var(--lav-d)}
+.len-item span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.ptable{margin-top:18px;border-top:2px solid var(--lav);list-style:none}
+.ptable li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.ptable .nm b{display:block;font-size:16px;font-weight:800;color:var(--ink);line-height:1.4}
+.ptable .nm small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.ptable .pnum{flex:0 0 auto;font-size:18px;font-weight:700;color:var(--lav-d);letter-spacing:-.01em}
+.pr-note{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
+.pr-sub{margin-top:26px;font-family:'Gowun Batang',serif;font-size:20px;font-weight:700;color:var(--ink);line-height:1.35}
+.reasons{margin-top:10px;display:grid;gap:10px;list-style:none}
+.reasons li{background:var(--lilac2);border-radius:16px;padding:12px 14px}
+.reasons b{display:block;font-size:15.5px;font-weight:800;color:var(--lav-d);line-height:1.45}
+.reasons p{margin-top:3px;font-size:15px;line-height:1.65;color:#4A4573}
+.pfaq{margin-top:16px;display:grid;gap:10px}
+.pfaq > div{background:var(--lilac2);border-left:4px solid var(--lav);border-radius:0 16px 16px 0;padding:12px 14px}
+.pfaq dt{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.5}
+.pfaq dd{margin:4px 0 0;font-size:15px;line-height:1.7;color:#4A4573}
+.pfaq dd b{color:var(--lav-d)}
+.pr-cta{margin-top:16px;text-align:center;font-size:14.5px;color:var(--muted);line-height:1.6}
+@media (min-width:760px){}
 </style>
 </head>
 <body>
@@ -91,11 +127,11 @@ figcaption{padding:9px 4px 0;font-size:.72rem;color:var(--muted);line-height:1.5
     <span class="kick">FLOWER PERM</span>
     <h1><em>FLOWER</em>플라워 펌</h1>
     <p class="lead">층마다 꽃잎처럼 겹쳐지는 가볍고 부드러운 웨이브. 레이어드 컷과 뿌리펌으로 숱이 적은 모발에도 풍성한 볼륨을 만듭니다.</p>
-    <div class="bubbles">
-      <p class="bub"><b>“</b> 숱이 적어 머리가 <b>뻥 났어요</b> <b>”</b></p>
-      <p class="bub"><b>“</b> 이마가 <b>좁아 보여요</b> <b>”</b></p>
-      <p class="bub"><b>“</b> 층을 내도 <b>무게만 느껴져요</b> <b>”</b></p>
-    </div>
+    <ul class="worries">
+      <li><span class="qm">“</span><span>숱이 적어 머리가 <b>뻥 났어요</b></span></li>
+      <li><span class="qm">“</span><span>이마가 <b>좁아 보여요</b></span></li>
+      <li><span class="qm">“</span><span>층을 내도 <b>무게만 느껴져요</b></span></li>
+    </ul>
   </section>
 
   <div class="wrap">
@@ -128,20 +164,34 @@ figcaption{padding:9px 4px 0;font-size:.72rem;color:var(--muted);line-height:1.5
     <span class="k">RECOMMEND</span>
     <h2>이런 분들께 추천해요!</h2>
     <div class="recs">
-      <article class="rec"><b class="n">01</b><div><h3>좁은 이마가 고민이에요</h3><p>앞머리 라인을 둥글게 감아 이마 폭을 자연스럽게 넓혀 보입니다.</p></div></article>
-      <article class="rec"><b class="n">02</b><div><h3>숱이 적어 뻥 났어요</h3><p>레이어드 컷으로 숱이 적은 모발에도 풍성한 볼륨의 착시를 만듭니다.</p></div></article>
-      <article class="rec"><b class="n">03</b><div><h3>정수리 볼륨이 아쉬워요</h3><p>뿌리펌으로 뿌리부터 힘을 잡아 내려앉지 않고 하루 종일 볼륨이 유지됩니다.</p></div></article>
-      <article class="rec"><b class="n">04</b><div><h3>가볍고 풍성한 실루엣을 원해요</h3><p>겹겹이 살아나는 층과 잔잔한 웨이브로 가볍고 부드러운 실루엣을 완성합니다.</p></div></article>
+      <article class="rec">
+        <div class="ic"><svg viewBox="0 0 52 52" role="img" aria-label="좁은 이마 아이콘"><path d="M13 30 C11 16 19 9 26 9 C33 9 41 16 39 30" fill="none" stroke="#6C63C9" stroke-width="3" stroke-linecap="round"/><ellipse cx="26" cy="30" rx="12" ry="14" fill="#F7F4FF" stroke="#6C63C9" stroke-width="3"/><path d="M17 24 Q26 15 35 24" fill="none" stroke="#4B43A6" stroke-width="2.6" stroke-linecap="round"/><path d="M14 33 l-4 3 M38 33 l4 3" stroke="#6C63C9" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div><h3>좁은 이마가 고민이에요</h3><p>앞머리 라인을 둥글게 감아 이마 폭을 자연스럽게 넓혀 보입니다.</p></div>
+      </article>
+      <article class="rec">
+        <div class="ic"><svg viewBox="0 0 52 52" role="img" aria-label="숱 적은 머리 볼륨 아이콘"><path d="M13 42 C13 24 18 13 26 11 C34 13 39 24 39 42" fill="#EFEAFF" stroke="#6C63C9" stroke-width="3" stroke-linejoin="round"/><path d="M20 40 C20 28 22 20 26 18" fill="none" stroke="#6C63C9" stroke-width="2.6" stroke-linecap="round"/><path d="M26 40 V18" fill="none" stroke="#6C63C9" stroke-width="2.6" stroke-linecap="round"/><path d="M32 40 C32 28 30 20 26 18" fill="none" stroke="#6C63C9" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+        <div><h3>숱이 적어 뻥 났어요</h3><p>레이어드 컷으로 숱이 적은 모발에도 풍성한 볼륨의 착시를 만듭니다.</p></div>
+      </article>
+      <article class="rec">
+        <div class="ic"><svg viewBox="0 0 52 52" role="img" aria-label="정수리 볼륨 아이콘"><path d="M8 40 Q26 33 44 40" fill="none" stroke="#6C63C9" stroke-width="3" stroke-linecap="round"/><path d="M16 38 C14 30 16 24 21 20 M26 37 C25 28 26 22 26 17 M36 38 C38 30 36 24 31 20" fill="none" stroke="#6C63C9" stroke-width="3" stroke-linecap="round"/><path d="M14 19 Q26 6 38 19" fill="none" stroke="#4B43A6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="4 3"/></svg></div>
+        <div><h3>정수리 볼륨이 아쉬워요</h3><p>뿌리펌으로 뿌리부터 힘을 잡아 내려앉지 않고 하루 종일 볼륨이 유지됩니다.</p></div>
+      </article>
+      <article class="rec">
+        <div class="ic"><svg viewBox="0 0 52 52" role="img" aria-label="가볍고 풍성한 웨이브 아이콘"><path d="M6 28 C12 16 18 40 24 28 C30 16 36 40 46 26" fill="none" stroke="#6C63C9" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="14" r="6" fill="#EFEAFF" stroke="#4B43A6" stroke-width="2.6"/><path d="M14 44 Q26 36 38 44" fill="none" stroke="#6C63C9" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div><h3>가볍고 풍성한 실루엣을 원해요</h3><p>겹겹이 살아나는 층과 잔잔한 웨이브로 가볍고 부드러운 실루엣을 완성합니다.</p></div>
+      </article>
     </div>
   </section>
 
   <section class="sec wrap">
     <span class="k">STEP BY STEP</span>
-    <h2>꽃잎이 겹치듯, 3단계</h2>
+    <h2>꽃잎이 겹치듯, 시술 5단계</h2>
     <div class="petals">
-      <div class="petal"><span class="pt">01</span><div><h3>레이어드 컷 설계</h3><p>좁은 이마와 숱을 살려 꽃잎이 겹치듯 층을 배치합니다.</p></div></div>
-      <div class="petal"><span class="pt">02</span><div><h3>뿌리펌으로 볼륨</h3><p>정수리부터 힘을 잡아 내려앉지 않는 볼륨을 만듭니다.</p></div></div>
-      <div class="petal"><span class="pt">03</span><div><h3>잔잔한 웨이브 세팅</h3><p>층마다 가벼운 웨이브를 셋팅해 부드럽게 떨어지게 마무리합니다.</p></div></div>
+      <div class="petal"><span class="pt">01</span><div><h3>정밀 진단 — 모질 · 숱 · 모근 방향</h3><span class="term">진단 · Diagnosis</span><p>두피와 모근의 방향, 모발 굵기와 숱을 확인해 층의 위치와 약제 강도를 정합니다. 숱이 적은 부위와 좁은 이마 비율도 함께 봅니다.</p></div></div>
+      <div class="petal"><span class="pt">02</span><div><h3>레이어드 컷 설계 — 층의 간격 설계</h3><span class="term">컷 · Layer Design</span><p>꽃잎이 겹치듯 층 간격을 다르게 배치해, 좁은 이마와 적은 숱을 시각적으로 보완하고 끝선이 가볍게 떨어지도록 설계합니다.</p></div></div>
+      <div class="petal"><span class="pt">03</span><div><h3>모발 연화 · 뿌리펌 — 볼륨의 기준 만들기</h3><span class="term">연화 · 뿌리펌(Root Perm)</span><p>약제로 모발을 연화해 새 결을 받아들일 상태로 만든 뒤, 정수리 뿌리에 뿌리펌으로 힘을 주어 볼륨을 잡습니다.</p></div></div>
+      <div class="petal"><span class="pt">04</span><div><h3>세팅 · 열처리 — 꽃잎 웨이브 고정</h3><span class="term">세팅 · 열펌 텐션</span><p>층마다 로드에 모발을 감아 팽팽한 텐션으로 열을 가해, 잔잔한 웨이브의 방향과 탄력을 층별로 잡습니다.</p></div></div>
+      <div class="petal"><span class="pt">05</span><div><h3>중화 · 마무리 — 결 정돈과 홈케어</h3><span class="term">중화 · 결 정돈</span><p>중화제로 남은 약제를 정리해 결을 단단히 정돈하고, 열을 식혀 집에서도 같은 볼륨으로 재현되도록 드라이 방향을 안내합니다.</p></div></div>
     </div>
   </section>
 
@@ -152,6 +202,49 @@ figcaption{padding:9px 4px 0;font-size:.72rem;color:var(--muted);line-height:1.5
       <p>뿌리펌으로 정수리 볼륨을 더하고, 레이어드 라인을 따라 잔잔한 웨이브를 셋팅해 가볍고 풍성한 실루엣을 만듭니다.</p>
       <p class="note">모질에 따라 매직 + 세팅이 함께 들어갈 수 있습니다.</p>
       <p class="who">담당 · 조현진 원장 · 현 실장</p>
+    </div>
+  </section>
+
+  <section class="pr-sec wrap" id="price">
+    <div class="pr-box">
+      <p class="pr-k">TRANSPARENT PRICE</p>
+      <h2 class="pr-h">투명 가격표 · 자주 묻는 질문</h2>
+      <p class="pr-lead">기장 추가 요금은 시술 시간과 약제 사용량에 따라 결정됩니다.<br><b>모든 열펌 기본 가격에는 커트 · 스타일링이 포함</b>되어 있습니다.</p>
+
+      <div class="len-grid" role="group" aria-label="기장 기준 — 숏 턱선 위, 보브 턱선~어깨, 미디엄 어깨~쇄골 아래, 롱 가슴선 이상">
+      <div class="len-item"><svg viewBox="0 0 80 158" aria-hidden="true"><path class="line" d="M12 102 Q26 88 40 88 Q54 88 68 102"/><path class="hair" d="M22 28 C16 36 17 46 24 52 L56 52 C63 46 64 36 58 28 C52 20 28 20 22 28 Z"/><ellipse class="head" cx="40" cy="40" rx="16" ry="19"/></svg><b>숏 <i>Short</i><span>턱선 위</span></b></div>
+      <div class="len-item"><svg viewBox="0 0 80 158" aria-hidden="true"><path class="line" d="M12 102 Q26 88 40 88 Q54 88 68 102"/><path class="hair" d="M22 28 C14 42 14 62 18 76 L62 76 C66 62 66 42 58 28 C52 20 28 20 22 28 Z"/><ellipse class="head" cx="40" cy="40" rx="16" ry="19"/></svg><b>보브 <i>Bob</i><span>턱선~어깨</span></b></div>
+      <div class="len-item"><svg viewBox="0 0 80 158" aria-hidden="true"><path class="line" d="M12 102 Q26 88 40 88 Q54 88 68 102"/><path class="hair" d="M22 28 C12 44 12 86 15 116 L65 116 C68 86 68 44 58 28 C52 20 28 20 22 28 Z"/><ellipse class="head" cx="40" cy="40" rx="16" ry="19"/></svg><b>미디엄 <i>Medium</i><span>어깨~쇄골 아래</span></b></div>
+      <div class="len-item"><svg viewBox="0 0 80 158" aria-hidden="true"><path class="line" d="M12 102 Q26 88 40 88 Q54 88 68 102"/><path class="hair" d="M22 28 C10 46 10 100 13 150 L67 150 C70 100 70 46 58 28 C52 20 28 20 22 28 Z"/><ellipse class="head" cx="40" cy="40" rx="16" ry="19"/></svg><b>롱 <i>Long</i><span>가슴선 이상</span></b></div>
+      </div>
+
+      <ul class="ptable">
+        <li><span class="nm"><b>열펌 · 숏 (Short)</b><small>턱선 위</small></span><span class="pnum">132,000원</span></li>
+        <li><span class="nm"><b>열펌 · 보브 (Bob)</b><small>턱선~어깨</small></span><span class="pnum">132,000원</span></li>
+        <li><span class="nm"><b>열펌 · 미디엄 (Medium)</b><small>어깨~쇄골 아래</small></span><span class="pnum">165,000원</span></li>
+        <li><span class="nm"><b>열펌 · 롱 (Long)</b><small>가슴선 이상</small></span><span class="pnum">198,000원</span></li>
+        <li><span class="nm"><b>매직셋팅 (일괄)</b><small>곱슬 매직 + 셋팅 동시 진행</small></span><span class="pnum">250,000원</span></li>
+        <li><span class="nm"><b>젤리펌 (일괄)</b><small>일괄 가격</small></span><span class="pnum">198,000원</span></li>
+        <li><span class="nm"><b>복구펌 (일괄)</b><small>잦은 염색으로 인한 손상된 모발 펌</small></span><span class="pnum">250,000원</span></li>
+        <li><span class="nm"><b>뿌리펌 (별도/추가)</b><small>정수리·가르마 볼륨 전용</small></span><span class="pnum">99,000원</span></li>
+        <li><span class="nm"><b>모발 클리닉 (필요 시 선택)</b><small>손상·건조 모발 수분·단백질 보충</small></span><span class="pnum">33,000원</span></li>
+      </ul>
+      <p class="pr-note">※ 모든 열펌 기본 가격에는 커트 · 스타일링이 포함되어 있습니다. 시술 시간은 모발 상태와 길이에 따라 달라질 수 있습니다.</p>
+
+      <h3 class="pr-sub">왜 이 가격인가요?</h3>
+      <ul class="reasons">
+        <li><b>기장 추가</b><p>길이가 길어질수록 약제 사용량 · 와인딩(롯드) 수 · 열처리 시간이 함께 늘어납니다.</p></li>
+        <li><b>뿌리펌 (99,000원)</b><p>아래쪽 컬(열펌)과 달리 정수리·가르마 볼륨을 세우는 전용 약제와 별도 공정이 들어가기 때문입니다.</p></li>
+        <li><b>모발 클리닉 (33,000원 · 필요 시)</b><p>모든 분께 권하지 않고, 손상·건조가 있는 모발에만 수분·단백질을 채워 컬 탄력과 윤기를 오래 유지합니다.</p></li>
+        <li><b>매직셋팅·복구펌 (250,000원 일괄)</b><p>곱슬 매직과 컬 세팅을 동시에 진행(또는 손상모 복구 설계)하는 2중 공정이라 기장 상관없이 일괄 적용합니다.</p></li>
+      </ul>
+
+      <h3 class="pr-sub">자주 묻는 질문</h3>
+      <dl class="pfaq">
+        <div><dt>Q. 말 없이 추가 요금이 생기나요?</dt><dd>아니요! 시술 전 모발 상태와 기장을 함께 확인해 <b>미리 정확한 금액을 안내드리고 동의 후 진행</b>합니다.</dd></div>
+        <div><dt>Q. 탈색모·손상모도 펌이 가능한가요?</dt><dd>모발 상태에 따라 복구펌이나 클리닉이 필요할 수 있어요. 방문 전 네이버 문의로 사진을 보내주시면 미리 확인해 드립니다.</dd></div>
+      </dl>
+      <p class="pr-cta">가격과 모발 상태가 궁금하시면 예약 전 편하게 문의해 주세요.<br>아래 <b>네이버 예약하기</b>로 바로 이어집니다.</p>
     </div>
   </section>
 </main>

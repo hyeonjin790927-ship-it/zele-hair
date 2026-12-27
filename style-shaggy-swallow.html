@@ -13,67 +13,93 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;800&family=Song+Myung&display=swap">
 <style>
-:root{--moss:#4F5B2F;--moss-d:#39421F;--butter:#F5E9A8;--rust:#C9693A;--bg:#FBF8EC;--ink:#23230F;--muted:#78775A;--line:#DCD5B2}
+:root{--moss:#4F5B2F;--moss-d:#39421F;--butter:#F5E9A8;--rust:#C9693A;--bg:#FBF8EC;--ink:#23230F;--muted:#6E6D50;--line:#DCD5B2}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:15px;line-height:1.74;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:16px;line-height:1.74;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p,figure,ol,ul,li{margin:0;padding:0}
 .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(251,248,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top a{font-size:.8rem;font-weight:700}
-.top .no{font-family:'Song Myung',serif;font-size:.78rem;letter-spacing:.1em;color:var(--moss)}
+.top a{font-size:14px;font-weight:700}
+.top .no{font-family:'Song Myung',serif;font-size:14px;letter-spacing:.08em;color:var(--moss)}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 .hero{padding-top:26px;overflow:hidden}
 .hero .en{font-family:'Song Myung',serif;font-size:clamp(3.4rem,19vw,5.6rem);line-height:.9;color:var(--moss);letter-spacing:-.02em}
 .hero .en em{font-style:normal;color:var(--rust)}
 .hero h1{margin-top:6px;font-family:'Song Myung',serif;font-weight:400;font-size:clamp(2rem,9.5vw,2.9rem);line-height:1.15;letter-spacing:-.01em}
 .hero .tapes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.hero .tapes span{font-size:.72rem;font-weight:700;background:var(--butter);border:1px solid var(--moss);border-radius:3px;padding:3px 9px}
-.hero .lead{margin-top:14px;font-size:.9rem;color:#4C4B31;line-height:1.8}
-.zig{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin-top:20px}
-.zig figure:nth-child(1){grid-column:1/-1}
-.zig figure:nth-child(2){margin-top:0}
-.zig figure:nth-child(3){margin-top:28px}
-.zig .ph{border:1.5px solid var(--moss);border-radius:4px;overflow:hidden;background:#fff;padding:5px;box-shadow:5px 5px 0 var(--butter)}
-.zig img{width:100%}
-figcaption{padding:8px 2px 0;font-size:.71rem;color:var(--muted);line-height:1.5}
-figcaption b{font-family:'Song Myung',serif;font-weight:400;color:var(--rust);margin-right:5px}
+.hero .tapes span{font-size:13.5px;font-weight:700;background:var(--butter);border:1px solid var(--moss);border-radius:3px;padding:3px 9px}
+.hero .lead{margin-top:14px;font-size:16px;color:#43422A;line-height:1.8}
+.cut{margin-top:22px}
+.cut .ph{border:1.5px solid var(--moss);border-radius:4px;overflow:hidden;background:#fff;padding:5px;box-shadow:6px 6px 0 var(--butter)}
+.cut img{width:100%}
+.cut figcaption{padding:12px 2px 0}
+.cut .tag{display:inline-block;font-family:'Song Myung',serif;font-size:14px;color:var(--rust);letter-spacing:.04em}
+.cut h3{margin-top:2px;font-size:21px;font-weight:700;line-height:1.4}
+.cut p{margin-top:4px;font-size:15px;color:#4F4E33;line-height:1.7}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;margin:22px -10px 0}
+.duo .dcut{display:flex;flex-direction:column}
+.duo .ph{border:1.5px solid var(--moss);border-radius:4px;overflow:hidden;background:#fff;padding:4px;box-shadow:4px 4px 0 var(--butter)}
+.duo img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.duo figcaption{padding:10px 2px 0;display:flex;flex-direction:column;flex:1}
+.duo .tag{display:inline-block;font-family:'Song Myung',serif;font-size:13px;color:var(--rust);letter-spacing:.03em}
+.duo h3{margin-top:2px;font-size:18px;font-weight:700;line-height:1.35}
+.duo p{margin-top:4px;font-size:15px;color:#4F4E33;line-height:1.65}
 .sec{padding-top:46px}
-.sec .k{display:inline-block;background:var(--moss);color:var(--bg);font-size:.7rem;font-weight:700;letter-spacing:.14em;padding:4px 10px;transform:rotate(-1.5deg)}
-.sec h2{margin-top:10px;font-family:'Song Myung',serif;font-weight:400;font-size:1.6rem;line-height:1.3}
+.sec .k{display:inline-block;background:var(--moss);color:var(--bg);font-size:13px;font-weight:700;letter-spacing:.12em;padding:4px 10px;transform:rotate(-1.5deg)}
+.sec h2{margin-top:10px;font-family:'Song Myung',serif;font-weight:400;font-size:26px;line-height:1.3}
 .sec h2 em{font-style:normal;background:linear-gradient(transparent 60%,var(--butter) 60%);padding:0 2px}
 .points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .pt{background:#fff;border:1.5px solid var(--moss);border-radius:4px;padding:14px 12px}
-.pt b.t{display:inline-block;font-family:'Song Myung',serif;font-weight:400;font-size:.8rem;color:var(--rust);letter-spacing:.04em}
-.pt h3{margin-top:4px;font-size:.9rem;font-weight:700;line-height:1.45}
-.pt p{margin-top:4px;font-size:.76rem;color:var(--muted);line-height:1.6}
+.pt b.t{display:inline-block;font-family:'Song Myung',serif;font-weight:400;font-size:14px;color:var(--rust);letter-spacing:.04em}
+.pt h3{margin-top:4px;font-size:17px;font-weight:700;line-height:1.42}
+.pt p{margin-top:4px;font-size:15px;color:#4F4E33;line-height:1.62}
 .recs{margin-top:16px;display:grid;gap:8px}
-.recs li{list-style:none;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;background:#fff;border-bottom:1.5px dashed var(--moss);padding:11px 6px 11px 2px;font-size:.86rem;line-height:1.6}
-.recs li b{font-family:'Song Myung',serif;font-weight:400;color:var(--rust);font-size:.86rem}
+.recs li{list-style:none;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:#fff;border-bottom:1.5px dashed var(--moss);padding:11px 6px 11px 2px;font-size:15.5px;line-height:1.6}
+.recs li b{font-family:'Song Myung',serif;font-weight:400;color:var(--rust);font-size:16px}
 .routine{display:grid;gap:10px;margin-top:16px}
 .rt{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;background:var(--butter);border-radius:4px;padding:14px 14px}
-.rt b{font-family:'Song Myung',serif;font-weight:400;font-size:.86rem;color:var(--moss-d);line-height:1.4}
-.rt h3{font-size:.9rem;font-weight:700}
-.rt p{font-size:.77rem;color:#5C5B3D;line-height:1.65;margin-top:2px}
+.rt b{font-family:'Song Myung',serif;font-weight:400;font-size:15px;color:var(--moss-d);line-height:1.4}
+.rt h3{font-size:17px;font-weight:700;line-height:1.4}
+.rt p{font-size:15px;color:#4A492F;line-height:1.68;margin-top:2px}
 .presc{margin-top:34px;background:var(--moss);color:#F4F1DD;border-radius:6px;padding:24px 20px}
-.presc .lab{font-size:.68rem;letter-spacing:.14em;color:var(--butter);font-weight:700}
-.presc h2{margin-top:6px;font-family:'Song Myung',serif;font-weight:400;font-size:1.42rem;line-height:1.38}
-.presc p{margin-top:10px;font-size:.84rem;line-height:1.82;color:#DCD9BD}
-.presc .who{margin-top:14px;padding-top:12px;border-top:1px solid rgba(245,233,168,.4);font-size:.84rem;font-weight:700;color:#fff}
+.presc .lab{font-size:13px;letter-spacing:.12em;color:var(--butter);font-weight:700}
+.presc h2{margin-top:6px;font-family:'Song Myung',serif;font-weight:400;font-size:24px;line-height:1.38}
+.presc p{margin-top:10px;font-size:15.5px;line-height:1.82;color:#E2DFC6}
+.presc .who{margin-top:14px;padding-top:12px;border-top:1px solid rgba(245,233,168,.4);font-size:15px;font-weight:700;color:#fff}
 .more{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
 .more a{display:block;background:#fff;border:1.5px solid var(--moss);border-radius:4px;padding:12px 10px}
-.more a b{display:block;font-size:.88rem;font-weight:700}
-.more a span{display:block;font-size:.7rem;color:var(--muted);margin-top:2px}
+.more a b{display:block;font-size:16px;font-weight:700}
+.more a span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.5}
 .foot{margin-top:44px;padding:26px 18px 30px;border-top:1px solid var(--line);text-align:center}
-.foot .fb{font-family:'Song Myung',serif;font-size:1.05rem;letter-spacing:.14em;color:var(--moss)}
-.foot p{margin-top:6px;font-size:.72rem;color:var(--muted);line-height:1.7}
-.foot .cr{margin-top:12px;font-size:.8rem;font-weight:700}
+.foot .fb{font-family:'Song Myung',serif;font-size:17px;letter-spacing:.14em;color:var(--moss)}
+.foot p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7}
+.foot .cr{margin-top:12px;font-size:14px;font-weight:700}
 .bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,248,236,.96);border-top:1px solid var(--line)}
-.bookbar a{display:flex;justify-content:center;align-items:center;height:52px;border-radius:4px;background:var(--moss);color:#fff;font-weight:700;font-size:.95rem}
+.bookbar a{display:flex;justify-content:center;align-items:center;height:52px;border-radius:4px;background:var(--moss);color:#fff;font-weight:700;font-size:16px}
 .bookbar a span{margin-left:8px;color:var(--butter)}
 @media (min-width:760px){.wrap{padding:0 32px}.points{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* === 남성 펌 투명 가격표 === */
+.pm-sec{padding-top:46px}
+.pm-box{background:#fff;border:1.5px solid var(--moss);border-radius:4px;padding:22px 18px;box-shadow:none}
+.pm-k{font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--moss-d)}
+.pm-h{margin-top:6px;font-family:'Song Myung',serif;font-weight:400;font-size:24px;line-height:1.32;color:var(--ink);letter-spacing:-.01em}
+.pm-list{margin-top:16px;border-top:2px solid var(--moss);list-style:none}
+.pm-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.pm-list .nm b{display:block;font-size:17px;font-weight:800;color:var(--ink);line-height:1.4}
+.pm-list .pnum{flex:0 0 auto;font-size:20px;font-weight:700;color:var(--rust);letter-spacing:-.01em}
+.pm-sub{margin-top:22px;font-family:'Song Myung',serif;font-size:18px;font-weight:400;color:var(--ink);line-height:1.4}
+.pm-sub small{font-family:'Noto Sans KR',sans-serif;font-size:13.5px;font-weight:600;color:var(--muted);margin-left:4px}
+.pm-opts{margin-top:10px;display:grid;gap:8px;list-style:none}
+.pm-opts li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--butter);border-radius:3px;padding:12px 14px}
+.pm-opts .nm{font-size:16px;font-weight:800;color:var(--ink)}
+.pm-opts .pnum{flex:0 0 auto;font-size:17px;font-weight:700;color:var(--rust)}
+.pm-note{margin-top:16px;background:var(--butter);border-left:4px solid var(--moss);border-radius:0 3px 3px 0;padding:12px 14px;font-size:15px;line-height:1.68;color:#43422A}
+.pm-note b{color:var(--moss-d);font-weight:800}
+.pm-cta{margin-top:14px;text-align:center;font-size:14.5px;color:var(--muted);line-height:1.6}
 </style>
 </head>
 <body>
@@ -88,18 +114,20 @@ figcaption b{font-family:'Song Myung',serif;font-weight:400;color:var(--rust);ma
     <h1>스핀스왈로펌</h1>
     <div class="tapes"><span>남성 미디움</span><span>샤기컷</span><span>숱이 적은 · 직모</span></div>
     <p class="lead">나선형으로 감기는 스핀 결을 살려 가볍게 흔들리는 샤기 스타일. 스핀스왈로펌으로 결을 세우고, 옆·뒷머리는 다운펌으로 차분하게 잡습니다.</p>
-    <div class="zig">
-      <figure>
-        <div class="ph"><img src="assets/rep-m4-1.webp" width="1072" height="1080" alt="스핀스왈로펌 정면 — 나선형 결이 살아있는 앞머리" fetchpriority="high" decoding="async"></div>
-        <figcaption><b>SPIN 01</b>정면 — 나선형 결이 살아있는 앞머리</figcaption>
+
+    <figure class="cut">
+      <div class="ph"><img src="assets/rep-m4-1.webp" width="1072" height="1080" alt="스핀스왈로펌 정면 — 가르마와 나선형 스핀 결이 살아있는 앞머리" fetchpriority="high" decoding="async"></div>
+      <figcaption><span class="tag">SPIN 01 · FRONT</span><h3>가르마 · 스핀 텍스처</h3><p>자연스러운 가르마를 살짝 틀어 앞머리와 윗머리에 나선형 스핀 결을 세웠습니다. 빛을 받으면 결의 방향이 입체적으로 살아납니다.</p></figcaption>
+    </figure>
+
+    <div class="duo">
+      <figure class="dcut">
+        <div class="ph"><img src="assets/rep-m4-2.webp" width="1074" height="1080" alt="스핀스왈로펌 측면 — 옆선 볼륨과 다운펌 연결" loading="lazy" decoding="async"></div>
+        <figcaption><span class="tag">SPIN 02 · SIDE</span><h3>옆선 볼륨 · 다운펌 연결</h3><p>옆머리는 다운펌으로 차분히 눌러 슬림하게 정리하고, 윗머리 볼륨이 옆선까지 자연스럽게 이어지도록 연결했습니다.</p></figcaption>
       </figure>
-      <figure>
-        <div class="ph"><img src="assets/rep-m4-2.webp" width="1074" height="1080" alt="스핀스왈로펌 측면 — 결이 흔들리며 떨어지는 옆선" loading="lazy" decoding="async"></div>
-        <figcaption><b>SPIN 02</b>측면 — 결이 흔들리며 떨어지는 옆선</figcaption>
-      </figure>
-      <figure>
-        <div class="ph"><img src="assets/rep-m4-3.webp" width="1080" height="1068" alt="스핀스왈로펌 뒷모습 — 뒷목으로 이어지는 텍스처" loading="lazy" decoding="async"></div>
-        <figcaption><b>SPIN 03</b>뒷모습 — 뒷목으로 이어지는 텍스처</figcaption>
+      <figure class="dcut">
+        <div class="ph"><img src="assets/rep-m4-3.webp" width="1080" height="1068" alt="스핀스왈로펌 뒷모습 — 백볼륨과 네이프 라인" loading="lazy" decoding="async"></div>
+        <figcaption><span class="tag">SPIN 03 · BACK</span><h3>백볼륨 · 네이프 라인</h3><p>뒤통수는 둥글게 볼륨(백볼륨)을 살리고, 뒷목(네이프) 라인은 깔끔하게 다듬어 목선이 길어 보입니다.</p></figcaption>
       </figure>
     </div>
   </section>
@@ -111,7 +139,7 @@ figcaption b{font-family:'Song Myung',serif;font-weight:400;color:var(--rust);ma
       <article class="pt"><b class="t">POINT 01</b><h3>나선형 스핀 결</h3><p>스핀스왈로펌으로 앞머리와 윗머리에 나선형 결을 세워 입체적인 질감을 만듭니다.</p></article>
       <article class="pt"><b class="t">POINT 02</b><h3>가볍게 흔들리는 샤기</h3><p>층을 살린 샤기컷으로 숱이 적고 직모인 머리도 가볍고 풍성해 보입니다.</p></article>
       <article class="pt"><b class="t">POINT 03</b><h3>옆·뒷 다운펌</h3><p>뜨는 옆머리와 뒷목은 다운펌으로 차분하게 정리해 전체 인상을 깔끔하게 잡습니다.</p></article>
-      <article class="pt"><b class="t">POINT 04</b><h3>왁스 루틴만으로 완성</h3><p>손끝으로 나선 결만 모아 주면 아침에도 가벼운 텍스처가 그대로 살아납니다.</p></article>
+      <article class="pt"><b class="t">POINT 04</b><h3>촉촉한 에센스만으로 완성</h3><p>촉촉한 에센스나 컬크림을 소량 발라 손끝으로 나선 결만 모아 주면 아침에도 가벼운 텍스처가 그대로 살아납니다.</p></article>
     </div>
   </section>
 
@@ -123,17 +151,17 @@ figcaption b{font-family:'Song Myung',serif;font-weight:400;color:var(--rust);ma
       <li><b>02</b><span>가볍고 자연스러운 텍스처를 원하시는 분</span></li>
       <li><b>03</b><span>댄디컷은 심심하고 개성 있는 남성 미디움을 원하시는 분</span></li>
       <li><b>04</b><span>뜨는 옆·뒷머리도 함께 정리하고 싶으신 분</span></li>
-      <li><b>05</b><span>왁스로 결만 짚어주는 간단한 스타일링을 원하시는 분</span></li>
+      <li><b>05</b><span>촉촉한 에센스로 결만 짚어주는 간단한 스타일링을 원하시는 분</span></li>
     </ul>
   </section>
 
   <section class="sec wrap">
-    <span class="k">WAX ROUTINE</span>
-    <h2>왁스 스타일링 <em>루틴</em></h2>
+    <span class="k">ESSENCE ROUTINE</span>
+    <h2>촉촉한 에센스 <em>스타일링 루틴</em></h2>
     <div class="routine">
-      <div class="rt"><b>STEP 01</b><div><h3>물기 남은 머리에 왁스 소량</h3><p>타월 드라이로 물기를 80% 덜어낸 머리에 손톱만 한 크기의 왁스를 준비합니다.</p></div></div>
-      <div class="rt"><b>STEP 02</b><div><h3>손끝으로 비벼 나선 결 모으기</h3><p>양손에 왁스를 완전히 비벼 손가락으로 앞머리부터 나선 모양을 그리듯 모아 줍니다.</p></div></div>
-      <div class="rt"><b>STEP 03</b><div><h3>가볍게 흔들어 마무리</h3><p>뿌리에서 손을 살짝 흔들어 띄우면 얇고 가벼운 텍스처가 완성됩니다.</p></div></div>
+      <div class="rt"><b>STEP 01</b><div><h3>물기 남은 머리에 촉촉한 에센스 소량</h3><p>타월 드라이로 물기를 80% 덜어낸 머리에 동전 1개보다 적은 양의 촉촉한 에센스를 손바닥에 덜어냅니다.</p></div></div>
+      <div class="rt"><b>STEP 02</b><div><h3>손끝으로 비벼 나선 결 모으기</h3><p>에센스(또는 컬크림)를 양손에 고루 펴 손가락으로 앞머리부터 나선 모양을 그리듯 모아 줍니다.</p></div></div>
+      <div class="rt"><b>STEP 03</b><div><h3>가볍게 흔들어 마무리</h3><p>뿌리에서 손을 살짝 흔들어 띄우면 부스러짐 없이 촉촉하고 가벼운 텍스처가 완성됩니다.</p></div></div>
     </div>
   </section>
 
@@ -153,6 +181,25 @@ figcaption b{font-family:'Song Myung',serif;font-weight:400;color:var(--rust);ma
       <h2>나선형 결은 살리고,<br>옆·뒤는 차분하게.</h2>
       <p>스핀스왈로펌으로 위쪽과 앞머리에 나선형 결을 세워 볼륨을 살리고, 다운펌으로 뜨는 옆머리와 뒷목을 깔끔하게 정리합니다.</p>
       <p class="who">담당 · 조현진 원장 · 현 실장</p>
+    </div>
+  </section>
+
+  <section class="pm-sec wrap" id="price">
+    <div class="pm-box">
+      <p class="pm-k">MEN'S PERM · TRANSPARENT PRICE</p>
+      <h2 class="pm-h">남성 펌 투명 가격표</h2>
+      <ul class="pm-list">
+        <li><span class="nm"><b>댄디펌</b></span><span class="pnum">77,000원</span></li>
+        <li><span class="nm"><b>디자인펌 · 가일펌 · 리프펌</b></span><span class="pnum">88,000원</span></li>
+      </ul>
+      <h3 class="pm-sub">추가 옵션 <small>(필요 시 선택)</small></h3>
+      <ul class="pm-opts">
+        <li><span class="nm">다운펌</span><span class="pnum">+15,000원</span></li>
+        <li><span class="nm">백다운펌</span><span class="pnum">+15,000원</span></li>
+        <li><span class="nm">앞머리 모류교정</span><span class="pnum">+15,000원</span></li>
+      </ul>
+      <p class="pm-note">추가 옵션은 시술 전 <b>모발 뜸 · 두상 · 앞머리 방향</b>을 확인한 뒤 <b>미리 안내드리고 동의 후 진행</b>합니다. 말없이 추가되는 요금은 없습니다.</p>
+      <p class="pm-cta">가격과 모발 상태가 궁금하시면 예약 전 편하게 문의해 주세요.<br>아래 <b>네이버 예약하기</b>로 바로 이어집니다.</p>
     </div>
   </section>
 </main>
