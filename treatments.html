@@ -343,9 +343,15 @@ button{font:inherit}
 .tpc-duo small{font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap}
 .tpc-duo b{font-size:.98rem;font-weight:800;letter-spacing:-.02em;color:var(--acc-deep,#2c357a);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tpc-sub{margin-top:16px;font-size:.98rem;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--acc-deep,#2c357a)}
+.tpc-main.tpc-len li{gap:10px;padding:10px 2px;align-items:center}
+.tpc-len .len-fig{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:center;gap:2px;width:78px;height:76px}
+.tpc-len .len-fig img{display:block;height:76px;width:auto;max-width:100%}
+.tpc-len .len-fig.duo img{height:56px}
+.tpc-len .nm{flex:1 1 auto;min-width:0}
 .tpc-opt{margin-top:8px;display:grid;gap:7px}
 .tpc-opt li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:14px;padding:11px 13px;background:var(--acc-soft,#e8ebfa)}
 .tpc-opt .nm{font-size:.94rem;font-weight:800;letter-spacing:-.025em;line-height:1.4;color:#1b1b2a}
+.tpc-opt .nm small{display:block;margin-top:1px;font-size:.74rem;font-weight:500;line-height:1.45;color:var(--muted)}
 .tpc-opt .tpc-num{font-size:1.02rem}
 .tpc-safe{margin-top:14px;padding-top:12px;border-top:1px dashed var(--acc-line,#dfe3f6);text-align:center;font-size:.77rem;line-height:1.6;color:#4c4c60}
 .tpc .tp-cta{margin-top:12px}
@@ -1767,12 +1773,16 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
     <div class="tpc-card">
       <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">윈드펌 가격</h3>
-      <ul class="tpc-main">
-        <li><span class="nm"><b>윈드펌 숏</b></span><span class="tpc-duo"><span><small>열펌</small><b>132,000원</b></span><span><small>일반펌</small><b>77,000원</b></span></span></li>
-        <li><span class="nm"><b>윈드펌 보브</b></span><span class="tpc-duo"><span><small>열펌</small><b>132,000원</b></span><span><small>일반펌</small><b>99,000원</b></span></span></li>
-        <li><span class="nm"><b>윈드펌 미디움</b></span><span class="tpc-duo"><span><small>열펌</small><b>165,000원</b></span><span><small>일반펌</small><b>120,000원</b></span></span></li>
-        <li><span class="nm"><b>윈드펌 롱</b></span><span class="tpc-duo"><span><small>열펌</small><b>198,000원</b></span><span><small>일반펌</small><b>140,000원</b></span></span></li>
-        <li><span class="nm"><b>여성 디자인컷</b></span><span class="tpc-num">35,000원</span></li>
+      <ul class="tpc-main tpc-len" aria-label="기장별 가격 — 숏·보브 턱선까지, 미디엄 쇄골까지, 롱 쇄골 밑~">
+        <li><span class="len-fig duo"><img src="assets/len-short.webp" width="320" height="480" alt="숏 기장 라인 일러스트" loading="lazy" decoding="async"><img src="assets/len-bob.webp" width="320" height="480" alt="보브 기장 라인 일러스트" loading="lazy" decoding="async"></span><span class="nm"><b>숏 &amp; 보브</b><small>턱선까지</small></span><span class="tpc-num">132,000원</span></li>
+        <li><span class="len-fig"><img src="assets/len-medium.webp" width="320" height="480" alt="미디엄 기장 라인 일러스트" loading="lazy" decoding="async"></span><span class="nm"><b>미디엄</b><small>쇄골까지</small></span><span class="tpc-num">165,000원</span></li>
+        <li><span class="len-fig"><img src="assets/len-long.webp" width="320" height="480" alt="롱 기장 라인 일러스트" loading="lazy" decoding="async"></span><span class="nm"><b>롱</b><small>쇄골 밑~</small></span><span class="tpc-num">198,000원</span></li>
+      </ul>
+      <h4 class="tpc-sub">필요 시 선택</h4>
+      <ul class="tpc-opt">
+        <li><span class="nm">뿌리펌</span><span class="tpc-num">+99,000원</span></li>
+        <li><span class="nm">모발 클리닉</span><span class="tpc-num">+33,000원</span></li>
+        <li><span class="nm">매직세팅 / 복구펌 (일괄)<small>복구펌 · 잦은 염색으로 인한 손상된 모발 펌</small></span><span class="tpc-num">250,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
