@@ -127,7 +127,7 @@ button{font:inherit}
 .tr-top .lead{margin-top:8px;font-size:.92rem;line-height:1.7;color:#474750}
 
 /* tab bar (sticky) */
-.tabbar{position:sticky;top:var(--header-h);z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);padding:8px 0}
+.tabbar{position:sticky;top:var(--header-h);z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);padding:14px 0 10px}
 .tr-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 18px;max-width:var(--maxw);margin:0 auto}
 .tr-tabs::-webkit-scrollbar{display:none}
 .tr-tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#3a3a48;font-weight:700;font-size:.82rem;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -1108,15 +1108,6 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 </header>
 
 <main id="main">
-<div class="wrap tr-top">
-  <nav class="crumbs" aria-label="현재 위치">
-    <a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">시술 상세</span>
-  </nav>
-  <p class="kicker">TREATMENT GUIDE · ZELE HAIR</p>
-  <h1>시술 상세 · 원리 가이드</h1>
-  <p class="lead">아래 탭에서 궁금한 스타일을 고르면 <strong>부위별 포인트 도해 · 일반 시술과의 비교 · 추천 대상 · 시술 과정 · 손질 팁 · 최신 가격</strong>을 한 장씩 이해하기 쉽게 보실 수 있습니다.</p>
-</div>
-
 <div class="tabbar">
   <div class="tr-tabs" role="tablist" aria-label="시술 선택">
     <button type="button" class="tr-tab" id="tab-drop-cut" role="tab" aria-selected="true" aria-controls="drop-cut"><span class="n">01</span>드롭컷</button>
@@ -1226,7 +1217,7 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 </section>
   <section class="tpc tp-pricebar" aria-label="드롭컷 가격과 예약 안내">
     <div class="tpc-card">
-      <p class="tpc-k">PRICE</p>
+      <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">드롭컷 가격</h3>
       <ul class="tpc-main">
         <li><span class="nm"><b>남성컷 + 다운펌(옆)</b></span><span class="tpc-num">45,000원</span></li>
@@ -1396,7 +1387,7 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   <!-- ⑥ 하단 기존 가격표 + 예약·문의 -->
   <section class="tpc lf-pricebar" aria-label="리프펌 가격과 예약 안내">
     <div class="tpc-card">
-      <p class="tpc-k">PRICE</p>
+      <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">리프펌 가격</h3>
       <ul class="tpc-main">
         <li><span class="nm"><b>리프펌</b></span><span class="tpc-num">88,000원</span></li>
@@ -1553,7 +1544,7 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   <!-- ⑥ 기존 가격표 + 예약·문의 -->
   <section class="tpc ap-pricebar" aria-label="애즈펌 가격과 예약 안내">
     <div class="tpc-card">
-      <p class="tpc-k">PRICE</p>
+      <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">애즈펌 가격</h3>
       <ul class="tpc-main">
         <li><span class="nm"><b>애즈펌</b></span><span class="tpc-num">88,000원</span></li>
@@ -1774,7 +1765,7 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   <!-- ⑥ 기존 가격표 + 예약·문의 -->
   <section class="tpc wp-pricebar" aria-label="윈드펌 가격과 예약 안내">
     <div class="tpc-card">
-      <p class="tpc-k">PRICE</p>
+      <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">윈드펌 가격</h3>
       <ul class="tpc-main">
         <li><span class="nm"><b>윈드펌 숏</b></span><span class="tpc-duo"><span><small>열펌</small><b>132,000원</b></span><span><small>일반펌</small><b>77,000원</b></span></span></li>
@@ -1982,12 +1973,14 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   <!-- ⑦ 가격 안내 · 예약 CTA -->
   <section class="tpc jp-pricebar" aria-label="젤리펌 가격과 예약 안내">
     <div class="tpc-card">
-      <p class="tpc-k">PRICE</p>
+      <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">젤리펌 가격</h3>
       <ul class="tpc-main">
-        <li><span class="nm"><b>젤리펌</b></span><span class="tpc-num">198,000원</span></li>
-        <li><span class="nm"><b>열펌 롱</b></span><span class="tpc-num">198,000원</span></li>
-        <li><span class="nm"><b>여성 디자인컷</b></span><span class="tpc-num">35,000원</span></li>
+        <li><span class="nm"><b>젤리펌 (일괄)</b><small>커트 · 스타일링 포함</small></span><span class="tpc-num">198,000원</span></li>
+      </ul>
+      <h4 class="tpc-sub">필요 시 선택</h4>
+      <ul class="tpc-opt">
+        <li><span class="nm">모발 클리닉</span><span class="tpc-num">+33,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
@@ -2354,7 +2347,7 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 <!-- ⑤ 가격 안내 · 예약 CTA -->
   <section class="tpc bp-pricebar" aria-label="빌드펌 가격과 예약 안내">
     <div class="tpc-card">
-      <p class="tpc-k">PRICE</p>
+      <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">빌드펌 가격</h3>
       <ul class="tpc-main">
         <li><span class="nm"><b>매직셋팅 (일괄)</b><small>매직세팅 + 레이어드 C컬</small></span><span class="tpc-num">250,000원</span></li>
@@ -2449,7 +2442,7 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 </section>
   <section class="tpc tp-pricebar" aria-label="다운펌 가격과 예약 안내">
     <div class="tpc-card">
-      <p class="tpc-k">PRICE</p>
+      <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">다운펌 가격</h3>
       <ul class="tpc-main">
         <li><span class="nm"><b>남성컷 + 다운펌(옆)</b></span><span class="tpc-num">45,000원</span></li>
