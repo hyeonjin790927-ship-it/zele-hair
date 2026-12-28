@@ -325,6 +325,38 @@ button{font:inherit}
 .lp-trust .tp-prevnext a{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff}
 .lp-trust .tp-prevnext small{color:rgba(255,255,255,.65)}
 
+/* ===== 2026-12-29 transparent price card (tpc-*) — 전 시술 탭 가격 카드 통일 ===== */
+.tpc{margin-top:22px;padding:14px 12px;border-radius:22px;background:linear-gradient(180deg,var(--acc-soft,#eef0fc) 0%,var(--acc-wash,#f7f8fe) 70%,#fff 100%);border:1px solid var(--acc-line,#dfe3f6)}
+.lp-trust + .tpc{margin-top:12px}
+.tpc-card{background:#fff;border:1px solid var(--acc-line,#dfe3f6);border-radius:18px;padding:18px 16px 16px;box-shadow:0 8px 20px rgba(20,30,70,.06)}
+.tpc-k{font-size:.76rem;font-weight:800;letter-spacing:.16em;line-height:1.4;color:var(--acc,#4a5cc9)}
+.tpc-h{margin-top:3px;font-weight:800;font-size:1.46rem;letter-spacing:-.035em;line-height:1.28;color:var(--acc-deep,#2c357a)}
+.tpc-main{margin-top:11px;border-top:2.5px solid var(--acc,#4a5cc9);list-style:none}
+.tpc-main li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--acc-line,#dfe3f6)}
+.tpc-main li:last-child{border-bottom:0;padding-bottom:4px}
+.tpc-main .nm{min-width:0}
+.tpc-main .nm b{display:block;font-size:1rem;font-weight:800;letter-spacing:-.025em;line-height:1.42;color:#1b1b2a}
+.tpc-main .nm small{display:block;margin-top:1px;font-size:.74rem;font-weight:500;line-height:1.45;color:var(--muted)}
+.tpc-num{flex:0 0 auto;font-size:1.18rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--acc-deep,#2c357a);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tpc-duo{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.tpc-duo span{display:flex;align-items:baseline;gap:6px}
+.tpc-duo small{font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.tpc-duo b{font-size:.98rem;font-weight:800;letter-spacing:-.02em;color:var(--acc-deep,#2c357a);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tpc-sub{margin-top:16px;font-size:.98rem;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--acc-deep,#2c357a)}
+.tpc-opt{margin-top:8px;display:grid;gap:7px}
+.tpc-opt li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:14px;padding:11px 13px;background:var(--acc-soft,#e8ebfa)}
+.tpc-opt .nm{font-size:.94rem;font-weight:800;letter-spacing:-.025em;line-height:1.4;color:#1b1b2a}
+.tpc-opt .tpc-num{font-size:1.02rem}
+.tpc-safe{margin-top:14px;padding-top:12px;border-top:1px dashed var(--acc-line,#dfe3f6);text-align:center;font-size:.77rem;line-height:1.6;color:#4c4c60}
+.tpc .tp-cta{margin-top:12px}
+.tpc .tp-btn{border-color:var(--acc-line,#dfe3f6);background:#fff;color:var(--acc-deep,#2c357a)}
+.tpc .tp-btn:hover{border-color:var(--acc,#4a5cc9);color:var(--acc,#4a5cc9)}
+.tpc .tp-btn-primary{background:var(--acc-deep,#2c357a);border-color:var(--acc-deep,#2c357a);color:#fff}
+.tpc .tp-btn-primary:hover{background:var(--acc,#4a5cc9);border-color:var(--acc,#4a5cc9);color:#fff}
+.tpc .tp-prevnext{margin-top:10px}
+.tpc .tp-prevnext a{border-color:var(--acc-line,#dfe3f6);background:#fff}
+.tpc .tp-prevnext a:hover{border-color:var(--acc,#4a5cc9);color:var(--acc,#4a5cc9)}
+
 @media (min-width:760px){
   .hz-zooms{gap:10px;padding:10px}
   .hz-circle{width:84px;height:84px}
@@ -1191,27 +1223,30 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   <p class="lp-trust-kicker">WHY ZELE HAIR</p>
   <h3 class="lp-trust-title">젤르헤어, 왜 젤르헤어일까요?</h3>
   <div class="lp-trust-grid"><div class="lp-trust-card"><span class="lp-trust-ico">01</span><b>맨즈·디자인 선두주자</b><p>조현진 원장이 남성 커트·맨즈펌·다운펌·모류교정을 1:1 맞춤으로 상담부터 시술까지 직접 맡습니다.</p></div><div class="lp-trust-card"><span class="lp-trust-ico">02</span><b>경력 20년차 · 해외 5년</b><p>아일랜드 3년·뉴질랜드 1년·호주 1년, 해외 살롱 현장에서 다진 기본기로 모질과 두상을 분석합니다.</p></div><div class="lp-trust-card"><span class="lp-trust-ico">03</span><b>원장·실장 전담 시술</b><p>조현진 원장이 드롭컷 상담부터 커트·모류교정·M자 커버펌·옆다운펌·백다운펌까지 한 분이 끝까지 전담합니다.</p></div><div class="lp-trust-card"><span class="lp-trust-ico">04</span><b>문정동 한 자리 10년</b><p>문정고 후문 같은 자리에서 10년, 이웃과 단골이 머무는 동네 미용실입니다.</p></div></div>
-  <div class="lp-price">
-    <h4>패키지 상품 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
-    <ul class="plist">
-      <li><span class="pname">남성컷 + 다운펌(옆)</span><span class="pprice">45,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆) + 두피보호제</span><span class="pprice">50,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆 + 윗머리)</span><span class="pprice">60,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆) + 모류교정(앞)</span><span class="pprice">60,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆 + 뒷머리)</span><span class="pprice">60,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌</span><span class="pprice">75,000원</span></li>
-    </ul>
-    <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
-  </div>
-  <div class="tp-cta">
-    <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
-    <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
-  </div>
-  <div class="tp-prevnext">
-    <a href="#price-sheet"><small>이전 시술</small>← 가격표</a>
-    <a class="next" href="#leaf-perm"><small>다음 시술</small>리프펌 →</a>
-  </div>
 </section>
+  <section class="tpc tp-pricebar" aria-label="드롭컷 가격과 예약 안내">
+    <div class="tpc-card">
+      <p class="tpc-k">PRICE</p>
+      <h3 class="tpc-h">드롭컷 가격</h3>
+      <ul class="tpc-main">
+        <li><span class="nm"><b>남성컷 + 다운펌(옆)</b></span><span class="tpc-num">45,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆) + 두피보호제</b></span><span class="tpc-num">50,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆 + 윗머리)</b></span><span class="tpc-num">60,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆) + 모류교정(앞)</b></span><span class="tpc-num">60,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆 + 뒷머리)</b></span><span class="tpc-num">60,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌</b></span><span class="tpc-num">75,000원</span></li>
+      </ul>
+      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
+    </div>
+    <div class="tp-cta">
+      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+      <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
+    </div>
+    <div class="tp-prevnext">
+      <a href="#price-sheet"><small>이전 시술</small>← 가격표</a>
+      <a class="next" href="#leaf-perm"><small>다음 시술</small>리프펌 →</a>
+    </div>
+  </section>
 </article>
 
 <!-- 02 LEAF PERM -->
@@ -1359,29 +1394,30 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   </section>
 
   <!-- ⑥ 하단 기존 가격표 + 예약·문의 -->
-<section class="lp-trust lf-pricebar" aria-label="리프펌 가격과 예약 안내">
-  <p class="lp-trust-kicker">PRICE · RESERVATION</p>
-  <h3 class="lp-trust-title">리프펌 가격 · 예약 안내</h3>
-  <div class="lp-price">
-    <h4>최신 가격 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
-    <ul class="plist">
-      <li><span class="pname">리프펌<small>커트·스타일링 포함</small></span><span class="pprice">88,000원</span></li>
-      <li><span class="pname">다운펌(옆)<small>필요 시 선택</small></span><span class="pprice">+15,000원</span></li>
-      <li><span class="pname">백다운펌<small>필요 시 선택</small></span><span class="pprice">+15,000원</span></li>
-      <li><span class="pname">모류교정<small>필요 시 선택</small></span><span class="pprice">+15,000원</span></li>
-    </ul>
-    <p class="tr-fine">리프펌은 커트·스타일링 포함 가격입니다.</p>
-    <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
-  </div>
-  <div class="tp-cta">
-    <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
-    <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
-  </div>
-  <div class="tp-prevnext">
-    <a href="#drop-cut"><small>이전 시술</small>← 드롭컷</a>
-    <a class="next" href="#as-perm"><small>다음 시술</small>애즈펌 →</a>
-  </div>
-</section>
+  <section class="tpc lf-pricebar" aria-label="리프펌 가격과 예약 안내">
+    <div class="tpc-card">
+      <p class="tpc-k">PRICE</p>
+      <h3 class="tpc-h">리프펌 가격</h3>
+      <ul class="tpc-main">
+        <li><span class="nm"><b>리프펌</b></span><span class="tpc-num">88,000원</span></li>
+      </ul>
+      <h4 class="tpc-sub">필요 시 선택</h4>
+      <ul class="tpc-opt">
+        <li><span class="nm">다운펌(옆)</span><span class="tpc-num">+15,000원</span></li>
+        <li><span class="nm">백다운펌</span><span class="tpc-num">+15,000원</span></li>
+        <li><span class="nm">모류교정</span><span class="tpc-num">+15,000원</span></li>
+      </ul>
+      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
+    </div>
+    <div class="tp-cta">
+      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+      <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
+    </div>
+    <div class="tp-prevnext">
+      <a href="#drop-cut"><small>이전 시술</small>← 드롭컷</a>
+      <a class="next" href="#as-perm"><small>다음 시술</small>애즈펌 →</a>
+    </div>
+  </section>
 </article>
 
 <!-- 03 AS PERM -->
@@ -1515,19 +1551,20 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   </section>
 
   <!-- ⑥ 기존 가격표 + 예약·문의 -->
-  <section class="lp-trust ap-pricebar" aria-label="애즈펌 가격과 예약 안내">
-    <p class="lp-trust-kicker">PRICE · RESERVATION</p>
-    <h3 class="lp-trust-title">애즈펌 가격 · 예약 안내</h3>
-    <div class="lp-price">
-      <h4>최신 가격 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
-      <ul class="plist">
-        <li><span class="pname">애즈펌<small>커트·스타일링 포함</small></span><span class="pprice">88,000원</span></li>
-        <li><span class="pname">다운펌(옆)<small>필요 시 선택</small></span><span class="pprice">+15,000원</span></li>
-        <li><span class="pname">백다운펌<small>필요 시 선택</small></span><span class="pprice">+15,000원</span></li>
-        <li><span class="pname">모류교정<small>필요 시 선택</small></span><span class="pprice">+15,000원</span></li>
+  <section class="tpc ap-pricebar" aria-label="애즈펌 가격과 예약 안내">
+    <div class="tpc-card">
+      <p class="tpc-k">PRICE</p>
+      <h3 class="tpc-h">애즈펌 가격</h3>
+      <ul class="tpc-main">
+        <li><span class="nm"><b>애즈펌</b></span><span class="tpc-num">88,000원</span></li>
       </ul>
-      <p class="tr-fine">애즈펌은 커트·스타일링 포함 가격입니다.</p>
-      <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
+      <h4 class="tpc-sub">필요 시 선택</h4>
+      <ul class="tpc-opt">
+        <li><span class="nm">다운펌(옆)</span><span class="tpc-num">+15,000원</span></li>
+        <li><span class="nm">백다운펌</span><span class="tpc-num">+15,000원</span></li>
+        <li><span class="nm">모류교정</span><span class="tpc-num">+15,000원</span></li>
+      </ul>
+      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
     <div class="tp-cta">
       <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
@@ -1735,25 +1772,18 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   </section>
 
   <!-- ⑥ 기존 가격표 + 예약·문의 -->
-  <section class="lp-trust wp-pricebar" aria-label="윈드펌 가격과 예약 안내">
-    <p class="lp-trust-kicker">PRICE · RESERVATION</p>
-    <h3 class="lp-trust-title">윈드펌 가격 · 예약 안내</h3>
-    <div class="lp-price">
-      <h4>최신 가격 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
-      <div class="price-table-wrap"><table class="price-table">
-        <caption class="sr-only">여성 펌 기장별 가격 — 열펌과 일반펌</caption>
-        <thead><tr><th scope="col">기장</th><th scope="col" class="num">열펌</th><th scope="col" class="num">일반펌</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">숏</th><td class="num">132,000원</td><td class="num">77,000원</td></tr>
-          <tr><th scope="row">보브</th><td class="num">132,000원</td><td class="num">99,000원</td></tr>
-          <tr><th scope="row">미디움</th><td class="num">165,000원</td><td class="num">120,000원</td></tr>
-          <tr><th scope="row">롱</th><td class="num">198,000원</td><td class="num">140,000원</td></tr>
-        </tbody></table></div>
-      <ul class="plist">
-        <li><span class="pname">여성 디자인컷<small>레이어드컷 포함</small></span><span class="pprice">35,000원</span></li>
+  <section class="tpc wp-pricebar" aria-label="윈드펌 가격과 예약 안내">
+    <div class="tpc-card">
+      <p class="tpc-k">PRICE</p>
+      <h3 class="tpc-h">윈드펌 가격</h3>
+      <ul class="tpc-main">
+        <li><span class="nm"><b>윈드펌 숏</b></span><span class="tpc-duo"><span><small>열펌</small><b>132,000원</b></span><span><small>일반펌</small><b>77,000원</b></span></span></li>
+        <li><span class="nm"><b>윈드펌 보브</b></span><span class="tpc-duo"><span><small>열펌</small><b>132,000원</b></span><span><small>일반펌</small><b>99,000원</b></span></span></li>
+        <li><span class="nm"><b>윈드펌 미디움</b></span><span class="tpc-duo"><span><small>열펌</small><b>165,000원</b></span><span><small>일반펌</small><b>120,000원</b></span></span></li>
+        <li><span class="nm"><b>윈드펌 롱</b></span><span class="tpc-duo"><span><small>열펌</small><b>198,000원</b></span><span><small>일반펌</small><b>140,000원</b></span></span></li>
+        <li><span class="nm"><b>여성 디자인컷</b></span><span class="tpc-num">35,000원</span></li>
       </ul>
-      <p class="tr-fine">윈드펌은 디지털 열펌으로 진행하며 미디움 기장 기준입니다. 커트·스타일링 포함 가격입니다.</p>
-      <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
+      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
     <div class="tp-cta">
       <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
@@ -1950,18 +1980,16 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   </section>
 
   <!-- ⑦ 가격 안내 · 예약 CTA -->
-  <section class="jp-pricebar lp-trust" aria-label="젤리펌 가격과 예약 안내">
-    <p class="lp-trust-kicker">PRICE · RESERVATION</p>
-    <h3 class="lp-trust-title">젤리펌 가격 · 예약 안내</h3>
-    <div class="lp-price">
-      <h4>최신 가격 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
-      <ul class="plist">
-        <li><span class="pname">젤리펌<small>커트 포함 · 기장 추가 없음 (2026-10-02 가격표)</small></span><span class="pprice">198,000원</span></li>
-        <li><span class="pname">열펌 롱<small>커트·스타일링 포함</small></span><span class="pprice">198,000원</span></li>
-        <li><span class="pname">여성 디자인컷<small>레이어드컷 포함</small></span><span class="pprice">35,000원</span></li>
+  <section class="tpc jp-pricebar" aria-label="젤리펌 가격과 예약 안내">
+    <div class="tpc-card">
+      <p class="tpc-k">PRICE</p>
+      <h3 class="tpc-h">젤리펌 가격</h3>
+      <ul class="tpc-main">
+        <li><span class="nm"><b>젤리펌</b></span><span class="tpc-num">198,000원</span></li>
+        <li><span class="nm"><b>열펌 롱</b></span><span class="tpc-num">198,000원</span></li>
+        <li><span class="nm"><b>여성 디자인컷</b></span><span class="tpc-num">35,000원</span></li>
       </ul>
-      <p class="tr-fine">젤리펌은 숏 132,000 · 보브 132,000 · 미디움 165,000 · 롱 198,000원(열펌 기장별) 기준입니다.</p>
-      <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
+      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
     <div class="tp-cta">
       <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
@@ -2324,18 +2352,19 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   </section>
 
 <!-- ⑤ 가격 안내 · 예약 CTA -->
-  <section class="bp-pricebar lp-trust" aria-label="빌드펌 가격과 예약 안내">
-    <p class="lp-trust-kicker">PRICE · RESERVATION</p>
-    <h3 class="lp-trust-title">빌드펌 가격 · 예약 안내</h3>
-    <div class="lp-price">
-      <h4>최신 가격 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
-      <ul class="plist">
-        <li><span class="pname">매직셋팅 (일괄)<small>매직세팅 + 레이어드 C컬 · 커트 · 스타일링 포함</small></span><span class="pprice">250,000원</span></li>
-        <li><span class="pname">뿌리펌<small>필요 시 선택 · 정수리 볼륨</small></span><span class="pprice">+99,000원</span></li>
-        <li><span class="pname">모발 클리닉<small>필요 시 선택</small></span><span class="pprice">+33,000원</span></li>
+  <section class="tpc bp-pricebar" aria-label="빌드펌 가격과 예약 안내">
+    <div class="tpc-card">
+      <p class="tpc-k">PRICE</p>
+      <h3 class="tpc-h">빌드펌 가격</h3>
+      <ul class="tpc-main">
+        <li><span class="nm"><b>매직셋팅 (일괄)</b><small>매직세팅 + 레이어드 C컬</small></span><span class="tpc-num">250,000원</span></li>
       </ul>
-      <p class="tr-fine">빌드펌은 매직세팅 + 레이어드 C컬 일괄로 진행하며, 커트·스타일링 포함 가격입니다. 뿌리펌은 기본 포함이 아니며 필요 시 별도로 추가합니다.</p>
-      <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
+      <h4 class="tpc-sub">필요 시 선택</h4>
+      <ul class="tpc-opt">
+        <li><span class="nm">뿌리펌</span><span class="tpc-num">+99,000원</span></li>
+        <li><span class="nm">모발 클리닉</span><span class="tpc-num">+33,000원</span></li>
+      </ul>
+      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
     <div class="tp-cta">
       <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
@@ -2417,27 +2446,30 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   <p class="lp-trust-kicker">WHY ZELE HAIR</p>
   <h3 class="lp-trust-title">젤르헤어, 왜 젤르헤어일까요?</h3>
   <div class="lp-trust-grid"><div class="lp-trust-card"><span class="lp-trust-ico">01</span><b>남성 다운펌·맨즈펌 전담</b><p>조현진 원장이 상담·모류 진단부터 다운펌·커트·마무리까지 1:1로 맡습니다.</p></div><div class="lp-trust-card"><span class="lp-trust-ico">02</span><b>경력 20년차 · 해외 5년</b><p>아일랜드 3년·뉴질랜드 1년·호주 1년, 해외 살롱 현장에서 다진 기본기로 모질과 두상을 분석합니다.</p></div><div class="lp-trust-card"><span class="lp-trust-ico">03</span><b>무작정 누르지 않습니다</b><p>모발 방향·굵기·커트 라인을 먼저 보고 압착 강도와 방향을 정해 자라도 자연스럽습니다.</p></div><div class="lp-trust-card"><span class="lp-trust-ico">04</span><b>문정동 한 자리 10년</b><p>문정고 후문 같은 자리에서 10년, 이웃과 단골이 머무는 동네 미용실입니다.</p></div></div>
-  <div class="lp-price">
-    <h4>패키지 상품 <small>네이버 플레이스 가격표 기준 (2026년 12월)</small></h4>
-    <ul class="plist">
-      <li><span class="pname">남성컷 + 다운펌(옆)</span><span class="pprice">45,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆) + 두피보호제</span><span class="pprice">50,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆 + 윗머리)</span><span class="pprice">60,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆) + 모류교정(앞)</span><span class="pprice">60,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆 + 뒷머리)</span><span class="pprice">60,000원</span></li>
-      <li><span class="pname">남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌</span><span class="pprice">75,000원</span></li>
-    </ul>
-    <p class="tr-fine">모발 상태·기장·시술 조합에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
-  </div>
-  <div class="tp-cta">
-    <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
-    <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
-  </div>
-  <div class="tp-prevnext">
-    <a href="#build-perm"><small>이전 시술</small>← 빌드펌</a>
-    <a class="next" href="bangs-correction.html"><small>다음 시술</small>앞머리 모류교정 →</a>
-  </div>
 </section>
+  <section class="tpc tp-pricebar" aria-label="다운펌 가격과 예약 안내">
+    <div class="tpc-card">
+      <p class="tpc-k">PRICE</p>
+      <h3 class="tpc-h">다운펌 가격</h3>
+      <ul class="tpc-main">
+        <li><span class="nm"><b>남성컷 + 다운펌(옆)</b></span><span class="tpc-num">45,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆) + 두피보호제</b></span><span class="tpc-num">50,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆 + 윗머리)</b></span><span class="tpc-num">60,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆) + 모류교정(앞)</b></span><span class="tpc-num">60,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆 + 뒷머리)</b></span><span class="tpc-num">60,000원</span></li>
+        <li><span class="nm"><b>남성컷 + 다운펌(옆) + 모류교정(앞) + 앞머리펌</b></span><span class="tpc-num">75,000원</span></li>
+      </ul>
+      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
+    </div>
+    <div class="tp-cta">
+      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+      <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
+    </div>
+    <div class="tp-prevnext">
+      <a href="#build-perm"><small>이전 시술</small>← 빌드펌</a>
+      <a class="next" href="bangs-correction.html"><small>다음 시술</small>앞머리 모류교정 →</a>
+    </div>
+  </section>
 </article>
 
 <!-- 02 LAYERED CUT -->
