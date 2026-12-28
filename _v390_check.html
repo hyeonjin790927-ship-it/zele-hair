@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>390 check harness (temp)</title>
+<style>html,body{margin:0;background:#1b1b22;font:12px/1.45 monospace;color:#fff}
+#bar{position:fixed;left:8px;top:8px;width:230px;padding:8px;z-index:9;word-break:break-word;background:rgba(0,0,0,.55)}
+iframe{width:390px;height:844px;border:0;background:#fff;display:block;margin:0 auto}
+</style></head>
+<body>
+<div id="bar">loading…</div>
+<iframe id="f" scrolling="no"></iframe>
+<script>
+var p = new URLSearchParams(location.search);
+var f = document.getElementById('f'), bar = document.getElementById('bar');
+var target = p.get('u') || 'index.html';
+if (p.get('h')) f.style.height = parseInt(p.get('h'), 10) + 'px';
+var sel = p.get('sel'), off = parseInt(p.get('off') || '0', 10), tab = p.get('tab');
+function report(){
+  try{
+    var d = f.contentDocument, w = f.contentWindow, de = d.documentElement;
+    bar.textContent = target + ' | innerW ' + w.innerWidth + ' | clientW ' + de.clientWidth + ' | scrollW ' + de.scrollWidth + ' | docH ' + de.scrollHeight + ' | y ' + Math.round(w.scrollY);
+  }catch(e){ bar.textContent = 'err ' + e; }
+}
+function jump(){
+  try{
+    var w = f.contentWindow, d = f.contentDocument;
+    if (tab) { var t = d.getElementById(tab); if (t) t.click(); }
+    if (sel) {
+      var els = [].slice.call(d.querySelectorAll(sel));
+      var el = els[parseInt(p.get('n') || '0', 10)];
+      if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.pageYOffset - off);
+    } else if (p.get('y')) {
+      w.scrollTo(0, parseInt(p.get('y'), 10));
+    } else if (!tab) {
+      w.scrollTo(0, 0);
+    }
+  }catch(e){}
+  report();
+}
+f.addEventListener('load', function(){ jump(); setTimeout(jump, 300); setTimeout(jump, 900); setTimeout(jump, 1800); setTimeout(jump, 3000); });
+f.src = target + '?v=' + Date.now();
+setInterval(report, 500);
+</script>
+</body></html>
