@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,352 +40,272 @@
 </script>
 <style>
 :root{
-  --ivory:#FAF7F2; --card:#FFFFFF; --esp:#241F1C; --esp2:#3D342E; --muted:#7E7267;
-  --gold:#A98B62; --gold-d:#8A6E4B; --line:#E7DFD2; --soft:#F4EDE2;
-  --serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif;
-  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
-  --top-h:48px;
-  --bar-h:72px;
+  --ivory:#FAF7F2; --card:#FFFFFF; --esp:#26201C; --esp2:#4A4038; --muted:#8C8075;
+  --gold:#A98B62; --gold-d:#8A6C44; --gold-soft:#F6EEE1; --line:#EDE5D8; --line-soft:#F4EEE5;
 }
-*,*::before,*::after{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(110% 340px at 88% -60px,rgba(169,139,98,.16),transparent 70%),var(--ivory);color:var(--esp);font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px))}
+body{
+  background:var(--ivory);color:var(--esp);
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;font-weight:500;
+  letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,p,ul,li,figure{margin:0;padding:0}
-ul{list-style:none}
-button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold-d);outline-offset:2px;border-radius:8px}
+main{width:100%;max-width:680px;margin:0 auto;padding:0 18px 30px}
+section[id]{scroll-margin-top:14px}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:30;height:var(--top-h);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top-home{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--esp2)}
-.top-brand{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--esp)}
-.top-brand i{font-style:normal;color:var(--gold-d);margin-left:6px;letter-spacing:.18em}
+/* ── Back ── */
+.back{display:inline-flex;align-items:center;gap:4px;height:38px;margin-top:8px;padding:0 2px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0}
 
-.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 16px}
+/* ── Hero ── */
+.hero{padding:2px 6px 20px;text-align:center}
+.hero .brand{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;letter-spacing:.32em;color:var(--gold-d)}
+.hero h1{margin-top:8px;font-family:'Noto Serif KR',serif;font-weight:700;font-size:27px;letter-spacing:-0.02em;line-height:1.2}
+.hero .sub{margin-top:9px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.hero .rule{width:34px;height:1px;background:var(--gold);margin:18px auto 0;opacity:.7}
 
-/* hero */
-.hero{padding:24px 2px 16px}
-.hero .kick{font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.22em;color:var(--gold-d)}
-.hero h1{margin-top:6px;font-family:'Noto Serif KR',var(--serif);font-weight:700;font-size:clamp(1.85rem,8vw,2.5rem);letter-spacing:-.03em;line-height:1.24;color:var(--esp)}
-.hero .sub{margin-top:8px;font-size:13px;color:var(--muted)}
-.hero .rule{width:34px;height:1.5px;background:var(--gold);margin-top:14px}
+/* ── Anchor jump ── */
+.jump{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:-2px 0 0}
+.jump a{padding:8px 10px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;line-height:1}
+.jump i{font-style:normal;font-size:10px;line-height:1;color:#CFC3B2}
 
-/* length guide (once) */
-.guide{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px 14px 12px;box-shadow:0 14px 34px rgba(60,45,25,.06)}
-.guide-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 4px 10px}
-.guide-h h2{font-family:'Noto Serif KR',var(--serif);font-weight:700;font-size:16.5px;letter-spacing:-.02em;color:var(--esp)}
-.guide-h span{font-size:11.5px;color:var(--muted);white-space:nowrap}
-.guide figure{border-radius:16px;overflow:hidden;background:var(--soft)}
-.guide img{width:100%;height:auto}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:8px;padding:0 2px 2px}
-.legend li{display:flex;align-items:baseline;gap:7px;padding:7px 2px;border-top:1px solid var(--line)}
-.legend b{flex:0 0 auto;font-family:var(--serif);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--gold-d);min-width:58px;white-space:nowrap}
-.legend span{font-size:12px;font-weight:700;color:var(--esp2);white-space:nowrap}
+/* ── Card ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px 18px;margin-top:14px;box-shadow:0 1px 0 rgba(38,32,28,.02)}
+.card + .card{margin-top:12px}
 
-/* tabs — sticky */
-.tabs-wrap{position:sticky;top:var(--top-h);z-index:20;margin:14px -16px 0;padding:9px 14px;background:rgba(250,247,242,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:.92fr .8fr .8fr .94fr 1.34fr;gap:5px}
-.tab{height:38px;padding:0 2px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--esp2);font-size:clamp(11px,3.33vw,13px);font-weight:700;letter-spacing:-.03em;line-height:1;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
-.tab[aria-selected="true"]{background:var(--esp);border-color:var(--esp);color:#FAF7F2}
-.tab:hover{border-color:var(--gold)}
+.sec-head{display:flex;align-items:baseline;gap:9px;padding:0 2px 14px}
+.sec-head .num{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--gold)}
+.sec-head h2{font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+.sec-head .note{margin-left:auto;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0;white-space:nowrap}
 
-/* panels — TRANSPARENT PRICE card */
-.panel{margin-top:14px;scroll-margin-top:calc(var(--top-h) + 66px)}
-.panel[hidden]{display:none}
-.pz-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px 18px;box-shadow:0 14px 32px rgba(60,45,25,.07)}
-.pz-k{font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-d);text-transform:uppercase}
-.pz-card h2{margin-top:4px;font-family:var(--sans);font-weight:900;font-size:22.5px;letter-spacing:-.035em;line-height:1.3;color:var(--esp)}
-.pz-sub{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.5}
-.pz-g{margin-top:24px;font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--esp)}
-.pz-g small{margin-left:6px;font-size:11.5px;font-weight:600;color:var(--gold-d);letter-spacing:0}
-.pz-main{margin-top:12px;border-top:2px solid var(--esp)}
-.pz-main li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.pz-main li:last-child{border-bottom:0;padding-bottom:6px}
-.pz-main .nm{min-width:0}
-.pz-main .nm b{display:block;font-size:16px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:var(--esp)}
-.pz-main .nm small{display:block;margin-top:2px;font-size:12px;color:var(--muted);line-height:1.45}
-.pz-price{flex:0 0 auto;font-size:21px;font-weight:900;letter-spacing:-.025em;color:var(--esp);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pz-duo{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
-.pz-duo span{display:flex;align-items:baseline;gap:6px}
-.pz-duo small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
-.pz-duo b{font-size:17px;font-weight:900;letter-spacing:-.02em;color:var(--esp);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pz-opt{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.6}
-.pz-opt b{font-weight:800;color:var(--gold-d);margin-right:4px}
+/* ── Table ── */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:0}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 
-/* cut tab — 3-column price table */
-.pz-cut{width:100%;margin-top:18px;border-collapse:collapse;border-top:2px solid var(--esp);table-layout:fixed}
-.pz-cut col.c-w{width:23%}
-.pz-cut th,.pz-cut td{padding:11px 0;text-align:left;vertical-align:middle;border-bottom:0}
-.pz-cut thead th{padding:9px 0 10px;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--muted);line-height:1.3;border-bottom:1px solid var(--line)}
-.pz-cut thead th:first-child{font-size:12px;font-weight:800;letter-spacing:0;color:var(--esp2)}
-.pz-cut thead th+th,.pz-cut td{text-align:right}
-.pz-cut tbody th{padding-right:8px;font-size:14.5px;font-weight:700;letter-spacing:-.025em;line-height:1.35;color:var(--esp)}
-.pz-cut td{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--esp);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pz-cut tbody tr+tr th,.pz-cut tbody tr+tr td{border-top:1px solid #F4EDE2}
-.pz-cut tbody+tbody tr:first-child th,.pz-cut tbody+tbody tr:first-child td{border-top:1px dashed #D8CCB8}
-.pz-cut tr.dif th{font-weight:800}
-.pz-cut tr.dif td{color:var(--gold-d);font-weight:900}
-.pz-cut-note{margin-top:10px;font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
-.pz-cut-note b{font-weight:800;color:var(--esp2);font-variant-numeric:tabular-nums}
+/* Cut */
+.tbl-cut th{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding-left:9px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.tbl-cut th.name{text-align:left}
+.tbl-cut th:not(.name),.tbl-cut td:not(:first-child){width:78px}
+.tbl-cut th.num{padding-right:12px;padding-left:0}
+.tbl-cut td{font-size:14.5px;font-weight:500;padding:11px 0;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.tbl-cut td:first-child{text-align:left;letter-spacing:-0.02em;padding-left:9px}
+.tbl-cut td.num{font-weight:600;font-size:15px;letter-spacing:-0.01em;padding-right:12px}
+.tbl-cut tbody tr:last-child td{border-bottom:0}
+.tbl-cut tr.gap td{padding-top:15px}
+.tbl-cut tr.diff td{background:var(--gold-soft);border-bottom-color:transparent}
+.tbl-cut tr.diff td:first-child{border-radius:9px 0 0 9px}
+.tbl-cut tr.diff td.num{color:var(--gold-d);font-weight:700}
+.tbl-cut tr.diff td:last-child{border-radius:0 9px 9px 0}
 
-/* note */
-.note{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
-.note p{font-size:12.5px;color:var(--esp2);line-height:1.65}
-.note p b{font-weight:800;color:var(--esp)}
-.note .date{margin-top:5px;font-size:11.5px;color:var(--muted)}
+/* Perm / length table */
+.tbl-perm th{font-size:11.5px;font-weight:600;color:var(--muted);padding-bottom:9px;border-bottom:1px solid var(--line)}
+.tbl-perm th:not(.name),.tbl-perm td.num{width:78px}
+.tbl-perm th:last-child,.tbl-perm td:last-child{width:80px}
+.tbl-perm th.name{text-align:left;padding-left:4px}
+.tbl-perm td{padding:8px 0;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.tbl-perm tbody tr:last-child td{border-bottom:0}
+.tbl-perm td.num{font-weight:600;font-size:14.5px;letter-spacing:-0.01em}
+.tbl-len th:last-child,.tbl-len td:last-child{width:86px}
+.len-cell{display:flex;align-items:center;gap:9px}
+.len-cell img{width:46px;height:69px;object-fit:contain;flex:0 0 auto}
+.len-cell .txt b{display:block;font-size:15px;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
+.len-cell .txt span{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
 
-/* footer */
-.foot{padding:24px 16px 22px;text-align:center}
-.foot .fb{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--esp)}
-.foot p{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.7}
+/* List */
+.list{display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.list .it{display:contents}
+.list .nm{font-size:14.5px;font-weight:500;padding:10.5px 0;border-bottom:1px solid var(--line-soft);letter-spacing:-0.02em}
+.list .nm small{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.45}
+.list .pv{font-size:15px;font-weight:600;text-align:right;padding:10.5px 0;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.list .it:last-child .nm,.list .it:last-child .pv{border-bottom:0}
+.list.split4 .it:nth-child(4) .nm,.list.split4 .it:nth-child(4) .pv{border-bottom-color:var(--line)}
 
-/* fixed book bar */
-.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(250,247,242,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.bookbar-in{max-width:652px;margin:0 auto;display:flex;gap:8px}
-.btn-home{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--gold);background:var(--card);color:var(--esp);font-size:13.5px;font-weight:700;white-space:nowrap}
-.btn-book{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:52px;padding:0 14px;border-radius:14px;background:var(--esp);color:#FAF7F2;font-size:15.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.btn-book span{color:#E3C894;font-weight:700}
-.btn-home:active,.btn-book:active{transform:translateY(1px)}
+/* Subhead + plain length table */
+.subhead{display:flex;align-items:baseline;gap:7px;margin-top:16px;padding:15px 2px 8px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;letter-spacing:-0.02em;color:var(--esp2)}
+.subhead span{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.tbl-plain td{padding:10.5px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px;font-weight:500;letter-spacing:-0.02em;vertical-align:middle}
+.tbl-plain td:first-child{padding-left:2px}
+.tbl-plain td span{margin-left:6px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.tbl-plain td.num{width:84px;font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.tbl-plain tbody tr:last-child td{border-bottom:0}
 
-@media (max-width:359px){
-  .legend{grid-template-columns:1fr}
-  .legend span{white-space:normal}
-}
-@media (min-width:760px){
-  .guide{padding:18px 18px 14px}
-  .pz-card{padding:26px 26px 22px}
-  .legend{grid-template-columns:repeat(4,1fr)}
-}
+/* Option box */
+.opt{margin-top:14px;background:var(--ivory);border-radius:14px;padding:12px 12px 13px}
+.opt .lab{font-size:11px;font-weight:700;color:var(--gold-d);letter-spacing:.02em;margin-bottom:9px;padding-left:2px}
+.opt .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.opt .cell{text-align:center}
+.opt .cell span{display:block;font-size:11.5px;color:var(--esp2);letter-spacing:-0.02em;white-space:nowrap}
+.opt .cell b{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--esp);letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+
+/* Foot */
+.foot{margin-top:24px;text-align:center}
+.foot .fine{margin:0 4px;font-size:11px;color:var(--muted);letter-spacing:0;line-height:1.65}
+.foot .fb{margin-top:20px;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;letter-spacing:.3em;color:var(--gold-d)}
+.foot .fl{margin-top:7px;font-size:11px;color:var(--muted);letter-spacing:0;line-height:1.6}
+.book{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:16px;border-radius:14px;background:var(--esp);color:#FAF7F2;font-size:15px;font-weight:700;letter-spacing:-0.01em;box-shadow:0 6px 16px rgba(38,32,28,.12)}
+.book span{color:#E3C894;font-weight:600}
+.book:active,.back:active{transform:translateY(1px)}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<main>
+  <a class="back" href="index.html">← 홈으로</a>
 
-<header class="top">
-  <a class="top-home" href="index.html" aria-label="젤르헤어 홈으로">← 젤르헤어 홈</a>
-  <span class="top-brand">ZELE HAIR<i>PRICE</i></span>
-</header>
-
-<main class="wrap">
-
-  <section class="hero" aria-labelledby="price-title">
-    <p class="kick">ZELE HAIR · PRICE LIST</p>
-    <h1 id="price-title">전체 가격표</h1>
+  <header class="hero">
+    <div class="brand">ZELE HAIR</div>
+    <h1>전체 가격표</h1>
     <p class="sub">조현진 원장 · 현 실장 · 2026년 12월 기준</p>
     <div class="rule" aria-hidden="true"></div>
+  </header>
+
+  <nav class="jump" aria-label="가격표 섹션 바로가기">
+    <a href="#sec-cut">커트</a><i aria-hidden="true">·</i>
+    <a href="#sec-perm">펌</a><i aria-hidden="true">·</i>
+    <a href="#sec-color">염색</a><i aria-hidden="true">·</i>
+    <a href="#sec-clinic">클리닉</a><i aria-hidden="true">·</i>
+    <a href="#sec-mens">패키지</a>
+  </nav>
+
+  <!-- 01 커트 -->
+  <section class="card" id="sec-cut" aria-labelledby="h-cut">
+    <div class="sec-head"><span class="num">01</span><h2 id="h-cut">커트</h2></div>
+    <table class="tbl-cut" aria-label="커트 가격 — 시술별 원장 · 현 실장">
+      <colgroup><col><col style="width:78px"><col style="width:78px"></colgroup>
+      <thead><tr><th class="name" scope="col">시술</th><th class="num" scope="col">원장</th><th class="num" scope="col">현 실장</th></tr></thead>
+      <tbody>
+        <tr class="diff"><td>여성 컷</td><td class="num">30,000</td><td class="num">28,000</td></tr>
+        <tr><td>여성 디자인컷</td><td class="num">35,000</td><td class="num">35,000</td></tr>
+        <tr class="gap diff"><td>남성 컷</td><td class="num">25,000</td><td class="num">23,000</td></tr>
+        <tr><td>남성 디자인컷</td><td class="num">30,000</td><td class="num">30,000</td></tr>
+        <tr class="gap diff"><td>학생 컷 · 남</td><td class="num">22,000</td><td class="num">20,000</td></tr>
+        <tr><td>학생 컷 · 여</td><td class="num">25,000</td><td class="num">25,000</td></tr>
+        <tr><td>학생 디자인컷 · 남</td><td class="num">25,000</td><td class="num">25,000</td></tr>
+        <tr><td>학생 디자인컷 · 여</td><td class="num">35,000</td><td class="num">35,000</td></tr>
+        <tr class="gap"><td>앞머리컷</td><td class="num">7,000</td><td class="num">7,000</td></tr>
+      </tbody>
+    </table>
   </section>
 
-  <section class="guide" aria-labelledby="guide-title">
-    <div class="guide-h">
-      <h2 id="guide-title">모발 기장 기준</h2>
-      <span>기장에 따라 가격이 달라집니다</span>
-    </div>
-    <figure>
-      <img src="assets/price-length-guide.webp" width="900" height="1132" alt="모발 기장 기준 — 숏·보브 턱선까지, 미디엄 쇄골까지, 롱 쇄골 밑~" fetchpriority="high" decoding="async">
-    </figure>
-    <ul class="legend" aria-label="기장 기준">
-      <li><b>SHORT</b><span>숏 · 턱선까지</span></li>
-      <li><b>BOB</b><span>보브 · 턱선까지</span></li>
-      <li><b>MEDIUM</b><span>미디엄 · 쇄골까지</span></li>
-      <li><b>LONG</b><span>롱 · 쇄골 밑~</span></li>
-    </ul>
+  <!-- 02 펌 -->
+  <section class="card" id="sec-perm" aria-labelledby="h-perm">
+    <div class="sec-head"><span class="num">02</span><h2 id="h-perm">펌</h2><span class="note">원장 · 현 실장 동일</span></div>
+    <table class="tbl-perm" aria-label="펌 가격 — 기장별 일반펌 · 열펌">
+      <colgroup><col><col style="width:78px"><col style="width:80px"></colgroup>
+      <thead><tr><th class="name" scope="col">기장</th><th class="num" scope="col">일반펌</th><th class="num" scope="col">열펌</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-short.webp" width="46" height="69" alt="" decoding="async"><div class="txt"><b>숏</b><span>턱선까지</span></div></div></td>
+          <td class="num">77,000</td><td class="num">132,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-bob.webp" width="46" height="69" alt="" decoding="async"><div class="txt"><b>보브</b><span>턱선까지</span></div></div></td>
+          <td class="num">99,000</td><td class="num">132,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-medium.webp" width="46" height="69" alt="" decoding="async"><div class="txt"><b>미디엄</b><span>쇄골까지</span></div></div></td>
+          <td class="num">120,000</td><td class="num">165,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-long.webp" width="46" height="69" alt="" decoding="async"><div class="txt"><b>롱</b><span>쇄골 밑~</span></div></div></td>
+          <td class="num">140,000</td><td class="num">198,000</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
-  <div class="tabs-wrap">
-    <div class="tabs" role="tablist" aria-label="가격표 카테고리">
-      <button type="button" class="tab" role="tab" id="tab-cut" aria-selected="true" aria-controls="panel-cut">커트</button>
-      <button type="button" class="tab" role="tab" id="tab-perm" aria-selected="false" aria-controls="panel-perm" tabindex="-1">펌</button>
-      <button type="button" class="tab" role="tab" id="tab-color" aria-selected="false" aria-controls="panel-color" tabindex="-1">염색</button>
-      <button type="button" class="tab" role="tab" id="tab-clinic" aria-selected="false" aria-controls="panel-clinic" tabindex="-1">클리닉</button>
-      <button type="button" class="tab" role="tab" id="tab-mens" aria-selected="false" aria-controls="panel-mens" tabindex="-1">남성 패키지</button>
+  <!-- 03 스페셜 · 일괄 펌 -->
+  <section class="card" id="sec-special" aria-labelledby="h-special">
+    <div class="sec-head"><span class="num">03</span><h2 id="h-special">스페셜 · 일괄 펌</h2></div>
+    <div class="list split4">
+      <div class="it"><div class="nm">아이롱펌</div><div class="pv">165,000</div></div>
+      <div class="it"><div class="nm">젤리펌</div><div class="pv">198,000</div></div>
+      <div class="it"><div class="nm">매직세팅 · 복구펌</div><div class="pv">250,000</div></div>
+      <div class="it"><div class="nm">뿌리펌</div><div class="pv">99,000</div></div>
+      <div class="it"><div class="nm">댄디펌</div><div class="pv">77,000</div></div>
+      <div class="it"><div class="nm">리프펌</div><div class="pv">88,000</div></div>
+      <div class="it"><div class="nm">애즈펌</div><div class="pv">88,000</div></div>
+      <div class="it"><div class="nm">스핀스왈로펌</div><div class="pv">99,000</div></div>
     </div>
-  </div>
-
-  <!-- 01 CUT -->
-  <section class="panel" id="panel-cut" role="tabpanel" aria-labelledby="tab-cut">
-    <div class="pz-card">
-      <p class="pz-k">TRANSPARENT PRICE</p>
-      <h2>커트 가격</h2>
-      <p class="pz-sub">직급별 차등 적용</p>
-      <table class="pz-cut" aria-label="커트 가격표 — 시술별 조현진 원장 · 현 실장 가격">
-        <colgroup><col><col class="c-w"><col class="c-w"></colgroup>
-        <thead>
-          <tr><th scope="col">시술</th><th scope="col">원장</th><th scope="col">현 실장</th></tr>
-        </thead>
-        <tbody>
-          <tr class="dif"><th scope="row">여성 컷</th><td>30,000</td><td>28,000</td></tr>
-          <tr><th scope="row">여성 디자인컷</th><td>35,000</td><td>35,000</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="dif"><th scope="row">남성 컷</th><td>25,000</td><td>23,000</td></tr>
-          <tr><th scope="row">남성 디자인컷</th><td>30,000</td><td>30,000</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="dif"><th scope="row">학생 컷 (남)</th><td>22,000</td><td>20,000</td></tr>
-          <tr><th scope="row">학생 컷 (여)</th><td>25,000</td><td>25,000</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="dif"><th scope="row">학생 디자인컷 (남)</th><td>25,000</td><td>25,000</td></tr>
-          <tr><th scope="row">학생 디자인컷 (여)</th><td>35,000</td><td>35,000</td></tr>
-        </tbody>
-      </table>
-      <p class="pz-cut-note">단위: 원 · 앞머리컷 <b>7,000원</b></p>
-    </div>
-  </section>
-
-  <!-- 02 PERM -->
-  <section class="panel" id="panel-perm" role="tabpanel" aria-labelledby="tab-perm" hidden>
-    <div class="pz-card">
-      <p class="pz-k">TRANSPARENT PRICE</p>
-      <h2>펌 가격</h2>
-      <p class="pz-sub">조현진 원장 · 현 실장 동일 가격입니다.</p>
-
-      <h3 class="pz-g">기장별 일반펌 · 열펌</h3>
-      <ul class="pz-main">
-        <li>
-          <span class="nm"><b>숏</b><small>턱선까지</small></span>
-          <span class="pz-duo"><span><small>일반펌</small><b>77,000원</b></span><span><small>열펌</small><b>132,000원</b></span></span>
-        </li>
-        <li>
-          <span class="nm"><b>보브</b><small>턱선까지</small></span>
-          <span class="pz-duo"><span><small>일반펌</small><b>99,000원</b></span><span><small>열펌</small><b>132,000원</b></span></span>
-        </li>
-        <li>
-          <span class="nm"><b>미디엄</b><small>쇄골까지</small></span>
-          <span class="pz-duo"><span><small>일반펌</small><b>120,000원</b></span><span><small>열펌</small><b>165,000원</b></span></span>
-        </li>
-        <li>
-          <span class="nm"><b>롱</b><small>쇄골 밑~</small></span>
-          <span class="pz-duo"><span><small>일반펌</small><b>140,000원</b></span><span><small>열펌</small><b>198,000원</b></span></span>
-        </li>
-      </ul>
-
-      <h3 class="pz-g">스페셜 · 일괄 펌</h3>
-      <ul class="pz-main">
-        <li><span class="nm"><b>아이롱펌</b><small>일괄</small></span><span class="pz-price">165,000원</span></li>
-        <li><span class="nm"><b>젤리펌</b><small>일괄</small></span><span class="pz-price">198,000원</span></li>
-        <li><span class="nm"><b>매직세팅 / 복구펌</b><small>일괄 · 복구펌 · 잦은 염색으로 인한 손상된 모발 펌</small></span><span class="pz-price">250,000원</span></li>
-        <li><span class="nm"><b>뿌리펌</b></span><span class="pz-price">99,000원</span></li>
-      </ul>
-
-      <h3 class="pz-g">남성 펌</h3>
-      <ul class="pz-main">
-        <li><span class="nm"><b>댄디펌</b></span><span class="pz-price">77,000원</span></li>
-        <li><span class="nm"><b>리프펌</b></span><span class="pz-price">88,000원</span></li>
-        <li><span class="nm"><b>애즈펌</b></span><span class="pz-price">88,000원</span></li>
-        <li><span class="nm"><b>스핀스왈로펌</b></span><span class="pz-price">99,000원</span></li>
-      </ul>
-      <p class="pz-opt"><b>필요 시 추가 옵션</b> 다운펌(옆) +15,000원 · 다운펌(뒤) +15,000원 · 앞머리 모류교정 +15,000원</p>
+    <div class="opt">
+      <div class="lab">추가 옵션</div>
+      <div class="row">
+        <div class="cell"><span>다운펌(옆)</span><b>+15,000</b></div>
+        <div class="cell"><span>다운펌(뒤)</span><b>+15,000</b></div>
+        <div class="cell"><span>모류교정</span><b>+15,000</b></div>
+      </div>
     </div>
   </section>
 
-  <!-- 03 COLOR -->
-  <section class="panel" id="panel-color" role="tabpanel" aria-labelledby="tab-color" hidden>
-    <div class="pz-card">
-      <p class="pz-k">TRANSPARENT PRICE</p>
-      <h2>염색 가격</h2>
-      <p class="pz-sub">조현진 원장 · 현 실장 동일 가격입니다.</p>
+  <!-- 04 염색 -->
+  <section class="card" id="sec-color" aria-labelledby="h-color">
+    <div class="sec-head"><span class="num">04</span><h2 id="h-color">염색</h2><span class="note">원장 · 현 실장 동일</span></div>
+    <table class="tbl-perm tbl-len" aria-label="염색 가격 — 기장별 전체염색">
+      <colgroup><col><col style="width:86px"></colgroup>
+      <thead><tr><th class="name" scope="col">기장</th><th class="num" scope="col">전체염색</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-short.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>숏</b><span>턱선까지</span></div></div></td>
+          <td class="num">77,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-bob.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>보브</b><span>턱선까지</span></div></div></td>
+          <td class="num">99,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-medium.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>미디엄</b><span>쇄골까지</span></div></div></td>
+          <td class="num">120,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-long.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>롱</b><span>쇄골 밑~</span></div></div></td>
+          <td class="num">160,000~</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
-      <h3 class="pz-g">전체염색<small>기장별</small></h3>
-      <ul class="pz-main">
-        <li><span class="nm"><b>숏</b><small>턱선까지</small></span><span class="pz-price">77,000원</span></li>
-        <li><span class="nm"><b>보브</b><small>턱선까지</small></span><span class="pz-price">99,000원</span></li>
-        <li><span class="nm"><b>미디엄</b><small>쇄골까지</small></span><span class="pz-price">120,000원</span></li>
-        <li><span class="nm"><b>롱</b><small>쇄골 밑~</small></span><span class="pz-price">160,000원~</span></li>
-      </ul>
+  <!-- 05 클리닉 -->
+  <section class="card" id="sec-clinic" aria-labelledby="h-clinic">
+    <div class="sec-head"><span class="num">05</span><h2 id="h-clinic">클리닉</h2><span class="note">원장 · 현 실장 동일</span></div>
+    <div class="list">
+      <div class="it"><div class="nm">모발 클리닉<small>펌·시술 시 필요에 따라 추가</small></div><div class="pv">33,000</div></div>
+    </div>
+    <h3 class="subhead">신데렐라 클리닉<span>기장별</span></h3>
+    <table class="tbl-plain" aria-label="신데렐라 클리닉 기장별 가격">
+      <colgroup><col><col style="width:84px"></colgroup>
+      <tbody>
+        <tr><td>숏<span>턱선까지</span></td><td class="num">110,000</td></tr>
+        <tr><td>보브<span>턱선까지</span></td><td class="num">132,000</td></tr>
+        <tr><td>미디엄<span>쇄골까지</span></td><td class="num">165,000</td></tr>
+        <tr><td>롱<span>쇄골 밑~</span></td><td class="num">198,000</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 06 남성 추천 패키지 -->
+  <section class="card" id="sec-mens" aria-labelledby="h-mens">
+    <div class="sec-head"><span class="num">06</span><h2 id="h-mens">남성 추천 패키지</h2><span class="note">커트 포함</span></div>
+    <div class="list">
+      <div class="it"><div class="nm">컷 + 다운펌</div><div class="pv">45,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌 + 두피보호제</div><div class="pv">50,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌 + 윗머리 다운펌</div><div class="pv">55,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌(옆) + 다운펌(뒤)</div><div class="pv">60,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌 + 모류교정</div><div class="pv">60,000</div></div>
+      <div class="it"><div class="nm">드롭컷 풀 패키지<small>컷 + 다운펌(옆&amp;뒤) + 모류교정</small></div><div class="pv">75,000</div></div>
     </div>
   </section>
 
-  <!-- 04 CLINIC -->
-  <section class="panel" id="panel-clinic" role="tabpanel" aria-labelledby="tab-clinic" hidden>
-    <div class="pz-card">
-      <p class="pz-k">TRANSPARENT PRICE</p>
-      <h2>클리닉 가격</h2>
-      <p class="pz-sub">조현진 원장 · 현 실장 동일 가격입니다.</p>
-
-      <ul class="pz-main">
-        <li><span class="nm"><b>모발 클리닉</b><small>펌·시술 시 필요에 따라 추가 가능</small></span><span class="pz-price">33,000원</span></li>
-      </ul>
-
-      <h3 class="pz-g">신데렐라 클리닉<small>기장별</small></h3>
-      <ul class="pz-main">
-        <li><span class="nm"><b>숏</b><small>턱선까지</small></span><span class="pz-price">110,000원</span></li>
-        <li><span class="nm"><b>보브</b><small>턱선까지</small></span><span class="pz-price">132,000원</span></li>
-        <li><span class="nm"><b>미디엄</b><small>쇄골까지</small></span><span class="pz-price">165,000원</span></li>
-        <li><span class="nm"><b>롱</b><small>쇄골 밑~</small></span><span class="pz-price">198,000원</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 05 MEN'S PACKAGE -->
-  <section class="panel" id="panel-mens" role="tabpanel" aria-labelledby="tab-mens" hidden>
-    <div class="pz-card">
-      <p class="pz-k">TRANSPARENT PRICE</p>
-      <h2>남성 패키지 가격</h2>
-      <p class="pz-sub">커트 포함 · 조현진 원장 · 현 실장 동일 가격입니다.</p>
-
-      <ul class="pz-main">
-        <li><span class="nm"><b>컷 + 다운펌</b></span><span class="pz-price">45,000원</span></li>
-        <li><span class="nm"><b>컷 + 다운펌 + 두피보호제</b></span><span class="pz-price">50,000원</span></li>
-        <li><span class="nm"><b>컷 + 다운펌 + 윗머리 다운펌</b></span><span class="pz-price">55,000원</span></li>
-        <li><span class="nm"><b>컷 + 다운펌(옆) + 다운펌(뒤)</b></span><span class="pz-price">60,000원</span></li>
-        <li><span class="nm"><b>컷 + 다운펌 + 모류교정</b></span><span class="pz-price">60,000원</span></li>
-        <li><span class="nm"><b>드롭컷 풀 패키지</b><small>컷 + 다운펌(옆&amp;뒤) + 모류교정</small></span><span class="pz-price">75,000원</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="note">
-    <p><b>커트·스타일링 포함 기준이며,</b><br>기장·모발 상태에 따라 추가 시술은 사전 안내 후 진행합니다.</p>
-    <p class="date">2026년 12월 기준 · 조현진 원장 · 현 실장</p>
-  </div>
-
+  <footer class="foot">
+    <p class="fine">커트·스타일링 포함 기준이며, 기장·모발 상태에 따라<br>추가 시술은 사전 안내 후 진행합니다.</p>
+    <div class="fb">ZELE HAIR</div>
+    <p class="fl">송파구 문정동 · 단위: 원 · 2026년 12월 기준</p>
+    <a class="book" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기 <span>→</span></a>
+  </footer>
 </main>
-
-<footer class="foot">
-  <p class="fb">ZELE HAIR</p>
-  <p>서울 송파구 송이로36길 62-19 1층 (문정고 후문)<br>02-431-1525 · 월·화·목·금·토 10:00~20:00 (수·일 휴무)</p>
-</footer>
-
-<nav class="bookbar" aria-label="빠른 이동">
-  <div class="bookbar-in">
-    <a class="btn-home" href="index.html">← 젤르헤어 홈</a>
-    <a class="btn-book" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기 <span>→</span></a>
-  </div>
-</nav>
-
-<script>
-(function(){
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var panels = tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
-
-  function select(tab, move){
-    tabs.forEach(function(t, i){
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      panels[i].hidden = !on;
-    });
-    if(move){
-      var y = tab.getBoundingClientRect().top + window.pageYOffset - (48 + 9);
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-    }
-  }
-
-  tabs.forEach(function(tab, i){
-    tab.addEventListener('click', function(){ select(tab, true); });
-    tab.addEventListener('keydown', function(e){
-      var n = null;
-      if(e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-      else if(e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if(e.key === 'Home') n = tabs[0];
-      else if(e.key === 'End') n = tabs[tabs.length - 1];
-      if(n){ e.preventDefault(); n.focus(); select(n, true); }
-    });
-  });
-})();
-</script>
 </body>
 </html>
