@@ -113,6 +113,23 @@ button{font:inherit;cursor:pointer}
 .pz-opt{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.6}
 .pz-opt b{font-weight:800;color:var(--gold-d);margin-right:4px}
 
+/* cut tab — 3-column price table */
+.pz-cut{width:100%;margin-top:18px;border-collapse:collapse;border-top:2px solid var(--esp);table-layout:fixed}
+.pz-cut col.c-w{width:23%}
+.pz-cut th,.pz-cut td{padding:11px 0;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+.pz-cut thead th{padding:9px 0 10px;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--muted);line-height:1.3}
+.pz-cut thead th:first-child{font-size:12px;font-weight:800;letter-spacing:0;color:var(--esp2)}
+.pz-cut thead th+th,.pz-cut td{text-align:right}
+.pz-cut tbody th{padding-right:8px;font-size:14.5px;font-weight:700;letter-spacing:-.025em;line-height:1.35;color:var(--esp)}
+.pz-cut td{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--esp);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pz-cut tbody tr:last-child th,.pz-cut tbody tr:last-child td{border-bottom:0}
+.pz-cut tbody+tbody tr:first-child th,.pz-cut tbody+tbody tr:first-child td{border-top:1px solid #D5C4A8;padding-top:15px}
+.pz-cut tbody+tbody tr:first-child th,.pz-cut tbody+tbody tr:first-child td{padding-bottom:12px}
+.pz-cut tr.dif th{font-weight:800}
+.pz-cut tr.dif td{color:var(--gold-d);font-weight:900}
+.pz-cut-note{margin-top:10px;font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
+.pz-cut-note b{font-weight:800;color:var(--esp2);font-variant-numeric:tabular-nums}
+
 /* note */
 .note{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
 .note p{font-size:12.5px;color:var(--esp2);line-height:1.65}
@@ -192,25 +209,27 @@ button{font:inherit;cursor:pointer}
       <p class="pz-k">TRANSPARENT PRICE</p>
       <h2>커트 가격</h2>
       <p class="pz-sub">일반 커트 3종만 원장 · 현 실장 2,000원 차이 · 나머지는 동일합니다.</p>
-      <ul class="pz-main">
-        <li>
-          <span class="nm"><b>남성 커트</b></span>
-          <span class="pz-duo"><span><small>조현진 원장</small><b>25,000원</b></span><span><small>현 실장</small><b>23,000원</b></span></span>
-        </li>
-        <li>
-          <span class="nm"><b>남 학생컷</b></span>
-          <span class="pz-duo"><span><small>조현진 원장</small><b>22,000원</b></span><span><small>현 실장</small><b>20,000원</b></span></span>
-        </li>
-        <li>
-          <span class="nm"><b>여성 커트</b></span>
-          <span class="pz-duo"><span><small>조현진 원장</small><b>30,000원</b></span><span><small>현 실장</small><b>28,000원</b></span></span>
-        </li>
-        <li><span class="nm"><b>남성 디자인 커트</b></span><span class="pz-price">30,000원</span></li>
-        <li><span class="nm"><b>남 학생 디자인 커트</b></span><span class="pz-price">25,000원</span></li>
-        <li><span class="nm"><b>여성 디자인 커트</b></span><span class="pz-price">35,000원</span></li>
-        <li><span class="nm"><b>여 학생컷</b></span><span class="pz-price">25,000원</span></li>
-        <li><span class="nm"><b>여 학생 디자인 커트</b></span><span class="pz-price">35,000원</span></li>
-      </ul>
+      <table class="pz-cut" aria-label="커트 가격표 — 시술별 조현진 원장 · 현 실장 가격">
+        <colgroup><col><col class="c-w"><col class="c-w"></colgroup>
+        <thead>
+          <tr><th scope="col">시술</th><th scope="col">원장</th><th scope="col">현 실장</th></tr>
+        </thead>
+        <tbody>
+          <tr class="dif"><th scope="row">학생 컷 (남)</th><td>22,000</td><td>20,000</td></tr>
+          <tr><th scope="row">학생 컷 (여)</th><td>25,000</td><td>25,000</td></tr>
+          <tr><th scope="row">학생 디자인컷 (남)</th><td>25,000</td><td>25,000</td></tr>
+          <tr><th scope="row">학생 디자인컷 (여)</th><td>35,000</td><td>35,000</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="dif"><th scope="row">여성 컷</th><td>30,000</td><td>28,000</td></tr>
+          <tr><th scope="row">여성 디자인컷</th><td>35,000</td><td>35,000</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="dif"><th scope="row">남성 컷</th><td>25,000</td><td>23,000</td></tr>
+          <tr><th scope="row">남성 디자인컷</th><td>30,000</td><td>30,000</td></tr>
+        </tbody>
+      </table>
+      <p class="pz-cut-note">단위: 원 · 앞머리컷 <b>7,000원</b></p>
     </div>
   </section>
 
