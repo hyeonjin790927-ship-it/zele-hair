@@ -511,22 +511,16 @@ button{font:inherit}
 .styl-line{font-size:.72rem;color:var(--muted);line-height:1.5}
 .styl-more{margin-top:auto;padding-top:8px;font-size:.78rem;font-weight:700;color:var(--point);display:inline-flex;align-items:center;gap:4px}
 
-/* price tabs */
-.ptabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 4px;margin-bottom:12px}
-.ptabs::-webkit-scrollbar{display:none}
-.ptab{flex:0 0 auto;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3a3a44;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap}
-.ptab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.ppanel[hidden]{display:none}
-.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 2px;border-bottom:1px dashed #e3e3ec}
-.plist li:last-child{border-bottom:0}
-.pname{font-weight:600;font-size:.9rem;line-height:1.45}
-.pname small{display:block;font-weight:400;font-size:.74rem;color:var(--muted);margin-top:1px;line-height:1.45}
-.pprice{font-weight:700;font-size:.9rem;white-space:nowrap;color:var(--ink);font-family:'Noto Sans KR',sans-serif}
-.pnote{margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.6}
-.pnote a{color:var(--point);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.pall{margin-top:16px;text-align:center}
-.pall a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:.88rem;letter-spacing:-.01em}
-.pall a:hover{background:var(--navy-2)}
+/* price → 전체 가격표 단일 카드 */
+.pcard{display:block;position:relative;padding:24px 18px 20px;border-radius:20px;background:linear-gradient(155deg,#1c1e42 0%,#2f3370 100%);color:#fff;text-align:center;box-shadow:0 10px 24px rgba(28,30,66,.18);transition:transform .18s ease,box-shadow .18s ease}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(28,30,66,.24)}
+.pcard:active{transform:translateY(1px)}
+.pcard-k{display:block;font-family:var(--serif);font-size:.7rem;font-weight:700;letter-spacing:.22em;color:#c7c4ff}
+.pcard-cta{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;font-size:1.22rem;font-weight:800;letter-spacing:-.02em;color:#fff}
+.pcard-cta i{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:#f0de96;color:#1c1e42;font-style:normal;font-size:.9rem;font-weight:800;line-height:1}
+.pcard-cats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px;padding:0;list-style:none}
+.pcard-cats li{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.78rem;font-weight:600;letter-spacing:-.01em;color:#ecebff}
+.pcard-note{display:block;margin-top:13px;font-size:.75rem;line-height:1.55;color:#b7b8d6}
 
 /* visit */
 .visit-addr{font-weight:800;font-size:1.08rem;line-height:1.5;letter-spacing:-.02em}
@@ -544,6 +538,23 @@ button{font:inherit}
 .vbtn:hover{border-color:var(--point);color:var(--point)}
 .vbtn-primary{grid-column:1/-1;background:var(--navy);border-color:var(--navy);color:#fff}
 .vbtn-primary:hover{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.visit-more{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:2px}
+.visit-more summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 0;list-style:none;cursor:pointer;font-size:.84rem;font-weight:700;color:var(--point);letter-spacing:-.01em}
+.visit-more summary::-webkit-details-marker{display:none}
+.visit-more summary:hover{color:var(--navy)}
+.visit-more summary i{width:7px;height:7px;margin-top:-3px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);transition:transform .2s ease,margin .2s ease}
+.visit-more[open] summary i{margin-top:3px;transform:rotate(-135deg)}
+.visit-more summary .vm-close{display:none}
+.visit-more[open] summary .vm-open{display:none}
+.visit-more[open] summary .vm-close{display:inline}
+.visit-more[open] summary{border-bottom:1px solid var(--line-soft)}
+.vm-body{padding:12px 0 2px}
+.visit-rows-sub{margin-top:0;border-top:0}
+.visit-rows-sub .vrow{padding-top:0}
+.visit-guide{margin-top:4px}
+.visit-guide li{display:flex;gap:10px;padding:8px 0;font-size:.86rem;line-height:1.6;color:#44444f}
+.visit-guide li b{flex:0 0 44px;font-size:.78rem;font-weight:700;color:var(--point);letter-spacing:.02em;padding-top:2px}
+.visit-guide li span{flex:1}
 
 /* english */
 .en-sec{background:#f8f8fc}
@@ -601,7 +612,7 @@ button{font:inherit}
   .styl-name{font-size:1.18rem}
   .styl-chips li{font-size:.76rem;padding:4px 9px}
   .styl-line{font-size:.82rem}
-  .ptabs{justify-content:center}
+  .pcard{max-width:520px;margin:0 auto;padding:28px 24px 24px}
   .visit-actions{grid-template-columns:repeat(4,1fr);max-width:620px}
   .vbtn-primary{grid-column:auto}
   .bottom-bar{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:auto;grid-template-columns:repeat(4,auto);gap:2px;border:1px solid var(--line);border-radius:999px;padding:5px 8px;box-shadow:0 12px 30px rgba(20,20,50,.16)}
@@ -1568,73 +1579,22 @@ button{font:inherit}
   <a class="ig-more reveal" href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">VIEW MORE</a>
 </section>
 
-<!-- ============ PRICE TABS ============ -->
+<!-- ============ PRICE → 전체 가격표 ============ -->
 <section class="section" id="price" aria-labelledby="price-title">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="sec-kicker">PRICE · NAVER PLACE</p>
-      <h2 class="sec-title" id="price-title">시술 가격표</h2>
-      <p class="sec-desc">2026년 12월 네이버 플레이스 가격표 기준입니다. 모발 상태·기장에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</p>
+      <p class="sec-kicker">PRICE · ZELE HAIR</p>
+      <h2 class="sec-title" id="price-title">가격표</h2>
+      <p class="sec-desc">커트 · 펌 · 염색 · 클리닉 · 남성 패키지 가격을<br>기장별로 한눈에 정리했습니다.</p>
     </div>
-
-    <div class="ptabs reveal" role="tablist" aria-label="가격표 카테고리">
-      <button type="button" class="ptab" id="ptab-cut" role="tab" aria-selected="true" aria-controls="ppanel-cut">컷</button>
-      <button type="button" class="ptab" id="ptab-perm" role="tab" aria-selected="false" aria-controls="ppanel-perm" tabindex="-1">펌</button>
-      <button type="button" class="ptab" id="ptab-color" role="tab" aria-selected="false" aria-controls="ppanel-color" tabindex="-1">염색</button>
-      <button type="button" class="ptab" id="ptab-mens" role="tab" aria-selected="false" aria-controls="ppanel-mens" tabindex="-1">남성 다운펌</button>
-    </div>
-
-    <div class="ppanel reveal" id="ppanel-cut" role="tabpanel" aria-labelledby="ptab-cut">
-      <ul class="plist">
-        <li><span class="pname">여성 커트<small>원장 30,000 · 실장 28,000</small></span><span class="pprice">28,000원~</span></li>
-        <li><span class="pname">여성 디자인컷<small>레이어드컷·허쉬컷 등 · 원장·실장</small></span><span class="pprice">35,000원</span></li>
-        <li><span class="pname">남성 커트<small>원장 25,000 · 실장 23,000</small></span><span class="pprice">23,000원~</span></li>
-        <li><span class="pname">남성 디자인컷<small>원장·실장</small></span><span class="pprice">30,000원</span></li>
-        <li><span class="pname">학생 커트<small>남학생 20,000~ · 여학생 25,000~ (원장·실장)</small></span><span class="pprice">20,000원~</span></li>
-        <li><span class="pname">앞머리 컷</span><span class="pprice">7,000원</span></li>
+    <a class="pcard reveal" href="price.html" aria-label="젤르헤어 전체 가격표 보기 — 커트·펌·염색·클리닉·남성 패키지">
+      <span class="pcard-k">ZELE HAIR PRICE LIST</span>
+      <span class="pcard-cta">전체 가격표 보기 <i aria-hidden="true">→</i></span>
+      <ul class="pcard-cats" aria-hidden="true">
+        <li>커트</li><li>펌</li><li>염색</li><li>클리닉</li><li>남성 패키지</li>
       </ul>
-      <p class="pnote"><a href="treatments.html#layered-cut">문정동 레이어드컷 상세·원리 보기 →</a> · <a href="treatments.html#drop-cut">드롭컷 상세 보기 →</a></p>
-    </div>
-
-    <div class="ppanel reveal" id="ppanel-perm" role="tabpanel" aria-labelledby="ptab-perm" hidden>
-      <ul class="plist">
-        <li><span class="pname">열펌<small>디지털펌·볼륨매직 등 · 숏 132,000 · 보브 132,000 · 미디움 165,000 · 롱 198,000 (커트·스타일링 포함)</small></span><span class="pprice">132,000원~</span></li>
-        <li><span class="pname">일반펌<small>숏 77,000 · 보브 99,000 · 미디움 120,000 · 롱 140,000</small></span><span class="pprice">77,000원~</span></li>
-        <li><span class="pname">매직셋팅<small>일괄</small></span><span class="pprice">250,000원</span></li>
-        <li><span class="pname">복구펌<small>일괄</small></span><span class="pprice">250,000원</span></li>
-        <li><span class="pname">아이롱펌<small>숏 기준</small></span><span class="pprice">165,000원</span></li>
-        <li><span class="pname">뿌리펌</span><span class="pprice">99,000원</span></li>
-        <li><span class="pname">가르마펌</span><span class="pprice">77,000원</span></li>
-      </ul>
-      <p class="pnote"><a href="treatments.html#leaf-perm">리프펌·애즈펌 상세·원리 보기 →</a> · <a href="treatments.html#wind-perm">윈드펌·젤리펌·빌드펌 상세·원리 보기 →</a> · <a href="treatments.html#setting-perm">셋팅펌·아이롱펌 상세 →</a></p>
-    </div>
-
-    <div class="ppanel reveal" id="ppanel-color" role="tabpanel" aria-labelledby="ptab-color" hidden>
-      <ul class="plist">
-        <li><span class="pname">뿌리 염색<small>자라난 새치 부위 커버</small></span><span class="pprice">55,000원~</span></li>
-        <li><span class="pname">전체염색 · 숏</span><span class="pprice">77,000원</span></li>
-        <li><span class="pname">전체염색 · 보브</span><span class="pprice">99,000원</span></li>
-        <li><span class="pname">전체염색 · 미디움</span><span class="pprice">120,000원</span></li>
-        <li><span class="pname">전체염색 · 롱</span><span class="pprice">160,000원~</span></li>
-        <li><span class="pname">탈색 · 컬러<small>원하는 컬러에 따라</small></span><span class="pprice">상담 시 안내</span></li>
-        <li><span class="pname">두피 디톡스 케어<small>펌·염색 후 두피 마무리 케어</small></span><span class="pprice">33,000원</span></li>
-      </ul>
-      <p class="pnote">기장 추가 요금은 시술 시간과 사용량에 따라 결정됩니다. 마지막 예약은 염색 18:30입니다.<br><a href="treatments.html#gray-cover">새치염색 상세·원리 보기 →</a></p>
-    </div>
-
-    <div class="ppanel reveal" id="ppanel-mens" role="tabpanel" aria-labelledby="ptab-mens" hidden>
-      <ul class="plist">
-        <li><span class="pname">남성컷 + 다운펌(옆)</span><span class="pprice">45,000원</span></li>
-        <li><span class="pname">남성컷 + 다운펌(옆) + 두피보호제</span><span class="pprice">50,000원</span></li>
-        <li><span class="pname">남성컷 + 다운펌(옆 + 윗머리)</span><span class="pprice">60,000원</span></li>
-        <li><span class="pname">남성컷 + 다운펌(옆) + 모류교정</span><span class="pprice">60,000원</span></li>
-        <li><span class="pname">남성컷 + 다운펌(옆 + 뒷머리)</span><span class="pprice">60,000원</span></li>
-        <li><span class="pname">남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌</span><span class="pprice">75,000원</span></li>
-      </ul>
-      <p class="pnote"><a href="treatments.html#down-perm">문정동 다운펌 상세·원리 보기 →</a> · <a href="bangs-correction.html">앞머리 모류교정 상세·원리 보기 →</a></p>
-    </div>
-
-    <p class="pall reveal"><a href="price.html">전체 가격표 한눈에 보기 →</a></p>
+      <span class="pcard-note">2026년 12월 기준 · 기장·모발 상태에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.</span>
+    </a>
   </div>
 </section>
 
@@ -1647,29 +1607,40 @@ button{font:inherit}
     </div>
     <div class="reveal">
       <p class="visit-addr"><a href="https://m.place.naver.com/hairshop/38729463/home" target="_blank" rel="noopener">서울 송파구 송이로36길 62-19 1층 <span aria-hidden="true">↗</span><span class="sr-only">네이버 플레이스에서 보기</span></a></p>
-      <p class="visit-sub">문정역 미용실 젤르헤어는 8호선 문정역 2번 출구에서 도보 8분(584m) · 문정고등학교 후문 쪽 1층 · 매장 앞 무료 주차</p>
       <dl class="visit-rows">
         <div class="vrow">
           <dt>영업시간</dt>
           <dd>월·화·목·금·토 10:00 ~ 20:00<small>수요일 · 일요일 휴무</small></dd>
         </div>
         <div class="vrow">
-          <dt>마지막 예약</dt>
-          <dd>커트 19:30 · 염색 18:30 · 펌 18:00</dd>
-        </div>
-        <div class="vrow">
           <dt>전화</dt>
           <dd><a href="tel:+8224311525" style="font-weight:800;font-size:1.05rem">02-431-1525</a><small>당일 예약·빈 시간은 전화가 가장 빠릅니다</small></dd>
         </div>
       </dl>
-      <figure class="visit-map">
-        <img src="assets/visit-map-card.png" width="1000" height="1080" alt="젤르헤어 위치 약도 — 문정역 2번 출구에서 도보 8분, 문정고 후문 쪽" loading="lazy" decoding="async">
-      </figure>
       <div class="visit-actions">
         <a class="vbtn vbtn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기</a>
         <a class="vbtn" href="https://www.google.com/maps/search/?api=1&amp;query=37.484283,127.126665" target="_blank" rel="noopener">구글 지도</a>
         <a class="vbtn" href="tel:+8224311525">전화 상담</a>
       </div>
+      <details class="visit-more">
+        <summary><span class="vm-open">더 보기</span><span class="vm-close">간략히 보기</span><i aria-hidden="true"></i></summary>
+        <div class="vm-body">
+          <dl class="visit-rows visit-rows-sub">
+            <div class="vrow">
+              <dt>마지막 예약</dt>
+              <dd>커트 19:30 · 염색 18:30 · 펌 18:00</dd>
+            </div>
+          </dl>
+          <ul class="visit-guide">
+            <li><b>지하철</b><span>8호선 문정역 2번 출구에서 도보 약 8분(584m). 2번 출구로 나와 송파대로20길·문정로 남쪽으로 걸어오시면 문정고등학교 후문 쪽 1층입니다.</span></li>
+            <li><b>버스</b><span>문덕초·문정고 정류장에서 내려 문정고등학교 남쪽 골목으로 들어오시면 됩니다.</span></li>
+            <li><b>주차</b><span>매장 앞 무료 주차가 가능합니다.</span></li>
+          </ul>
+          <figure class="visit-map">
+            <img src="assets/visit-map-card.png" width="1000" height="1080" alt="젤르헤어 위치 약도 — 문정역 2번 출구에서 도보 8분, 문정고 후문 쪽" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -2095,31 +2066,6 @@ button{font:inherit}
       rvScrollTo(1, false);
       rvBarSet(0);
     }
-  }
-
-  /* price tabs */
-  var tablist = document.querySelector('.ptabs');
-  if(tablist){
-    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('.ptab'));
-    function selectTab(tab){
-      tabs.forEach(function(t){
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        var p = document.getElementById(t.getAttribute('aria-controls'));
-        if(p) p.hidden = !on;
-      });
-    }
-    tabs.forEach(function(t, i){
-      t.addEventListener('click', function(){ selectTab(t); });
-      t.addEventListener('keydown', function(e){
-        if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
-          e.preventDefault();
-          var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-          n.focus(); selectTab(n);
-        }
-      });
-    });
   }
 
   /* 2번 메뉴 · 젤르헤어 남성 추천 패키지: 가로 스와이프 진행바 + 마우스 드래그 */

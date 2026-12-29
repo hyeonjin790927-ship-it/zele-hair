@@ -122,16 +122,13 @@ th,td{padding:0}
 .list .nm small{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.45}
 .list .pv{font-size:15px;font-weight:600;text-align:right;padding:10.5px 0;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
 .list .it:last-child .nm,.list .it:last-child .pv{border-bottom:0}
-.list.split4 .it:nth-child(4) .nm,.list.split4 .it:nth-child(4) .pv{border-bottom-color:var(--line)}
+/* Group subhead (03 스페셜 · 일괄 펌) */
+.grp{padding:0 2px 3px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-d)}
+.grp.sep{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
 
 /* Subhead + plain length table */
 .subhead{display:flex;align-items:baseline;gap:7px;margin-top:16px;padding:15px 2px 8px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;letter-spacing:-0.02em;color:var(--esp2)}
 .subhead span{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
-.tbl-plain td{padding:10.5px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px;font-weight:500;letter-spacing:-0.02em;vertical-align:middle}
-.tbl-plain td:first-child{padding-left:2px}
-.tbl-plain td span{margin-left:6px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
-.tbl-plain td.num{width:84px;font-size:15px;font-weight:600;letter-spacing:-0.01em}
-.tbl-plain tbody tr:last-child td{border-bottom:0}
 
 /* Option box */
 .opt{margin-top:14px;background:var(--ivory);border-radius:14px;padding:12px 12px 13px}
@@ -222,15 +219,19 @@ th,td{padding:0}
   <!-- 03 스페셜 · 일괄 펌 -->
   <section class="card" id="sec-special" aria-labelledby="h-special">
     <div class="sec-head"><span class="num">03</span><h2 id="h-special">스페셜 · 일괄 펌</h2></div>
-    <div class="list split4">
+    <h3 class="grp">남성 펌</h3>
+    <div class="list">
+      <div class="it"><div class="nm">댄디펌</div><div class="pv">77,000</div></div>
+      <div class="it"><div class="nm">애즈펌</div><div class="pv">77,000</div></div>
+      <div class="it"><div class="nm">리프펌</div><div class="pv">88,000</div></div>
+      <div class="it"><div class="nm">스핀스왈로펌</div><div class="pv">99,000</div></div>
       <div class="it"><div class="nm">아이롱펌</div><div class="pv">165,000</div></div>
+    </div>
+    <h3 class="grp sep">여성 · 특수 펌</h3>
+    <div class="list">
+      <div class="it"><div class="nm">뿌리펌</div><div class="pv">99,000</div></div>
       <div class="it"><div class="nm">젤리펌</div><div class="pv">198,000</div></div>
       <div class="it"><div class="nm">매직세팅 · 복구펌</div><div class="pv">250,000</div></div>
-      <div class="it"><div class="nm">뿌리펌</div><div class="pv">99,000</div></div>
-      <div class="it"><div class="nm">댄디펌</div><div class="pv">77,000</div></div>
-      <div class="it"><div class="nm">리프펌</div><div class="pv">88,000</div></div>
-      <div class="it"><div class="nm">애즈펌</div><div class="pv">77,000</div></div>
-      <div class="it"><div class="nm">스핀스왈로펌</div><div class="pv">99,000</div></div>
     </div>
     <div class="opt">
       <div class="lab">추가 옵션</div>
@@ -276,13 +277,25 @@ th,td{padding:0}
       <div class="it"><div class="nm">모발 클리닉<small>펌·시술 시 필요에 따라 추가</small></div><div class="pv">33,000</div></div>
     </div>
     <h3 class="subhead">신데렐라 클리닉<span>기장별</span></h3>
-    <table class="tbl-plain" aria-label="신데렐라 클리닉 기장별 가격">
-      <colgroup><col><col style="width:84px"></colgroup>
+    <table class="tbl-perm tbl-len" aria-label="신데렐라 클리닉 기장별 가격">
+      <colgroup><col><col style="width:86px"></colgroup>
       <tbody>
-        <tr><td>숏<span>턱선까지</span></td><td class="num">110,000</td></tr>
-        <tr><td>보브<span>턱선까지</span></td><td class="num">132,000</td></tr>
-        <tr><td>미디엄<span>쇄골까지</span></td><td class="num">165,000</td></tr>
-        <tr><td>롱<span>쇄골 밑~</span></td><td class="num">198,000</td></tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-short.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>숏</b><span>턱선까지</span></div></div></td>
+          <td class="num">110,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-bob.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>보브</b><span>턱선까지</span></div></div></td>
+          <td class="num">132,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-medium.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>미디엄</b><span>쇄골까지</span></div></div></td>
+          <td class="num">165,000</td>
+        </tr>
+        <tr>
+          <td><div class="len-cell"><img src="assets/len-long.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>롱</b><span>쇄골 밑~</span></div></div></td>
+          <td class="num">198,000</td>
+        </tr>
       </tbody>
     </table>
   </section>
@@ -291,11 +304,11 @@ th,td{padding:0}
   <section class="card" id="sec-mens" aria-labelledby="h-mens">
     <div class="sec-head"><span class="num">06</span><h2 id="h-mens">남성 추천 패키지</h2><span class="note">커트 포함</span></div>
     <div class="list">
-      <div class="it"><div class="nm">컷 + 다운펌</div><div class="pv">45,000</div></div>
-      <div class="it"><div class="nm">컷 + 다운펌 + 두피보호제</div><div class="pv">50,000</div></div>
-      <div class="it"><div class="nm">컷 + 다운펌 + 윗머리 다운펌</div><div class="pv">55,000</div></div>
-      <div class="it"><div class="nm">컷 + 다운펌(옆) + 다운펌(뒤)</div><div class="pv">60,000</div></div>
-      <div class="it"><div class="nm">컷 + 다운펌 + 모류교정</div><div class="pv">60,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌(옆)</div><div class="pv">45,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌(옆) + 두피보호제</div><div class="pv">50,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌(옆+윗머리)</div><div class="pv">55,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌(옆+뒷머리)</div><div class="pv">60,000</div></div>
+      <div class="it"><div class="nm">컷 + 다운펌(옆) + 모류교정</div><div class="pv">60,000</div></div>
       <div class="it"><div class="nm">드롭컷 풀 패키지<small>컷 + 다운펌(옆&amp;뒤) + 모류교정</small></div><div class="pv">75,000</div></div>
     </div>
   </section>
