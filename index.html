@@ -770,10 +770,36 @@ button{font:inherit}
 .faq-item summary:focus-visible{outline:2px solid var(--point);outline-offset:2px}
 .faq-a{padding:0 8px 18px 36px;font-size:.9rem;line-height:1.75;color:#44444f}
 .faq-a a{color:var(--point);text-decoration:underline;text-underline-offset:2px}
+/* FAQ 답변 개편 (2026-12-29): 남성 패키지 6줄 표 · 디지털펌 기장별 3칸 카드 */
+.faq-lead{margin:0 0 8px}
+.faq-pkg{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.faq-pkg table{width:100%;border-collapse:collapse}
+.faq-pkg th,.faq-pkg td{padding:8px 9px;font-size:.82rem;line-height:1.35;vertical-align:middle}
+.faq-pkg th{text-align:left;font-weight:600;letter-spacing:-.02em;color:var(--ink-2);word-break:keep-all}
+.faq-pkg td{width:1%;padding-left:4px;text-align:right;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.faq-pkg tr+tr th,.faq-pkg tr+tr td{border-top:1px solid var(--line-soft)}
+.faq-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 0 0;font-size:.8rem;font-weight:700;line-height:1.4}
+.faq-links a{white-space:nowrap}
+.faq-lens{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.faq-len{display:flex;flex-direction:column;align-items:center;min-width:0;padding:8px 3px 9px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center}
+.faq-len img{width:30px;height:45px;object-fit:contain;margin:0 auto 2px}
+.faq-len b{display:block;width:100%;padding-bottom:5px;border-bottom:1px solid var(--line-soft);font-size:.74rem;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--navy)}
+.faq-len .fl-row{display:block;width:100%;margin-top:5px;line-height:1.2}
+.faq-len .fl-k{display:block;font-size:.61rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.faq-len .fl-v{display:block;margin-top:1px;font-size:.68rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em;word-break:keep-all}
 @media (min-width:760px){
   .faq-item summary{font-size:1.02rem;padding:20px 44px 20px 36px}
   .faq-item summary::before{top:18px}
   .faq-a{font-size:.95rem;padding:0 8px 20px 36px}
+  .faq-pkg th,.faq-pkg td{padding:10px 14px;font-size:.94rem}
+  .faq-links{font-size:.88rem;margin-top:11px}
+  .faq-lens{gap:10px;margin-top:12px}
+  .faq-len{padding:12px 8px 13px}
+  .faq-len img{width:44px;height:66px;margin-bottom:4px}
+  .faq-len b{font-size:.86rem;padding-bottom:7px}
+  .faq-len .fl-row{margin-top:7px}
+  .faq-len .fl-k{font-size:.74rem}
+  .faq-len .fl-v{font-size:.86rem;margin-top:2px}
 }
 
 /* ---------- 대표 시술 성별 필터 (2026-12-27) ---------- */
@@ -1648,20 +1674,6 @@ button{font:inherit}
   </div>
 </section>
 
-<!-- ============ ENGLISH (compact) ============ -->
-<section class="section en-sec" id="english" lang="en" aria-labelledby="en-title">
-  <div class="wrap reveal">
-    <p class="sec-kicker">ENGLISH CONSULTATION</p>
-    <h2 class="en-title" id="en-title">English Consultation Available<span class="kr" lang="ko">문정동 영어 가능 미용실</span></h2>
-    <p class="en-lead">ZELE HAIR is a hair salon in Munjeong-dong, Songpa-gu, Seoul. Director Cho Hyeonjin has 20 years of experience and 5 years of work abroad (Tony &amp; Guy Master Diploma, New Zealand) and offers hair consultations in English.</p>
-    <dl class="en-facts">
-      <div><dt>Address</dt><dd>1F, 62-19 Songi-ro 36-gil, Songpa-gu, Seoul (behind Munjeong High School)</dd></div>
-      <div><dt>Hours</dt><dd>Mon, Tue, Thu, Fri, Sat 10:00–20:00 (Closed Wed &amp; Sun) · Free parking in front</dd></div>
-      <div><dt>Booking</dt><dd><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">Naver Booking</a> · <a href="tel:+8224311525">+82 2-431-1525</a> · <a href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">@zelehair._.official</a></dd></div>
-    </dl>
-  </div>
-</section>
-
 <!-- ============ FAQ (FAQPage JSON-LD와 동일 문항·답변) ============ -->
 <section class="section faq-sec" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
@@ -1692,11 +1704,49 @@ button{font:inherit}
       </details>
       <details class="faq-item">
         <summary>남성 다운펌 가격은 얼마인가요?</summary>
-        <div class="faq-a"><p>남성컷과 다운펌을 함께 하는 패키지 상품 6종이 있습니다. 남성컷 + 다운펌(옆) 45,000원, 남성컷 + 다운펌(옆) + 두피보호제 50,000원, 남성컷 + 다운펌(옆 + 윗머리) 60,000원, 남성컷 + 다운펌(옆) + 모류교정 60,000원, 남성컷 + 다운펌(옆 + 뒷머리) 60,000원, 남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌 75,000원입니다.</p></div>
+        <div class="faq-a">
+          <p class="faq-lead">남성컷과 다운펌을 함께 하는 패키지 6종입니다.</p>
+          <div class="faq-pkg">
+            <table>
+              <caption class="sr-only">남성 추천 패키지 6종 — 가격</caption>
+              <tbody>
+                <tr><th scope="row">컷 + 다운펌(옆)</th><td>45,000원</td></tr>
+                <tr><th scope="row">컷 + 다운펌(옆) + 두피보호제</th><td>50,000원</td></tr>
+                <tr><th scope="row">컷 + 다운펌(옆+윗머리)</th><td>60,000원</td></tr>
+                <tr><th scope="row">컷 + 다운펌(옆+뒷머리)</th><td>60,000원</td></tr>
+                <tr><th scope="row">컷 + 다운펌(옆) + 모류교정</th><td>60,000원</td></tr>
+                <tr><th scope="row">드롭컷 풀 패키지</th><td>75,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="faq-links"><a href="#packages">남성 추천 패키지 보기 <span aria-hidden="true">→</span></a><a href="price.html#sec-mens">전체 가격표 <span aria-hidden="true">→</span></a></p>
+        </div>
       </details>
       <details class="faq-item">
         <summary>디지털펌 가격이 왜 기장별로 다른가요?</summary>
-        <div class="faq-a"><p>약제 양과 시술 시간이 기장에 따라 달라서입니다. 열펌 기준 숏 132,000원, 보브 132,000원, 미디움 165,000원, 롱 198,000원이고, 일반펌은 숏 77,000원, 보브 99,000원, 미디움 120,000원, 롱 140,000원이며 커트와 스타일링이 포함됩니다.</p></div>
+        <div class="faq-a">
+          <p>약제 양과 시술 시간이 기장에 따라 달라서입니다. (커트·스타일링 포함)</p>
+          <div class="faq-lens">
+            <div class="faq-len">
+              <img src="assets/len-bob.webp" width="30" height="45" alt="" loading="lazy" decoding="async">
+              <b>숏·단발</b>
+              <span class="fl-row"><span class="fl-k">열펌</span><span class="fl-v">132,000</span></span>
+              <span class="fl-row"><span class="fl-k">일반펌</span><span class="fl-v">77,000~<wbr>99,000</span></span>
+            </div>
+            <div class="faq-len">
+              <img src="assets/len-medium.webp" width="30" height="45" alt="" loading="lazy" decoding="async">
+              <b>미디엄</b>
+              <span class="fl-row"><span class="fl-k">열펌</span><span class="fl-v">165,000</span></span>
+              <span class="fl-row"><span class="fl-k">일반펌</span><span class="fl-v">120,000</span></span>
+            </div>
+            <div class="faq-len">
+              <img src="assets/len-long.webp" width="30" height="45" alt="" loading="lazy" decoding="async">
+              <b>롱</b>
+              <span class="fl-row"><span class="fl-k">열펌</span><span class="fl-v">198,000</span></span>
+              <span class="fl-row"><span class="fl-k">일반펌</span><span class="fl-v">140,000</span></span>
+            </div>
+          </div>
+        </div>
       </details>
       <details class="faq-item">
         <summary>영어로 상담할 수 있나요?</summary>
@@ -1721,6 +1771,20 @@ button{font:inherit}
     </div>
       </div>
     </details>
+  </div>
+</section>
+
+<!-- ============ ENGLISH (compact) ============ -->
+<section class="section en-sec" id="english" lang="en" aria-labelledby="en-title">
+  <div class="wrap reveal">
+    <p class="sec-kicker">ENGLISH CONSULTATION</p>
+    <h2 class="en-title" id="en-title">English Consultation Available<span class="kr" lang="ko">문정동 영어 가능 미용실</span></h2>
+    <p class="en-lead">ZELE HAIR is a hair salon in Munjeong-dong, Songpa-gu, Seoul. Director Cho Hyeonjin has 20 years of experience and 5 years of work abroad (Tony &amp; Guy Master Diploma, New Zealand) and offers hair consultations in English.</p>
+    <dl class="en-facts">
+      <div><dt>Address</dt><dd>1F, 62-19 Songi-ro 36-gil, Songpa-gu, Seoul (behind Munjeong High School)</dd></div>
+      <div><dt>Hours</dt><dd>Mon, Tue, Thu, Fri, Sat 10:00–20:00 (Closed Wed &amp; Sun) · Free parking in front</dd></div>
+      <div><dt>Booking</dt><dd><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">Naver Booking</a> · <a href="tel:+8224311525">+82 2-431-1525</a> · <a href="https://www.instagram.com/zelehair._.official/" target="_blank" rel="noopener">@zelehair._.official</a></dd></div>
+    </dl>
   </div>
 </section>
 
