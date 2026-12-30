@@ -31,10 +31,10 @@
 - [다운펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#down-perm) — 옆·윗머리·뒤 다운펌
 - [앞머리 모류교정](https://hyeonjin790927-ship-it.github.io/zele-hair/bangs-correction.html)
 - [레이어드컷](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#layered-cut)
-- [셋팅펌 · C컬펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#setting-perm)
-- [디지털펌 · 볼륨매직](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#digital-perm)
-- [아이롱펌 · 뿌리펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#iron-perm)
-- [시스루 애즈펌 · 가르마펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#see-through-as-perm)
+- [볼륨매직](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#digital-perm)
+- [아이롱펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#iron-perm)
+- [뿌리펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#root-perm)
+- [시스루 애즈펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#see-through-as-perm)
 - [새치염색 · 가르마 스타일링](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#gray-cover)
 - [두피 디톡스 케어](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#scalp)
 
@@ -55,29 +55,29 @@
 
 ### 펌
 
-- 열펌(디지털펌·볼륨매직 등 · 커트·스타일링 포함): 숏 132,000원 · 보브 132,000원 · 미디움 165,000원 · 롱 198,000원
+- 열펌(볼륨매직 등 · 커트·스타일링 포함): 숏 132,000원 · 보브 132,000원 · 미디움 165,000원 · 롱 198,000원
 - 일반펌(커트·스타일링 포함): 숏 77,000원 · 보브 99,000원 · 미디움 120,000원 · 롱 140,000원
 - 매직셋팅: 250,000원 (일괄)
 - 복구펌: 250,000원 (일괄)
 - 아이롱펌: 165,000원 (숏 기준)
-- 뿌리펌: 99,000원
-- 가르마펌: 77,000원
+- 뿌리펌(뿌리 볼륨 + 앞머리펌): 99,000원
 
 ### 염색
 
-- 뿌리 염색(자라난 새치 부위 커버): 55,000원~
+- 새치 뿌리염색(1cm 기준 · 1cm 초과 시 사전 상담): 55,000원
 - 전체염색: 숏 77,000원 · 보브 99,000원 · 미디움 120,000원 · 롱 160,000원~
 - 탈색·컬러: 상담 시 안내
-- 두피 디톡스 케어(펌·염색 후 두피 마무리 케어): 33,000원
+- 두피 디톡스 케어(염색 후 두피 모공 속 잔류 염색약 제거 · 염색 후 약 20분 추가): 55,000원
 
-### 남성 다운펌 패키지 (6종)
+### 남성 다운펌 패키지 (7종)
 
 - 남성컷 + 다운펌(옆): 45,000원
 - 남성컷 + 다운펌(옆) + 두피보호제: 50,000원
 - 남성컷 + 다운펌(옆 + 윗머리): 60,000원
-- 남성컷 + 다운펌(옆) + 모류교정: 60,000원
 - 남성컷 + 다운펌(옆 + 뒷머리): 60,000원
+- 남성컷 + 다운펌(옆) + 모류교정: 60,000원
 - 남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌: 75,000원
+- 드롭컷 풀 패키지(컷 + 다운펌(옆&뒤) + 모류교정): 75,000원
 
 ## 공식 페이지
 
