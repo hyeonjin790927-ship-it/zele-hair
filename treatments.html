@@ -1145,6 +1145,24 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 .gr-link b{display:block;margin-top:2px;font-size:.95rem;font-weight:800;letter-spacing:-.025em;color:var(--acc-deep,#4a2a1c)}
 .gr-link .s{display:block;margin-top:2px;font-size:.76rem;line-height:1.5;color:var(--muted)}
 
+/* 2026-12-31 01 드롭컷 — 드롭컷 패키지, 3가지 포인트 (dcp-*) */
+.dcp{margin-top:22px}
+.dcp-kick{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--serif);font-weight:700;font-size:.72rem;letter-spacing:.14em;color:var(--acc,#4a5cc9);text-transform:uppercase}
+.dcp-kick::before{content:"";flex:0 0 auto;width:18px;height:2px;border-radius:2px;background:var(--acc,#4a5cc9)}
+.dcp-title{margin:5px 0 0;font-weight:900;font-size:clamp(1.3rem,6vw,1.9rem);line-height:1.25;letter-spacing:-.04em;color:#16161f}
+.dcp-list{display:grid;gap:9px;margin:14px 0 0;padding:0;list-style:none}
+.dcp-item{display:flex;align-items:flex-start;gap:12px;padding:14px 13px;border-radius:16px;background:#fff;border:1px solid var(--acc-line,#dfe3f6);box-shadow:0 6px 16px rgba(24,26,70,.05)}
+.dcp-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 7px;border-radius:8px;background:var(--acc-soft,#e8ebfa);color:var(--acc,#4a5cc9);font-family:var(--serif);font-weight:700;font-size:.86rem;line-height:1;letter-spacing:.02em}
+.dcp-item>div{min-width:0}
+.dcp-item b{display:block;font-size:1rem;font-weight:800;line-height:1.38;letter-spacing:-.03em;color:#17171f}
+.dcp-item p{margin:3px 0 0;font-size:.86rem;font-weight:500;line-height:1.55;letter-spacing:-.02em;color:#55556a}
+@media (min-width:760px){
+  .dcp-list{gap:10px}
+  .dcp-item{gap:14px;padding:17px 18px}
+  .dcp-item b{font-size:1.06rem}
+  .dcp-item p{font-size:.94rem}
+}
+
 </style>
 </head>
 <body>
@@ -1206,7 +1224,7 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 <article class="tr-panel" id="drop-cut" role="tabpanel" aria-labelledby="tab-drop-cut" hidden style="--acc:#4a5cc9;--acc-2:#8f9cf0;--acc-soft:#e8ebfa;--acc-deep:#2c357a;--acc-wash:#f5f6fd;--acc-line:#dfe3f6;--hl:#dfe4fb">
   <p class="tp-num">01 · DROP CUT</p>
   <h2 class="tp-title">드롭컷 <span class="en" lang="en">DROP CUT</span></h2>
-  <p class="tp-lead"><strong>드롭컷은 단순한 커트가 아니라, 앞머리 모류교정·M자 커버펌과 사이드·뒷머리 다운펌(옆)·다운펌(뒤)가 함께 설계되는 남성 맞춤 시술입니다.</strong> 둥근 드롭 라인으로 M자 이마를 자연스럽게 감싸고, 뜨는 옆·뒷머리는 모류에 맞춰 아래로 정리해 작고 반듯한 두상 라인을 완성합니다.</p>
+  <p class="tp-lead"><strong>디자인컷 · 옆/뒤 다운펌 · 앞머리 모류교정이 한 번에 들어가는 75,000원 풀 패키지입니다.</strong><br>둥근 드롭 라인으로 M자 이마를 자연스럽게 감싸고, 뜨는 옆·뒷머리를 차분하게 정리합니다.</p>
 <figure class="lt-hero">
   <p class="lt-kicker">기존 시술에서 한 단계 더 <b>Upgrade</b></p>
   <h3 class="lt-title">젤르헤어 <span>드롭컷</span></h3>
@@ -1218,6 +1236,15 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   <figcaption>실제 드롭컷 시술 모습(정면) — 오른쪽 원형 확대로 앞머리와 옆 라인을 크게 확인하세요.</figcaption>
   <ul class="lt-keys" aria-label="드롭컷 핵심 요소"><li>#모류교정</li><li>#M자커버펌</li><li>#다운펌(옆)</li><li>#다운펌(뒤)</li></ul>
 </figure>
+  <section class="dcp" aria-labelledby="dcp-title">
+    <p class="dcp-kick">KEY POINTS</p>
+    <h3 class="dcp-title" id="dcp-title">드롭컷 패키지, 3가지 포인트</h3>
+    <ol class="dcp-list">
+      <li class="dcp-item"><span class="dcp-n">01</span><div><b>디자인컷</b><p>둥근 드롭 라인 &amp; 얼굴형에 맞춘 기장 밸런스</p></div></li>
+      <li class="dcp-item"><span class="dcp-n">02</span><div><b>옆·뒤 다운펌</b><p>뜨는 옆선·구레나룻·뒷머리·목덜미를 차분하게 고정</p></div></li>
+      <li class="dcp-item"><span class="dcp-n">03</span><div><b>앞머리 모류교정 · M자 커버펌</b><p>갈라지거나 뜨는 앞머리 뿌리 방향을 아래로 정렬</p></div></li>
+    </ol>
+  </section>
   <section class="lt-ups" aria-label="젤르헤어 드롭컷 업그레이드 포인트">
     <p class="lt-ups-kicker">Upgrade DROP CUT</p>
     <h3 class="lt-ups-title">왜 <em>젤르헤어 드롭컷</em>일까요?</h3>
@@ -2947,9 +2974,9 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#gray-cover"><small>이전 시술</small>← 새치염색</a>
-      <a class="next" href="price.html"><small>다음</small>전체 가격표 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#gray-cover"><small>함께하면 좋은 시술</small>새치염색 →</a>
+      <a class="next" href="price.html#sec-color"><small>함께하면 좋은 시술</small>전체 염색 가격 →</a>
     </div>
   </section>
 </article>
