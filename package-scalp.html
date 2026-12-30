@@ -157,14 +157,16 @@ button{font:inherit}
 .menu-btn .ic-close{display:none}
 .menu-btn[aria-expanded="true"] .ic-open{display:none}
 .menu-btn[aria-expanded="true"] .ic-close{display:block}
-.site-menu{position:fixed;left:0;right:0;top:var(--header-h);z-index:79;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(20,20,50,.14);padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - var(--header-h));overflow:auto}
+.site-menu{position:fixed;left:0;right:0;top:var(--header-h);z-index:79;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(20,20,50,.14);padding:4px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - var(--header-h));overflow:auto}
 .site-menu[hidden]{display:none}
-.site-menu ul{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.site-menu a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--ink)}
-.site-menu a:hover{background:#FCF7FC;color:var(--point)}
-.site-menu .sm-group{grid-column:1/-1;font-size:.72rem;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:10px 10px 4px}
-.site-menu .sm-cta{grid-column:1/-1;margin-top:8px;background:var(--navy);color:#fff;border-radius:12px;justify-content:center;padding:14px}
-.site-menu .sm-cta:hover{background:var(--navy-2);color:#fff}
+.site-menu .sm-group{margin:14px 2px 2px;font-size:.68rem;letter-spacing:.14em;color:var(--muted);font-weight:800;line-height:1.5}
+.site-menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line-soft);font-weight:800;font-size:1rem;letter-spacing:-.02em;color:var(--ink)}
+.site-menu a:hover{color:var(--navy)}
+.site-menu a .sm-d{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:500;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+.site-menu a .sm-d::after{content:"\2192";font-size:.82rem;line-height:1;color:#b9b9c6}
+.site-menu a.sm-cta{margin-top:16px;padding:14px 12px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:.95rem;font-weight:800;justify-content:center}
+.site-menu a.sm-cta:hover{background:var(--navy-2);color:#fff}
+@media (min-width:760px){.site-menu{left:auto;right:0;width:400px;border-left:1px solid var(--line);border-radius:0 0 0 18px}}
 /* ---------- Footer / bottom bar (from ZELE HAIR index) ---------- */
 .site-footer{background:#17182f;color:#c9c9dc;padding:26px 0 22px;font-size:.8rem}
 .footer-brand{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -432,22 +434,15 @@ button{font:inherit}
     </div>
   </div>
   <nav class="site-menu" id="site-menu" hidden aria-label="모바일 메뉴">
-    <ul>
-      <li class="sm-group">남성컷 + 다운펌(옆) + 두피보호제</li>
-      <li><a href="#top">시술 소개</a></li>
-      <li><a href="#why">투웨이 케어</a></li>
-      <li><a href="#detail">클로즈업</a></li>
-      <li><a href="#trust">원장·실장</a></li>
-      <li><a href="#process">3단계 케어</a></li>
-      <li><a href="#book">가격·예약</a></li>
-      <li class="sm-group">ZELE HAIR</li>
-      <li><a href="index.html">홈으로</a></li>
-      <li><a href="index.html#packages">남성 추천 패키지</a></li>
-      <li><a href="treatments.html#down-perm">다운펌 시술 상세</a></li>
-      <li><a href="price.html">가격표</a></li>
-      <li><a href="index.html#visit">오시는 길</a></li>
-      <li><a class="sm-cta" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기</a></li>
-    </ul>
+    <p class="sm-group">시술 · 가격</p>
+    <a href="index.html#treatments"><span class="sm-t">대표 시술</span><span class="sm-d">인기 스타일</span></a>
+    <a href="treatments.html"><span class="sm-t">시술별 상세</span><span class="sm-d">커트 · 펌 · 염색</span></a>
+    <a href="price.html"><span class="sm-t">전체 가격표</span><span class="sm-d">투명 정찰제</span></a>
+    <p class="sm-group">젤르헤어</p>
+    <a href="index.html#stylists"><span class="sm-t">원장 · 현 실장</span><span class="sm-d">소개 · 20년 경력</span></a>
+    <a href="index.html#styles"><span class="sm-t">인스타그램</span><span class="sm-d">실제 시술 사진</span></a>
+    <a href="index.html#visit"><span class="sm-t">오시는 길</span><span class="sm-d">문정동 · 주차</span></a>
+    <a class="sm-cta" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기</a>
   </nav>
 </header>
 

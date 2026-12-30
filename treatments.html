@@ -110,13 +110,16 @@ button{font:inherit}
 .menu-btn .ic-close{display:none}
 .menu-btn[aria-expanded="true"] .ic-open{display:none}
 .menu-btn[aria-expanded="true"] .ic-close{display:block}
-.site-menu{position:fixed;left:0;right:0;top:var(--header-h);z-index:79;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(20,20,50,.14);padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - var(--header-h));overflow:auto}
+.site-menu{position:fixed;left:0;right:0;top:var(--header-h);z-index:79;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(20,20,50,.14);padding:4px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - var(--header-h));overflow:auto}
 .site-menu[hidden]{display:none}
-.site-menu .sm-group{grid-column:1/-1;font-size:.72rem;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:10px 10px 4px}
-.site-menu ul{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.site-menu a{display:flex;align-items:center;justify-content:space-between;padding:12px 10px;border-radius:10px;font-weight:700;font-size:.95rem}
-.site-menu a:hover{background:#f4f4fb;color:var(--point)}
-.site-menu .sm-cta{grid-column:1/-1;margin-top:8px;background:var(--navy);color:#fff;border-radius:12px;justify-content:center;padding:14px}
+.site-menu .sm-group{margin:14px 2px 2px;font-size:.68rem;letter-spacing:.14em;color:var(--muted);font-weight:800;line-height:1.5}
+.site-menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line-soft);font-weight:800;font-size:1rem;letter-spacing:-.02em;color:var(--ink)}
+.site-menu a:hover{color:var(--navy)}
+.site-menu a .sm-d{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:500;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+.site-menu a .sm-d::after{content:"\2192";font-size:.82rem;line-height:1;color:#b9b9c6}
+.site-menu a.sm-cta{margin-top:16px;padding:14px 12px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:.95rem;font-weight:800;justify-content:center}
+.site-menu a.sm-cta:hover{background:var(--navy-2);color:#fff}
+@media (min-width:760px){.site-menu{left:auto;right:0;width:400px;border-left:1px solid var(--line);border-radius:0 0 0 18px}}
 
 /* page head */
 .tr-top{padding:22px 0 10px}
@@ -1129,6 +1132,19 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 .tp-inline,.tpc-safe a{color:var(--point);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .tpc-opt .nm a{display:inline-block;margin-top:2px;font-size:.8rem;line-height:1.45}
 
+/* 2026-12-31 14 새치염색 데미 인포그래픽 · 한 줄 요약 · 두피 디톡스 연계 */
+.gr-info{margin:14px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--acc-line,#e6d2c6);background:#fbf7f0}
+.gr-info img{display:block;width:100%;height:auto}
+.gr-points{margin-top:12px;display:grid;gap:7px}
+.gr-points li{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 11px;border-radius:13px;background:#fff;border:1px solid var(--acc-line,#e6d2c6);box-shadow:0 4px 12px rgba(60,40,20,.05);font-size:.9rem;font-weight:600;line-height:1.45;letter-spacing:-.025em;color:#2c2c3a}
+.gr-points li b{font-weight:800;color:var(--ink)}
+.gr-points li i{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--gold);font-style:normal;font-family:var(--serif);font-size:.72rem;font-weight:700;line-height:1}
+.gr-note{margin-top:12px;font-size:.84rem;line-height:1.72;color:#55555f}
+.gr-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--acc-wash,#fbf5f1);border:1px solid var(--acc-line,#e6d2c6)}
+.gr-link .k{display:block;font-size:.7rem;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+.gr-link b{display:block;margin-top:2px;font-size:.95rem;font-weight:800;letter-spacing:-.025em;color:var(--acc-deep,#4a2a1c)}
+.gr-link .s{display:block;margin-top:2px;font-size:.76rem;line-height:1.5;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -1149,32 +1165,16 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </button>
     </div>
   </div>
-  <nav class="site-menu" id="site-menu" hidden aria-label="메뉴">
-    <ul>
-      <li class="sm-group">시술 상세</li>
-      <li><a href="#drop-cut">드롭컷</a></li>
-      <li><a href="#leaf-perm">리프펌</a></li>
-      <li><a href="#as-perm">애즈펌</a></li>
-      <li><a href="#wind-perm">윈드펌</a></li>
-      <li><a href="#jelly-perm">젤리펌</a></li>
-      <li><a href="#build-perm">빌드펌</a></li>
-      <li><a href="#down-perm">다운펌</a></li>
-      <li><a href="bangs-correction.html">앞머리 모류교정</a></li>
-      <li><a href="#layered-cut">레이어드컷</a></li>
-      <li><a href="#digital-perm">볼륨매직</a></li>
-      <li><a href="#iron-perm">아이롱펌</a></li>
-      <li><a href="#root-perm">뿌리펌</a></li>
-      <li><a href="#see-through-as-perm">시스루 애즈펌</a></li>
-      <li><a href="#gray-cover">새치염색·가르마</a></li>
-      <li><a href="#scalp">두피 디톡스</a></li>
-      <li><a href="price.html">가격표</a></li>
-      <li class="sm-group">ZELE HAIR</li>
-      <li><a href="index.html">홈으로</a></li>
-      <li><a href="director.html">원장님 소개</a></li>
-      <li><a href="story.html">원장님 스토리</a></li>
-      <li><a href="index.html#visit">오시는 길</a></li>
-      <li><a class="sm-cta" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기</a></li>
-    </ul>
+  <nav class="site-menu" id="site-menu" hidden aria-label="모바일 메뉴">
+    <p class="sm-group">시술 · 가격</p>
+    <a href="index.html#treatments"><span class="sm-t">대표 시술</span><span class="sm-d">인기 스타일</span></a>
+    <a href="treatments.html"><span class="sm-t">시술별 상세</span><span class="sm-d">커트 · 펌 · 염색</span></a>
+    <a href="price.html"><span class="sm-t">전체 가격표</span><span class="sm-d">투명 정찰제</span></a>
+    <p class="sm-group">젤르헤어</p>
+    <a href="index.html#stylists"><span class="sm-t">원장 · 현 실장</span><span class="sm-d">소개 · 20년 경력</span></a>
+    <a href="index.html#styles"><span class="sm-t">인스타그램</span><span class="sm-d">실제 시술 사진</span></a>
+    <a href="index.html#visit"><span class="sm-t">오시는 길</span><span class="sm-d">문정동 · 주차</span></a>
+    <a class="sm-cta" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기</a>
   </nav>
 </header>
 
@@ -2596,17 +2596,17 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">레이어드컷 가격</h3>
       <ul class="tpc-main">
-        <li><span class="nm"><b>레이어드컷</b><small>샴푸 · 드라이 포함 · 원장 · 현 실장 동일</small></span><span class="tpc-num">35,000원</span></li>
+        <li><span class="nm"><b>레이어드컷</b><small>샴푸 · 드라이 포함</small></span><span class="tpc-num">35,000원</span></li>
       </ul>
-      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.<br>전체 요금은 <a href="price.html">가격표</a>에서 확인하실 수 있습니다.</p>
+      <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
     <div class="tp-cta">
       <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="bangs-correction.html"><small>이전 시술</small>← 앞머리 모류교정</a>
-      <a class="next" href="#digital-perm"><small>다음 시술</small>볼륨매직 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#root-perm"><small>함께하면 좋은 시술</small>뿌리펌 99,000원 →</a>
+      <a class="next" href="#build-perm"><small>함께하면 좋은 시술</small>빌드펌 →</a>
     </div>
   </section>
 </article>
@@ -2671,12 +2671,6 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
         <li><span class="len-fig duo"><img src="assets/len-short.webp" width="320" height="480" alt="숏 기장 라인 일러스트" loading="lazy" decoding="async"><img src="assets/len-bob.webp" width="320" height="480" alt="보브 기장 라인 일러스트" loading="lazy" decoding="async"></span><span class="nm"><b>숏 &amp; 보브</b><small>턱선까지 · 커트 · 스타일링 포함</small></span><span class="tpc-num">132,000원</span></li>
         <li><span class="len-fig"><img src="assets/len-medium.webp" width="320" height="480" alt="미디엄 기장 라인 일러스트" loading="lazy" decoding="async"></span><span class="nm"><b>미디엄</b><small>쇄골까지</small></span><span class="tpc-num">165,000원</span></li>
         <li><span class="len-fig"><img src="assets/len-long.webp" width="320" height="480" alt="롱 기장 라인 일러스트" loading="lazy" decoding="async"></span><span class="nm"><b>롱</b><small>쇄골 밑~</small></span><span class="tpc-num">198,000원</span></li>
-      </ul>
-      <h4 class="tpc-sub">필요 시 선택</h4>
-      <ul class="tpc-opt">
-        <li><span class="nm">매직셋팅<small>일괄</small></span><span class="tpc-num">250,000원</span></li>
-        <li><span class="nm">복구펌<small>일괄</small></span><span class="tpc-num">250,000원</span></li>
-        <li><span class="nm">모발 클리닉</span><span class="tpc-num">+33,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
@@ -2854,36 +2848,23 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 <article class="tr-panel" id="gray-cover" role="tabpanel" aria-labelledby="tab-gray-cover" hidden style="--point:#7d4a33;--acc:#7d4a33;--acc-2:#b08268;--acc-soft:#f5e9e2;--acc-deep:#4a2a1c;--acc-wash:#fbf5f1;--acc-line:#e6d2c6;--hl:#eeded4">
   <p class="tp-num">14 · GRAY COVER · PART STYLE</p>
   <h2 class="tp-title">새치염색 · 가르마 스타일링 <span class="en" lang="en">GRAY COVER</span></h2>
-  <p class="tp-lead"><strong>데미(DEMI) 염색약</strong>으로 모발의 밝은 톤을 유지하면서 새치를 자연스럽게 커버하고,<br>커트 · 드라이로 가르마 스타일을 정돈합니다.</p>
+  <p class="tp-lead"><strong>데미(DEMI) 새치 컬러</strong>로 밝은 톤을 지키며<br>새치를 자연스럽게 커버합니다.</p>
 
-  <section class="tp-box">
-    <h3>사용 제품 — 데미(DEMI) 염색약</h3>
-    <p>젤르헤어는 <strong>데미(DEMI) 염색약</strong>을 사용합니다.<br>일반 새치염색은 모발이 어둡고 답답하게 덮이기 쉽지만, 데미(DEMI)는 <strong>모발의 밝은 톤을 유지하면서 새치까지 자연스럽게 커버</strong>하는 염색약입니다.</p>
-    <ul class="tp-checks">
-      <li>밝게 염색된 모발에도 자연스러운 톤 밸런스와 윤기 있는 색감을 유지하기 좋습니다.</li>
-      <li>두피 · 모발 상태를 먼저 확인한 뒤 약제 농도와 방치 시간을 맞춤 조절합니다.</li>
-    </ul>
-  </section>
+  <figure class="gr-info">
+    <img src="assets/demi-color-info.webp" width="1200" height="2019" alt="데미(DEMI) 새치 컬러 핵심 설계 인포그래픽 — 01 고명도·선명한 발색: 밝은 톤에서도 새치를 깔끔하게 커버, 02 저알칼리·자극/냄새 저감: 1:2 혼합 처방으로 두피 자극과 냄새 완화, 03 윤기·모발 보호: 치자 추출물 + 18-MEA 유도체로 부드럽고 윤기 있는 마무리" loading="lazy" decoding="async">
+  </figure>
 
-  <section class="tp-box">
-    <h3>이런 분께 추천해요</h3>
-    <ul class="tp-checks">
-      <li>새치를 까맣게 덮지 않고 밝은 톤을 유지하며 커버하고 싶은 분</li>
-      <li>밝게 염색된 모발의 톤 · 윤기를 유지하면서 새치를 정리하고 싶은 분</li>
-      <li>휘는 앞머리와 가르마 라인을 정돈하고 싶은 분</li>
-      <li>아침 손질이 편한 가르마 스타일을 원하는 분</li>
-    </ul>
-  </section>
+  <ul class="gr-points" aria-label="데미(DEMI) 새치 컬러 한 줄 요약">
+    <li><i>01</i><span><b>밝은 톤에서도</b> 새치를 깔끔하게 커버</span></li>
+    <li><i>02</i><span><b>저알칼리 1:2</b> 처방으로 두피 자극 · 냄새 완화</span></li>
+    <li><i>03</i><span><b>치자 추출물 · 18-MEA</b>로 부드럽고 윤기 있게</span></li>
+  </ul>
 
-  <section class="tp-box">
-    <h3>시술 과정</h3>
-    <ol class="tp-steps">
-      <li><strong>커트</strong> 머리 길이와 결을 다듬고 가르마 라인을 잡습니다.</li>
-      <li><strong>두피 · 모발 확인</strong> 두피와 모발 상태를 먼저 확인합니다.</li>
-      <li><strong>데미(DEMI) 염색</strong> 약제 농도와 방치 시간을 맞춤 조절해 밝은 톤을 유지하며 새치를 자연스럽게 커버합니다.</li>
-      <li><strong>드라이 (가르마 스타일링)</strong> 휘는 앞머리를 펴 주고 볼륨을 살려 가르마 스타일로 마무리합니다.</li>
-    </ol>
-  </section>
+  <p class="gr-note">시술 전 두피 · 모발 상태를 확인하고, 원하는 톤에 맞춰 약제 농도와 방치 시간을 조절합니다.<br>커트 · 드라이로 휘는 앞머리와 가르마 라인을 정돈해 아침 손질이 편합니다.</p>
+
+  <a class="gr-link" href="#scalp">
+    <span class="gr-link-tx"><span class="k">함께하면 좋은 관리</span><b>15 두피 디톡스 케어 →</b><span class="s">염색 후 모공 속 잔류 염색약을 부드럽게 녹여 제거</span></span>
+  </a>
 
   <section class="tpc tp-pricebar" aria-label="새치염색 가격과 예약 안내">
     <div class="tpc-card">
