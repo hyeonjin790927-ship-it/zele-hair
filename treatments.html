@@ -1145,7 +1145,6 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 .vm-pair figcaption{padding:6px 8px;font-size:.72rem;font-weight:700;color:var(--muted);text-align:center;background:#fafafd;border-top:1px solid var(--line-soft)}
 .vm-pair-cap{margin-top:6px;text-align:center;font-size:.72rem;color:var(--muted)}
 .tp-inline,.tpc-safe a{color:var(--point);font-weight:800;text-decoration:underline;text-underline-offset:2px}
-.tpc-opt .nm a{display:inline-block;margin-top:2px;font-size:.8rem;line-height:1.45}
 
 /* 2026-12-31 14 새치염색 데미 인포그래픽 · 한 줄 요약 · 두피 디톡스 연계 */
 .gr-info{margin:14px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--acc-line,#e6d2c6);background:#fbf7f0}
@@ -1210,6 +1209,19 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
   .dcm a{padding:16px 15px}
   .dcpr{padding:26px 22px}
 }
+
+/* 2027-01-01 담당자별 예약 버튼 2개 · 예약 안내 · 가격 카드 › 링크 */
+.tp-cta-book .tp-btn{white-space:nowrap;letter-spacing:-.02em}
+.tp-cta-note{margin-top:7px;text-align:center;font-size:.68rem;font-weight:500;line-height:1.55;letter-spacing:-.03em;color:var(--muted)}
+.tp-cta-sub{grid-template-columns:1fr;margin-top:7px}
+.tp-cta-sub .tp-btn,.tpc .tp-cta-sub .tp-btn{min-height:42px;padding:8px 12px;background:transparent;border-color:var(--line);font-size:.82rem;font-weight:700;color:#4c4c60}
+.tpc .tp-cta-sub .tp-btn{border-color:var(--acc-line,#dfe3f6);color:#3f4a6a}
+.tp-cta-sub .tp-btn:hover,.tpc .tp-cta-sub .tp-btn:hover{border-color:var(--point);background:#fff;color:var(--point)}
+.tpc .tp-cta-sub .tp-btn:hover{border-color:var(--acc,#4a5cc9);color:var(--acc,#4a5cc9)}
+.tpc-opt .nm a{display:inline-flex;align-items:center;gap:3px;color:inherit;text-decoration:none}
+.tpc-opt .nm a .tpc-go{flex:0 0 auto;font-size:1.22em;font-weight:800;line-height:1;color:var(--acc,#4a5cc9);transform:translateY(-1px)}
+.tpc-opt .nm a:hover{color:var(--acc,#4a5cc9)}
+.tpc-opt .nm a.tp-inline{display:inline-block;margin-top:2px;font-size:.8rem;line-height:1.45}
 </style>
 </head>
 <body>
@@ -1371,13 +1383,17 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#scalp"><small>이전 시술</small>← 두피 디톡스</a>
-      <a class="next" href="#leaf-perm"><small>다음 시술</small>리프펌 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#iron-perm"><small>함께하면 좋은 시술</small>아이롱펌 →</a>
+      <a class="next" href="#as-perm"><small>함께하면 좋은 시술</small>애즈펌 →</a>
     </div>
   </section>
 </article>
@@ -1539,17 +1555,21 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       <ul class="tpc-opt">
         <li><span class="nm">다운펌(옆)</span><span class="tpc-num">+15,000원</span></li>
         <li><span class="nm">다운펌(뒤)</span><span class="tpc-num">+15,000원</span></li>
-        <li><span class="nm">모류교정</span><span class="tpc-num">+15,000원</span></li>
+        <li><span class="nm"><a href="bangs-correction.html">모류교정<span class="tpc-go" aria-hidden="true">›</span></a></span><span class="tpc-num">+15,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#drop-cut"><small>이전 시술</small>← 드롭컷</a>
-      <a class="next" href="#as-perm"><small>다음 시술</small>애즈펌 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#down-perm"><small>함께하면 좋은 시술</small>다운펌 →</a>
+      <a class="next" href="bangs-correction.html"><small>함께하면 좋은 시술</small>앞머리 모류교정 →</a>
     </div>
   </section>
 </article>
@@ -1690,17 +1710,21 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       <ul class="tpc-opt">
         <li><span class="nm">다운펌(옆)</span><span class="tpc-num">+15,000원</span></li>
         <li><span class="nm">다운펌(뒤)</span><span class="tpc-num">+15,000원</span></li>
-        <li><span class="nm">모류교정</span><span class="tpc-num">+15,000원</span></li>
+        <li><span class="nm"><a href="bangs-correction.html">모류교정<span class="tpc-go" aria-hidden="true">›</span></a></span><span class="tpc-num">+15,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#leaf-perm"><small>이전 시술</small>← 리프펌</a>
-      <a class="next" href="#wind-perm"><small>다음 시술</small>윈드펌 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#down-perm"><small>함께하면 좋은 시술</small>다운펌 →</a>
+      <a class="next" href="bangs-correction.html"><small>함께하면 좋은 시술</small>앞머리 모류교정 →</a>
     </div>
   </section>
 </article>
@@ -1906,19 +1930,23 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <h4 class="tpc-sub">필요 시 선택</h4>
       <ul class="tpc-opt">
-        <li><span class="nm">뿌리펌</span><span class="tpc-num">+99,000원</span></li>
-        <li><span class="nm">모발 클리닉</span><span class="tpc-num">+33,000원</span></li>
-        <li><span class="nm">매직세팅 / 복구펌 (일괄)<small>복구펌 · 잦은 염색으로 인한 손상된 모발 펌</small></span><span class="tpc-num">250,000원</span></li>
+        <li><span class="nm"><a href="#root-perm">뿌리펌<span class="tpc-go" aria-hidden="true">›</span></a></span><span class="tpc-num">+99,000원</span></li>
+        <li><span class="nm"><a href="price.html#sec-clinic">모발 클리닉<span class="tpc-go" aria-hidden="true">›</span></a></span><span class="tpc-num">+33,000원</span></li>
+        <li><span class="nm"><a href="price.html#sec-special">매직세팅 / 복구펌 (일괄)<span class="tpc-go" aria-hidden="true">›</span></a><small>복구펌 · 잦은 염색으로 인한 손상된 모발 펌</small></span><span class="tpc-num">250,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#as-perm"><small>이전 시술</small>← 애즈펌</a>
-      <a class="next" href="#jelly-perm"><small>다음 시술</small>젤리펌 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#root-perm"><small>함께하면 좋은 시술</small>뿌리펌 →</a>
+      <a class="next" href="price.html#sec-clinic"><small>함께하면 좋은 시술</small>모발 클리닉 →</a>
     </div>
   </section>
 </article>
@@ -2116,17 +2144,21 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <h4 class="tpc-sub">필요 시 선택</h4>
       <ul class="tpc-opt">
-        <li><span class="nm">모발 클리닉</span><span class="tpc-num">+33,000원</span></li>
+        <li><span class="nm"><a href="price.html#sec-clinic">모발 클리닉<span class="tpc-go" aria-hidden="true">›</span></a></span><span class="tpc-num">+33,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 톡톡 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#wind-perm"><small>이전 시술</small>← 윈드펌</a>
-      <a class="next" href="#build-perm"><small>다음 시술</small>빌드펌 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="price.html#sec-clinic"><small>함께하면 좋은 시술</small>모발 클리닉 →</a>
+      <a class="next" href="#scalp"><small>함께하면 좋은 시술</small>두피 디톡스 →</a>
     </div>
   </section>
 </article>
@@ -2489,18 +2521,22 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <h4 class="tpc-sub">필요 시 선택</h4>
       <ul class="tpc-opt">
-        <li><span class="nm">뿌리펌</span><span class="tpc-num">+99,000원</span></li>
-        <li><span class="nm">모발 클리닉</span><span class="tpc-num">+33,000원</span></li>
+        <li><span class="nm"><a href="#root-perm">뿌리펌<span class="tpc-go" aria-hidden="true">›</span></a></span><span class="tpc-num">+99,000원</span></li>
+        <li><span class="nm"><a href="price.html#sec-clinic">모발 클리닉<span class="tpc-go" aria-hidden="true">›</span></a></span><span class="tpc-num">+33,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 톡톡 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#jelly-perm"><small>이전 시술</small>← 젤리펌</a>
-      <a class="next" href="#down-perm"><small>다음 시술</small>다운펌 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#root-perm"><small>함께하면 좋은 시술</small>뿌리펌 →</a>
+      <a class="next" href="price.html#sec-clinic"><small>함께하면 좋은 시술</small>모발 클리닉 →</a>
     </div>
   </section>
 </article>
@@ -2589,9 +2625,17 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
+    </div>
+    <div class="tp-prevnext tp-combo">
+      <a href="#leaf-perm"><small>함께하면 좋은 시술</small>리프펌 →</a>
+      <a class="next" href="#as-perm"><small>함께하면 좋은 시술</small>애즈펌 →</a>
     </div>
     <p class="tpc-more"><a href="price.html#sec-mens">전체 가격표 보기 <span aria-hidden="true">→</span></a></p>
   </section>
@@ -2671,8 +2715,12 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
     <div class="tp-prevnext tp-combo">
@@ -2745,8 +2793,12 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
     <div class="tp-prevnext tp-combo">
@@ -2800,13 +2852,17 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#digital-perm"><small>이전 시술</small>← 볼륨매직</a>
-      <a class="next" href="#root-perm"><small>다음 시술</small>뿌리펌 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="bangs-correction.html"><small>함께하면 좋은 시술</small>앞머리 모류교정 →</a>
+      <a class="next" href="#root-perm"><small>함께하면 좋은 시술</small>뿌리펌 →</a>
     </div>
   </section>
 </article>
@@ -2844,13 +2900,17 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#iron-perm"><small>이전 시술</small>← 아이롱펌</a>
-      <a class="next" href="#see-through-as-perm"><small>다음 시술</small>시스루 애즈펌 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#layered-cut"><small>함께하면 좋은 시술</small>레이어드컷 →</a>
+      <a class="next" href="#digital-perm"><small>함께하면 좋은 시술</small>볼륨매직 →</a>
     </div>
   </section>
 </article>
@@ -2900,13 +2960,17 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 
   <div class="tp-tip"><strong>젤르헤어 포인트</strong> 자라서 뭉친 머리는 투블럭 커트로 옆·뒤를 깔끔하게 정리하고, 윗머리는 볼륨펌으로 살려 손질이 편한 상태로 마무리합니다.</div>
 
-  <div class="tp-cta">
-    <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+  <div class="tp-cta tp-cta-book">
+    <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+    <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+  </div>
+  <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+  <div class="tp-cta tp-cta-sub">
     <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
   </div>
-  <div class="tp-prevnext">
-    <a href="#root-perm"><small>이전 시술</small>← 뿌리펌</a>
-    <a class="next" href="#gray-cover"><small>다음 시술</small>새치염색 →</a>
+  <div class="tp-prevnext tp-combo">
+    <a href="#as-perm"><small>함께하면 좋은 시술</small>애즈펌 →</a>
+    <a class="next" href="#down-perm"><small>함께하면 좋은 시술</small>다운펌 →</a>
   </div>
 </article>
 
@@ -2948,18 +3012,22 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <h4 class="tpc-sub">필요 시 선택</h4>
       <ul class="tpc-opt">
-        <li><span class="nm">두피 디톡스 케어<a class="tp-inline" href="#scalp">15 두피 디톡스 보기 →</a><small>염색과 함께 진행 시 · 약 20분 추가</small></span><span class="tpc-num">33,000원</span></li>
+        <li><span class="nm"><a href="#scalp">두피 디톡스 케어<span class="tpc-go" aria-hidden="true">›</span></a><small>염색과 함께 진행 시 · 약 20분 추가</small></span><span class="tpc-num">33,000원</span></li>
         <li><span class="nm">탈색 · 컬러<small>원하는 컬러에 따라</small></span><span class="tpc-num">상담 시 안내</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
-    <div class="tp-prevnext">
-      <a href="#see-through-as-perm"><small>이전 시술</small>← 시스루 애즈펌</a>
-      <a class="next" href="#scalp"><small>다음 시술</small>두피 디톡스 →</a>
+    <div class="tp-prevnext tp-combo">
+      <a href="#scalp"><small>함께하면 좋은 시술</small>두피 디톡스 →</a>
+      <a class="next" href="price.html#sec-color"><small>함께하면 좋은 시술</small>전체 염색 가격 →</a>
     </div>
   </section>
 </article>
@@ -3009,8 +3077,12 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
-    <div class="tp-cta">
-      <a class="tp-btn tp-btn-primary" href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약</a>
+    <div class="tp-cta tp-cta-book">
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a>
+      <a class="tp-btn tp-btn-primary" href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a>
+    </div>
+    <p class="tp-cta-note">예약 화면에서 날짜 선택 후 해당 시술 메뉴를 골라 주세요</p>
+    <div class="tp-cta tp-cta-sub">
       <a class="tp-btn" href="https://talk.naver.com/w46adw?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener">네이버 문의</a>
     </div>
     <div class="tp-prevnext tp-combo">
@@ -3094,24 +3166,37 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       }
     });
   });
+  function jumpToPanel(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var hd = document.querySelector('.site-header'), bar = document.querySelector('.tabbar');
+    var off = (hd ? hd.offsetHeight : 58) + (bar ? bar.offsetHeight : 48) + 6;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - off;
+    window.scrollTo({top: Math.max(0, y), behavior: 'auto'});
+  }
   function fromHash(){
     var h = (location.hash || '').replace('#','');
     if(h === 'bangs-correction'){ location.replace('bangs-correction.html'); return; }
     if(h === 'price-sheet'){ location.replace('price.html'); return; }
     if(h && ids.indexOf(h) !== -1){
       activate(h, {center:true});
-      setTimeout(function(){
-        var el = document.getElementById(h);
-        if(!el) return;
-        var hd = document.querySelector('.site-header'), bar = document.querySelector('.tabbar');
-        var off = (hd ? hd.offsetHeight : 58) + (bar ? bar.offsetHeight : 48) + 6;
-        var y = el.getBoundingClientRect().top + window.pageYOffset - off;
-        window.scrollTo({top: Math.max(0, y), behavior: 'auto'});
-      }, 30);
+      setTimeout(function(){ jumpToPanel(h); }, 30);
     }
-    else activate(DEFAULT_ID, {});
+    else if(!ids.some(function(id){ var p = document.getElementById(id); return p && !p.hidden; })){
+      activate(DEFAULT_ID, {});
+    }
   }
   window.addEventListener('hashchange', fromHash);
+  /* 같은 페이지 안의 해시 링크(함께하면 좋은 시술 · 가격 카드 ›) → 해당 탭 활성화 + 이동 */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = (a.getAttribute('href') || '').slice(1);
+    if(!id || id === 'main' || ids.indexOf(id) === -1) return;
+    e.preventDefault();
+    activate(id, {hash:true, center:true});
+    jumpToPanel(id);
+  });
   fromHash();
 })();
 </script>
