@@ -214,6 +214,20 @@
     </image:image>
   </url>
   <url>
+    <loc>https://zelehair.kr/story-hyun.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/hyun-salon-work.webp</image:loc>
+      <image:title>현 실장 — 젤르헤어 시술 현장</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/hyun-cello-life.webp</image:loc>
+      <image:title>현 실장 — 첼로 연주</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://zelehair.kr/director.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
