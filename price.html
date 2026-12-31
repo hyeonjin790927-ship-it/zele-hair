@@ -114,6 +114,14 @@ th,td{padding:0}
 .len-cell img{width:46px;height:69px;object-fit:contain;flex:0 0 auto}
 .len-cell .txt b{display:block;font-size:15px;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
 .len-cell .txt span{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+/* 2026-12-31 기장별 가로 4칸 1줄 그리드 (04 염색 · 05 신데렐라 클리닉) */
+.len-cap{margin:-2px 2px 8px;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.len-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.len-col{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:10px 1px 9px;border-radius:12px;background:var(--ivory);border:1px solid var(--line)}
+.len-col img{height:50px;width:auto;margin-bottom:5px}
+.len-col b{font-size:13.5px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--esp)}
+.len-col .crit{margin-top:1px;font-size:10.5px;font-weight:500;letter-spacing:0;line-height:1.35;color:var(--muted);white-space:nowrap}
+.len-col .price{margin-top:5px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--esp);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* List */
 .list{display:grid;grid-template-columns:1fr auto;align-items:baseline}
@@ -197,7 +205,7 @@ th,td{padding:0}
       <thead><tr><th class="name" scope="col">기장</th><th class="num" scope="col">일반펌</th><th class="num" scope="col">열펌</th></tr></thead>
       <tbody>
         <tr>
-          <td><div class="len-cell"><img src="assets/len-short.webp" width="46" height="69" alt="" decoding="async"><div class="txt"><b>숏</b><span>턱선까지</span></div></div></td>
+          <td><div class="len-cell"><img src="assets/len-short.webp" width="46" height="69" alt="" decoding="async"><div class="txt"><b>숏</b><span>턱선 위</span></div></div></td>
           <td class="num">77,000</td><td class="num">132,000</td>
         </tr>
         <tr>
@@ -247,28 +255,13 @@ th,td{padding:0}
   <!-- 04 염색 -->
   <section class="card" id="sec-color" aria-labelledby="h-color">
     <div class="sec-head"><span class="num">04</span><h2 id="h-color">염색</h2><span class="note">원장 · 현 실장 동일</span></div>
-    <table class="tbl-perm tbl-len" aria-label="염색 가격 — 기장별 전체염색">
-      <colgroup><col><col style="width:86px"></colgroup>
-      <thead><tr><th class="name" scope="col">기장</th><th class="num" scope="col">전체염색</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><div class="len-cell"><img src="assets/len-short.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>숏</b><span>턱선까지</span></div></div></td>
-          <td class="num">77,000</td>
-        </tr>
-        <tr>
-          <td><div class="len-cell"><img src="assets/len-bob.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>보브</b><span>턱선까지</span></div></div></td>
-          <td class="num">99,000</td>
-        </tr>
-        <tr>
-          <td><div class="len-cell"><img src="assets/len-medium.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>미디엄</b><span>쇄골까지</span></div></div></td>
-          <td class="num">120,000</td>
-        </tr>
-        <tr>
-          <td><div class="len-cell"><img src="assets/len-long.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>롱</b><span>쇄골 밑~</span></div></div></td>
-          <td class="num">160,000~</td>
-        </tr>
-      </tbody>
-    </table>
+    <p class="len-cap">기장별 전체염색</p>
+    <ul class="len-grid" aria-label="염색 가격 — 기장별 전체염색">
+      <li class="len-col"><img src="assets/len-short.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><b>숏</b><span class="crit">턱선 위</span><span class="price">77,000</span></li>
+      <li class="len-col"><img src="assets/len-bob.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><b>보브</b><span class="crit">턱선까지</span><span class="price">99,000</span></li>
+      <li class="len-col"><img src="assets/len-medium.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><b>미디엄</b><span class="crit">쇄골까지</span><span class="price">120,000</span></li>
+      <li class="len-col"><img src="assets/len-long.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><b>롱</b><span class="crit">쇄골 밑~</span><span class="price">160,000~</span></li>
+    </ul>
   </section>
 
   <!-- 05 클리닉 -->
@@ -279,37 +272,22 @@ th,td{padding:0}
       <div class="it"><div class="nm">두피 디톡스 케어<small>단독 진행 · 염색 등 시술과 함께 33,000</small></div><div class="pv">55,000</div></div>
     </div>
     <h3 class="subhead">신데렐라 클리닉<span>기장별</span></h3>
-    <table class="tbl-perm tbl-len" aria-label="신데렐라 클리닉 기장별 가격">
-      <colgroup><col><col style="width:86px"></colgroup>
-      <tbody>
-        <tr>
-          <td><div class="len-cell"><img src="assets/len-short.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>숏</b><span>턱선까지</span></div></div></td>
-          <td class="num">110,000</td>
-        </tr>
-        <tr>
-          <td><div class="len-cell"><img src="assets/len-bob.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>보브</b><span>턱선까지</span></div></div></td>
-          <td class="num">132,000</td>
-        </tr>
-        <tr>
-          <td><div class="len-cell"><img src="assets/len-medium.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>미디엄</b><span>쇄골까지</span></div></div></td>
-          <td class="num">165,000</td>
-        </tr>
-        <tr>
-          <td><div class="len-cell"><img src="assets/len-long.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><div class="txt"><b>롱</b><span>쇄골 밑~</span></div></div></td>
-          <td class="num">198,000</td>
-        </tr>
-      </tbody>
-    </table>
+    <ul class="len-grid" aria-label="신데렐라 클리닉 기장별 가격">
+      <li class="len-col"><img src="assets/len-short.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><b>숏</b><span class="crit">턱선 위</span><span class="price">110,000</span></li>
+      <li class="len-col"><img src="assets/len-bob.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><b>보브</b><span class="crit">턱선까지</span><span class="price">132,000</span></li>
+      <li class="len-col"><img src="assets/len-medium.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><b>미디엄</b><span class="crit">쇄골까지</span><span class="price">165,000</span></li>
+      <li class="len-col"><img src="assets/len-long.webp" width="46" height="69" alt="" loading="lazy" decoding="async"><b>롱</b><span class="crit">쇄골 밑~</span><span class="price">198,000</span></li>
+    </ul>
   </section>
 
   <!-- 06 남성 추천 패키지 -->
   <section class="card" id="sec-mens" aria-labelledby="h-mens">
-    <div class="sec-head"><span class="num">06</span><h2 id="h-mens">남성 추천 패키지</h2><span class="note">커트 포함</span></div>
+    <div class="sec-head"><span class="num">06</span><h2 id="h-mens">남성 다운펌 패키지</h2><span class="note">커트 포함</span></div>
     <div class="list">
       <div class="it"><div class="nm">남성컷 + 다운펌(옆)</div><div class="pv">45,000</div></div>
       <div class="it"><div class="nm">남성컷 + 다운펌(옆) + 두피보호제</div><div class="pv">50,000</div></div>
-      <div class="it"><div class="nm">남성컷 + 다운펌(옆 + 윗머리)</div><div class="pv">60,000</div></div>
-      <div class="it"><div class="nm">남성컷 + 다운펌(옆 + 뒷머리)</div><div class="pv">60,000</div></div>
+      <div class="it"><div class="nm">남성컷 + 다운펌(옆 + 위)</div><div class="pv">60,000</div></div>
+      <div class="it"><div class="nm">남성컷 + 다운펌(옆 + 뒤)</div><div class="pv">60,000</div></div>
       <div class="it"><div class="nm">남성컷 + 다운펌(옆) + 모류교정</div><div class="pv">60,000</div></div>
       <div class="it"><div class="nm">남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌</div><div class="pv">75,000</div></div>
       <div class="it"><div class="nm">드롭컷 풀 패키지<small>컷 + 다운펌(옆&amp;뒤) + 모류교정</small></div><div class="pv">75,000</div></div>
