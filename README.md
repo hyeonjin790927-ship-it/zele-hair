@@ -1,7 +1,7 @@
 # 젤르헤어 (ZELE HAIR) 공식 원페이지 웹사이트
 
 서울 송파구 문정동 헤어살롱 **젤르헤어(ZELE HAIR)** 공식 원페이지 웹사이트입니다.
-GitHub Pages로 배포됩니다: <https://hyeonjin790927-ship-it.github.io/zele-hair/>
+GitHub Pages로 배포됩니다: <https://zelehair.kr/>
 
 ## 구성
 

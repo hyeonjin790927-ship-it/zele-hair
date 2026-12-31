@@ -22,23 +22,23 @@
 
 ## 대표 시술 (15종)
 
-- [드롭컷](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#drop-cut) — 맨즈 숏컷 · M자 커버 시그니처
-- [리프펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#leaf-perm) — 남성 미디움 · 리프 컷 + 펌
-- [댄디펌·애즈펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#as-perm) — 남성 미디움 · 시스루 애즈펌
-- [윈드펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#wind-perm) — 중단발 레이어드 · 현 실장
-- [젤리펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#jelly-perm) — 여성 롱 · 탄력 S컬 · 현 실장
-- [빌드펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#build-perm) — 여성 롱 · 볼륨 빌드업 · 현 실장
-- [다운펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#down-perm) — 옆·윗머리·뒤 다운펌
-- [앞머리 모류교정](https://hyeonjin790927-ship-it.github.io/zele-hair/bangs-correction.html)
-- [레이어드컷](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#layered-cut)
-- [볼륨매직](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#digital-perm)
-- [아이롱펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#iron-perm)
-- [뿌리펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#root-perm)
-- [시스루 애즈펌](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#see-through-as-perm)
-- [새치염색 · 가르마 스타일링](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#gray-cover)
-- [두피 디톡스 케어](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html#scalp)
+- [드롭컷](https://zelehair.kr/treatments.html#drop-cut) — 맨즈 숏컷 · M자 커버 시그니처
+- [리프펌](https://zelehair.kr/treatments.html#leaf-perm) — 남성 미디움 · 리프 컷 + 펌
+- [댄디펌·애즈펌](https://zelehair.kr/treatments.html#as-perm) — 남성 미디움 · 시스루 애즈펌
+- [윈드펌](https://zelehair.kr/treatments.html#wind-perm) — 중단발 레이어드 · 현 실장
+- [젤리펌](https://zelehair.kr/treatments.html#jelly-perm) — 여성 롱 · 탄력 S컬 · 현 실장
+- [빌드펌](https://zelehair.kr/treatments.html#build-perm) — 여성 롱 · 볼륨 빌드업 · 현 실장
+- [다운펌](https://zelehair.kr/treatments.html#down-perm) — 옆·윗머리·뒤 다운펌
+- [앞머리 모류교정](https://zelehair.kr/bangs-correction.html)
+- [레이어드컷](https://zelehair.kr/treatments.html#layered-cut)
+- [볼륨매직](https://zelehair.kr/treatments.html#digital-perm)
+- [아이롱펌](https://zelehair.kr/treatments.html#iron-perm)
+- [뿌리펌](https://zelehair.kr/treatments.html#root-perm)
+- [시스루 애즈펌](https://zelehair.kr/treatments.html#see-through-as-perm)
+- [새치염색 · 가르마 스타일링](https://zelehair.kr/treatments.html#gray-cover)
+- [두피 디톡스 케어](https://zelehair.kr/treatments.html#scalp)
 
-두피 클리닉·헤어스파도 함께 합니다. 시술별 원리·추천 대상·과정·손질 팁·가격은 [시술 상세·원리 가이드](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html)에서 확인할 수 있습니다.
+두피 클리닉·헤어스파도 함께 합니다. 시술별 원리·추천 대상·과정·손질 팁·가격은 [시술 상세·원리 가이드](https://zelehair.kr/treatments.html)에서 확인할 수 있습니다.
 
 ## 가격표 (2026년 12월 네이버 플레이스 가격표 기준)
 
@@ -81,11 +81,11 @@
 
 ## 공식 페이지
 
-- [홈](https://hyeonjin790927-ship-it.github.io/zele-hair/): 대표 시술·실제 스타일·시술 가격표·오시는 길·자주 묻는 질문
-- [시술 상세·원리 가이드](https://hyeonjin790927-ship-it.github.io/zele-hair/treatments.html): 시술별 원리·추천 대상·시술 과정·손질 팁·가격
-- [원장님 소개](https://hyeonjin790927-ship-it.github.io/zele-hair/director.html): 조현진 대표원장의 진정성·따뜻함·전문성·약속
-- [원장님 스토리](https://hyeonjin790927-ship-it.github.io/zele-hair/story.html): 해외 5년과 라이프 사진 앨범
-- [사이트맵](https://hyeonjin790927-ship-it.github.io/zele-hair/sitemap.xml)
+- [홈](https://zelehair.kr/): 대표 시술·실제 스타일·시술 가격표·오시는 길·자주 묻는 질문
+- [시술 상세·원리 가이드](https://zelehair.kr/treatments.html): 시술별 원리·추천 대상·시술 과정·손질 팁·가격
+- [원장님 소개](https://zelehair.kr/director.html): 조현진 대표원장의 진정성·따뜻함·전문성·약속
+- [원장님 스토리](https://zelehair.kr/story.html): 해외 5년과 라이프 사진 앨범
+- [사이트맵](https://zelehair.kr/sitemap.xml)
 
 ## 공식 채널
 
