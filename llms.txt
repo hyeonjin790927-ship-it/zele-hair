@@ -28,7 +28,7 @@
 - [윈드펌](https://zelehair.kr/treatments.html#wind-perm) — 중단발 레이어드 · 현 실장
 - [젤리펌](https://zelehair.kr/treatments.html#jelly-perm) — 여성 롱 · 탄력 S컬 · 현 실장
 - [빌드펌](https://zelehair.kr/treatments.html#build-perm) — 여성 롱 · 볼륨 빌드업 · 현 실장
-- [다운펌](https://zelehair.kr/treatments.html#down-perm) — 옆·윗머리·뒤 다운펌
+- [다운펌](https://zelehair.kr/treatments.html#down-perm) — 옆·위·뒤 다운펌
 - [앞머리 모류교정](https://zelehair.kr/bangs-correction.html)
 - [레이어드컷](https://zelehair.kr/treatments.html#layered-cut)
 - [볼륨매직](https://zelehair.kr/treatments.html#digital-perm)
@@ -40,7 +40,7 @@
 
 두피 클리닉·헤어스파도 함께 합니다. 시술별 원리·추천 대상·과정·손질 팁·가격은 [시술 상세·원리 가이드](https://zelehair.kr/treatments.html)에서 확인할 수 있습니다.
 
-## 가격표 (2026년 12월 네이버 플레이스 가격표 기준)
+## 가격표 (2027년 1월 네이버 플레이스 가격표 기준)
 
 모발 상태·기장에 따라 달라질 수 있으며, 정확한 금액은 상담 시 안내합니다.
 
@@ -73,8 +73,8 @@
 
 - 남성컷 + 다운펌(옆): 45,000원
 - 남성컷 + 다운펌(옆) + 두피보호제: 50,000원
-- 남성컷 + 다운펌(옆 + 윗머리): 60,000원
-- 남성컷 + 다운펌(옆 + 뒷머리): 60,000원
+- 남성컷 + 다운펌(옆 + 위): 60,000원
+- 남성컷 + 다운펌(옆 + 뒤): 60,000원
 - 남성컷 + 다운펌(옆) + 모류교정: 60,000원
 - 남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌: 75,000원
 - 드롭컷 풀 패키지(컷 + 다운펌(옆&뒤) + 모류교정): 75,000원
