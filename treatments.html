@@ -1223,29 +1223,74 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 .tpc-opt .nm a:hover{color:var(--acc,#4a5cc9)}
 .tpc-opt .nm a.tp-inline{display:inline-block;margin-top:2px;font-size:.8rem;line-height:1.45}
 
-/* 2027-01-01 12 뿌리펌 — 메인 배너(젤르 배경) · BEFORE/AFTER 비교 */
-#root-perm .rp-hero{margin:16px 0 0;border-radius:20px;overflow:hidden;background:#f3f5f1;border:1px solid var(--acc-line,#d6e3cd);box-shadow:0 12px 28px rgba(47,74,42,.10)}
-#root-perm .rp-hero img{display:block;width:100%;height:auto}
-#root-perm .rp-hero figcaption{display:flex;align-items:center;gap:7px;padding:10px 13px;font-size:.8rem;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#33402e;background:var(--acc-wash,#f6faf3);border-top:1px solid var(--acc-line,#d6e3cd)}
-#root-perm .rp-tag{flex:0 0 auto;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:.64rem;font-weight:800;letter-spacing:.1em;line-height:1;color:#fff}
-#root-perm .rp-tag.now{background:var(--acc,#5b7a52)}
-#root-perm .rp-tag.pre{background:#6f6f7a}
-#root-perm .rp-ba{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-soft)}
-#root-perm .rp-kick{font-family:var(--serif);font-weight:700;letter-spacing:.16em;font-size:.72rem;line-height:1.4;color:var(--acc,#5b7a52)}
-#root-perm .rp-h{margin-top:3px;font-weight:800;font-size:1.24rem;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
-#root-perm .rp-h em{font-style:normal;color:var(--acc,#5b7a52)}
-#root-perm .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-#root-perm .rp-shot{display:flex;flex-direction:column;margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--acc-line,#d6e3cd)}
-#root-perm .rp-shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-#root-perm .rp-shot figcaption{flex:1 1 auto;display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:.8rem;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:#33402e;background:var(--acc-wash,#f6faf3);border-top:1px solid var(--acc-line,#d6e3cd)}
-#root-perm .rp-diff{display:flex;flex-direction:column;justify-content:center;border-radius:16px;padding:13px 12px;background:var(--acc-soft,#e8f0e2);border:1px solid var(--acc-line,#d6e3cd)}
-#root-perm .rp-diff p{font-size:.82rem;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:var(--acc-deep,#2f4a2a)}
-#root-perm .rp-diff ul{margin-top:7px;display:grid;gap:6px}
-#root-perm .rp-diff li{position:relative;padding-left:11px;font-size:.78rem;line-height:1.5;letter-spacing:-.02em;color:#33402e}
-#root-perm .rp-diff li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--acc,#5b7a52)}
-#root-perm .rp-diff li b{font-weight:800;color:var(--acc-deep,#2f4a2a)}
-#root-perm .tp-tip{background:var(--acc-wash,#f6faf3);border-color:var(--acc-line,#d6e3cd);color:#2f3d2b}
-@media (min-width:760px){#root-perm .rp-grid{gap:12px}}
+/* 2027-01-01 12 뿌리펌 · 리팅 스타일 리뉴얼 — 두상 중심 크롭 히어로 · REAL REVIEW · 상세내역 (아이보리·버건디·골드) */
+#root-perm{--rp-gold:#b48a4f;--rp-line:#ead8c2;--rp-ivory:#fbf6ee;--rp-ink:#2b211b;--rp-mut:#7c6f66}
+#root-perm .tp-title .en{color:#b48a4f}
+#root-perm .tp-lead strong{color:var(--acc,#8b223d)}
+#root-perm .rp-hero{margin:16px 0 0}
+#root-perm .rp-hero-img{margin:0;border-radius:22px;overflow:hidden;background:#f1ebe1;border:1px solid var(--rp-line);box-shadow:0 14px 30px rgba(90,19,39,.12)}
+#root-perm .rp-hero-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+#root-perm .rp-ba-cards{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:9px;width:calc(100% - 30px);margin:-58px auto 0}
+#root-perm .rp-ba-card{position:relative;margin:0;border-radius:15px;overflow:hidden;background:#fff;border:1px solid var(--rp-line);box-shadow:0 12px 24px rgba(60,23,33,.22)}
+#root-perm .rp-ba-card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+#root-perm .rp-ba-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;height:34px;padding-bottom:2px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(252,247,240,.9) 42%,rgba(252,247,240,.97) 100%);font-size:.8rem;font-weight:800;letter-spacing:-.01em;line-height:1;color:#6d6570}
+#root-perm .rp-ba-bar.now{color:var(--acc-deep,#5a1327)}
+#root-perm .rp-ba-bar::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;margin-right:5px}
+#root-perm .rp-hero figcaption{margin-top:11px;text-align:center;font-size:.8rem;line-height:1.55;letter-spacing:-.01em;color:#5e534d}
+#root-perm .rp-hero figcaption b{font-family:var(--serif);font-weight:700;letter-spacing:.14em;font-size:.74rem;color:var(--acc,#8b223d);margin-right:4px}
+#root-perm .rp-k{font-family:var(--serif);font-weight:700;letter-spacing:.22em;font-size:.76rem;line-height:1.4;color:var(--acc,#8b223d);text-transform:uppercase;text-align:center}
+#root-perm .rp-h{margin-top:4px;font-weight:800;font-size:1.34rem;letter-spacing:-.03em;line-height:1.34;color:var(--rp-ink);text-align:center}
+#root-perm .rp-h em{font-style:normal;color:var(--acc,#8b223d)}
+#root-perm .rp-review .rp-h{margin-top:6px;font-size:1.66rem;letter-spacing:-.04em}
+#root-perm .rp-sub{margin-top:6px;text-align:center;font-size:.86rem;line-height:1.6;letter-spacing:-.01em;color:#5c514b}
+#root-perm .rp-sub b{font-weight:800;color:var(--acc-deep,#5a1327)}
+#root-perm .rp-review{margin-top:28px;padding-top:24px;border-top:1px solid var(--rp-line)}
+#root-perm .rp-rv-list{display:grid;gap:16px;margin-top:16px}
+#root-perm .rp-rv{margin:0;text-align:left}
+#root-perm .rp-rv-card{position:relative;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--rp-line);box-shadow:0 12px 26px rgba(90,19,39,.10)}
+#root-perm .rp-rv-imgs{position:relative;display:grid;grid-template-columns:1fr 1fr}
+#root-perm .rp-rv-imgs img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+#root-perm .rp-rv-imgs::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-.5px;background:var(--rp-line)}
+#root-perm .rp-rv-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:26px 13px 11px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(252,247,240,.88) 55%,rgba(252,247,240,.97) 100%);font-size:.82rem;font-weight:800;letter-spacing:-.01em;line-height:1;color:#6d6570}
+#root-perm .rp-rv-bar .now{color:var(--acc-deep,#5a1327)}
+#root-perm .rp-rv-bar span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;margin-right:5px;vertical-align:1px}
+#root-perm .rp-rv figcaption{margin-top:8px;padding:0 4px;font-size:.82rem;font-weight:700;line-height:1.5;letter-spacing:-.01em;color:#463b36}
+#root-perm .rp-rv figcaption b{font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:.76rem;color:var(--rp-gold);margin-right:5px}
+#root-perm .rp-rv-note{margin-top:14px;text-align:center;font-size:.72rem;line-height:1.55;color:#8b8078}
+#root-perm .rp-sec{margin-top:26px;padding-top:22px;border-top:1px solid var(--rp-line)}
+#root-perm .rp-points{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+#root-perm .rp-points li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:13px 5px 12px;border-radius:16px;background:var(--rp-ivory);border:1px solid var(--rp-line);text-align:center}
+#root-perm .rp-pt-n{font-family:var(--serif);font-weight:700;letter-spacing:.06em;font-size:.92rem;line-height:1;color:var(--rp-gold)}
+#root-perm .rp-points b{margin-top:3px;font-weight:800;font-size:.88rem;letter-spacing:-.03em;line-height:1.3;color:var(--acc-deep,#5a1327)}
+#root-perm .rp-pt-d{font-size:.72rem;line-height:1.45;color:#5c514b;word-break:keep-all}
+#root-perm .rp-recs{display:grid;gap:7px;margin-top:14px}
+#root-perm .rp-recs li{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border-radius:14px;background:var(--rp-ivory);border:1px solid var(--rp-line)}
+#root-perm .rp-rec-n{flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:.92rem;letter-spacing:.04em;line-height:1.55;color:var(--rp-gold)}
+#root-perm .rp-recs p{font-size:.9rem;line-height:1.55;letter-spacing:-.02em;color:#3d3531}
+#root-perm .rp-recs p b{font-weight:800;color:var(--acc-deep,#5a1327)}
+#root-perm .rp-tech{display:grid;gap:8px;margin-top:14px;counter-reset:rp-ti}
+#root-perm .rp-tech li{position:relative;padding:12px 13px 12px 46px;border-radius:14px;background:var(--rp-ivory);border:1px solid var(--rp-line);counter-increment:rp-ti}
+#root-perm .rp-tech li::before{content:counter(rp-ti,decimal-leading-zero);position:absolute;left:13px;top:11px;font-family:var(--serif);font-weight:700;font-size:1.02rem;line-height:1.2;color:var(--rp-gold)}
+#root-perm .rp-tech b{display:block;font-weight:800;font-size:.98rem;letter-spacing:-.025em;line-height:1.4;color:var(--acc-deep,#5a1327)}
+#root-perm .rp-tech b small{font-family:var(--serif);font-weight:600;font-size:.82em;letter-spacing:.03em;color:var(--rp-gold);margin-left:3px}
+#root-perm .rp-tech p{margin-top:3px;font-size:.86rem;line-height:1.62;letter-spacing:-.01em;color:#443b36}
+#root-perm .rp-steps{display:grid;gap:8px;margin-top:14px}
+#root-perm .rp-steps li{position:relative;padding:12px 14px 13px;border-radius:14px;background:#fff;border:1px solid var(--rp-line);border-left:3px solid var(--acc,#8b223d);box-shadow:0 4px 12px rgba(90,19,39,.04)}
+#root-perm .rp-step-n{display:inline-block;font-family:var(--serif);font-weight:700;letter-spacing:.14em;font-size:.72rem;line-height:1;color:var(--rp-gold)}
+#root-perm .rp-steps h4{margin-top:4px;font-weight:800;font-size:1rem;letter-spacing:-.025em;line-height:1.4;color:var(--rp-ink)}
+#root-perm .rp-steps p{margin-top:4px;font-size:.86rem;line-height:1.62;letter-spacing:-.01em;color:#443b36}
+#root-perm .rp-care{display:grid;gap:7px;margin-top:14px}
+#root-perm .rp-care li{position:relative;padding:11px 13px 11px 36px;border-radius:14px;background:var(--rp-ivory);border:1px solid var(--rp-line);font-size:.88rem;line-height:1.6;letter-spacing:-.01em;color:#443b36}
+#root-perm .rp-care li::before{content:"\2713";position:absolute;left:13px;top:10px;font-weight:800;font-size:.9rem;color:var(--rp-gold)}
+#root-perm .rp-care b{font-weight:800;color:var(--acc-deep,#5a1327);margin-right:3px}
+#root-perm .tp-tip{margin-top:20px;background:var(--rp-ivory);border-color:var(--rp-line);color:#3d332e}
+#root-perm .tp-tip strong{color:var(--acc,#8b223d)}
+@media (min-width:760px){
+  #root-perm .rp-ba-cards{gap:14px;width:calc(100% - 56px);margin-top:-70px}
+  #root-perm .rp-rv-list{grid-template-columns:1fr 1fr;gap:12px}
+  #root-perm .rp-points{gap:12px}
+  #root-perm .rp-recs{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
@@ -2892,59 +2937,117 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 </article>
 
 <!-- 06-2 ROOT PERM -->
-<article class="tr-panel" id="root-perm" role="tabpanel" aria-labelledby="tab-root-perm" hidden style="--point:#5b7a52;--acc:#5b7a52;--acc-2:#8fb080;--acc-soft:#e8f0e2;--acc-deep:#2f4a2a;--acc-wash:#f6faf3;--acc-line:#d6e3cd;--hl:#dfead6">
+<article class="tr-panel" id="root-perm" role="tabpanel" aria-labelledby="tab-root-perm" hidden style="--point:#8b223d;--acc:#8b223d;--acc-2:#c9a25b;--acc-soft:#f7ece1;--acc-deep:#5a1327;--acc-wash:#fbf6ee;--acc-line:#ead8c2;--hl:#f2e0c6">
   <p class="tp-num">12 · ROOT PERM</p>
   <h2 class="tp-title">뿌리펌 <span class="en" lang="en">ROOT PERM</span></h2>
-  <p class="tp-lead">처진 정수리와 갈라지는 가르마를 위해 <strong>뿌리 1~2cm 구간</strong>에만 볼륨을 세우는 부분펌.<br>말리기만 해도 풍성한 정수리가 살아납니다.</p>
+  <p class="tp-lead">처진 정수리와 갈라지는 가르마를 위해 <strong>뿌리 1~2cm 구간</strong>에만 볼륨을 세우는 부분펌.<br>모근의 각도와 모류(毛流) 방향부터 설계해, 말리기만 해도 풍성한 정수리가 살아납니다.</p>
 
+  <!-- 상단 히어로: 정면 AFTER + 타이트 크롭 Before/After 2칸 카드 -->
   <figure class="rp-hero">
-    <img src="assets/rootperm-main-after.webp" width="1080" height="1440" alt="뿌리펌 후 정면 — 가르마 갈라짐 없이 정수리 볼륨이 자연스럽게 살아난 모습" loading="lazy" decoding="async">
-    <figcaption><span class="rp-tag now">AFTER</span>뿌리펌 후 · 정면 — 정수리 볼륨이 자연스럽게 살아난 모습</figcaption>
-  </figure>
-
-  <section class="rp-ba" aria-label="뿌리펌 시술 전 · 후 비교">
-    <p class="rp-kick">BEFORE · AFTER</p>
-    <h3 class="rp-h">시술 전 · 후 <em>비교</em></h3>
-    <div class="rp-grid">
-      <figure class="rp-shot">
-        <img src="assets/rootperm-before-side.webp" width="700" height="933" alt="뿌리펌 시술 전 측면 — 정수리가 가라앉고 뿌리부터 눌려 있는 모습" loading="lazy" decoding="async">
-        <figcaption><span class="rp-tag pre">BEFORE</span>측면</figcaption>
-      </figure>
-      <figure class="rp-shot">
-        <img src="assets/rootperm-after-side.webp" width="700" height="933" alt="뿌리펌 시술 후 측면 — 뿌리 볼륨이 살아나 정수리부터 자연스러운 곡선이 나오는 모습" loading="lazy" decoding="async">
-        <figcaption><span class="rp-tag now">AFTER</span>측면</figcaption>
-      </figure>
-      <figure class="rp-shot">
-        <img src="assets/rootperm-before-front.webp" width="700" height="933" alt="뿌리펌 시술 전 정면 — 가르마가 갈라지고 정수리 볼륨이 가라앉은 모습" loading="lazy" decoding="async">
-        <figcaption><span class="rp-tag pre">BEFORE</span>정면</figcaption>
-      </figure>
-      <div class="rp-diff">
-        <p>달라진 점</p>
-        <ul>
-          <li>가르마 갈라짐 → <b>볼륨 있는 정수리</b></li>
-          <li>가라앉은 뿌리 → <b>말리기만 해도 서는 힘</b></li>
-          <li>뿌리 1~2cm에만 시술해 <b>자국·꺾임 없이</b></li>
-        </ul>
+    <div class="rp-hero-img">
+      <img src="assets/rootperm-hero-after.webp" width="840" height="1050" alt="뿌리펌 후 정면 — 가르마 갈라짐 없이 정수리 볼륨이 자연스럽게 살아난 모습" loading="lazy" decoding="async">
+    </div>
+    <div class="rp-ba-cards">
+      <div class="rp-ba-card">
+        <img src="assets/rootperm-front-before.webp" width="600" height="800" alt="뿌리펌 시술 전 정면 — 정수리 볼륨이 가라앉고 가르마가 갈라진 모습" loading="lazy" decoding="async">
+        <span class="rp-ba-bar">시술 전</span>
+      </div>
+      <div class="rp-ba-card">
+        <img src="assets/rootperm-front-after.webp" width="600" height="800" alt="뿌리펌 시술 후 정면 — 정수리 볼륨이 살아나 가르마가 갈라지지 않는 모습" loading="lazy" decoding="async">
+        <span class="rp-ba-bar now">시술 후</span>
       </div>
     </div>
+    <figcaption><b>AFTER</b>뿌리펌 후 · 정면 — 정수리 볼륨이 살아난 모습</figcaption>
+  </figure>
+
+  <!-- REAL REVIEW · 실제 시술 전후 (정면·측면 스플릿 비교 카드) -->
+  <section class="rp-review" aria-label="실제 시술 전후">
+    <p class="rp-k">REAL REVIEW</p>
+    <h3 class="rp-h">실제 시술 전후</h3>
+    <div class="rp-rv-list">
+      <figure class="rp-rv">
+        <div class="rp-rv-card">
+          <div class="rp-rv-imgs">
+            <img src="assets/rootperm-front-before.webp" width="600" height="800" alt="뿌리펌 시술 전 정면 — 가르마가 갈라지고 정수리 볼륨이 가라앉은 모습" loading="lazy" decoding="async">
+            <img src="assets/rootperm-front-after.webp" width="600" height="800" alt="뿌리펌 시술 후 정면 — 정수리 볼륨이 살아나 가르마가 갈라지지 않는 모습" loading="lazy" decoding="async">
+          </div>
+          <div class="rp-rv-bar"><span>시술 전</span><span class="now">시술 후</span></div>
+        </div>
+        <figcaption><b>FRONT</b>정면 — 가르마 갈라짐 · 정수리 볼륨</figcaption>
+      </figure>
+      <figure class="rp-rv">
+        <div class="rp-rv-card">
+          <div class="rp-rv-imgs">
+            <img src="assets/rootperm-side-before.webp" width="600" height="800" alt="뿌리펌 시술 전 측면 — 정수리가 가라앉고 뿌리부터 눌려 있는 모습" loading="lazy" decoding="async">
+            <img src="assets/rootperm-side-after.webp" width="600" height="800" alt="뿌리펌 시술 후 측면 — 뿌리 볼륨이 살아나 정수리부터 자연스러운 곡선이 나오는 모습" loading="lazy" decoding="async">
+          </div>
+          <div class="rp-rv-bar"><span>시술 전</span><span class="now">시술 후</span></div>
+        </div>
+        <figcaption><b>SIDE</b>측면 — 크라운 · 백크라운 라인</figcaption>
+      </figure>
+    </div>
+    <p class="rp-rv-note">배경만 정리한 실제 시술 사진이며, 얼굴과 머릿결은 보정하지 않았습니다.</p>
   </section>
 
-  <section class="tp-box">
-    <h3>뿌리펌 4단계</h3>
-    <ol class="tp-steps">
-      <li><strong>모류 방향 진단</strong> 갈라지는 가르마와 처진 정수리, 모근이 누운 방향과 모발 굵기·탄력을 먼저 확인합니다.</li>
-      <li><strong>얼굴 밸런스 맞춤 커트</strong> 볼륨을 누르는 앞머리와 옆라인의 무게를 가볍게 정리해 뿌리 볼륨이 설 자리를 만듭니다.</li>
-      <li><strong>핀포인트 볼륨 형성</strong> 모근이 누운 반대 방향으로 뿌리 1~2cm 구간에만 각도를 세워, 자국·꺾임 없이 볼륨을 만듭니다.</li>
-      <li><strong>2제 고정 · 마무리</strong> 2제로 고정해 별도 드라이 없이 말리기만 해도 가르마 갈라짐 없이 정수리 볼륨이 살아납니다.</li>
+  <!-- 핵심 효과 3포인트 -->
+  <section class="rp-sec" aria-labelledby="rp-points-h">
+    <p class="rp-k">POINT</p>
+    <h3 class="rp-h" id="rp-points-h">한눈에 보는 뿌리펌 <em>핵심 효과</em></h3>
+    <ul class="rp-points">
+      <li><span class="rp-pt-n">01</span><b>정수리 볼륨</b><span class="rp-pt-d">꺼진 크라운을 세우는 뿌리 탄력</span></li>
+      <li><span class="rp-pt-n">02</span><b>가르마 정리</b><span class="rp-pt-d">모류 반대로 눌러 갈라짐 완화</span></li>
+      <li><span class="rp-pt-n">03</span><b>뿌리 1~2cm</b><span class="rp-pt-d">전체 기장 손상 없이 부분 시술</span></li>
+    </ul>
+  </section>
+
+  <!-- 이런 분들께 추천해요! -->
+  <section class="rp-sec" aria-labelledby="rp-recs-h">
+    <p class="rp-k">RECOMMEND</p>
+    <h3 class="rp-h" id="rp-recs-h">이런 분들께 <em>추천해요!</em></h3>
+    <ol class="rp-recs">
+      <li><span class="rp-rec-n">01</span><p><b>정수리 볼륨이 쉽게 처지는 분</b></p></li>
+      <li><span class="rp-rec-n">02</span><p><b>가르마가 쩍 갈라져</b> 고민인 분</p></li>
+      <li><span class="rp-rec-n">03</span><p><b>드라이를 해도 윗볼륨이</b> 금방 가라앉는 분</p></li>
+      <li><span class="rp-rec-n">04</span><p><b>뿌리부터 눌려 탑이</b> 납작해 보이는 분</p></li>
+      <li><span class="rp-rec-n">05</span><p><b>전체 펌은 손상이</b> 부담스러운 분</p></li>
     </ol>
   </section>
 
-  <section class="tp-box">
-    <h3>이런 분께 추천해요</h3>
-    <ul class="tp-checks">
-      <li>정수리 볼륨이 쉽게 처지는 분</li>
-      <li>가르마가 쩍 갈라져 고민인 분</li>
-      <li>드라이를 해도 윗볼륨이 금방 가라앉는 분</li>
+  <!-- 왜 일반 펌과 다를까요? — 전문 용어 + 한 줄 풀이 -->
+  <section class="rp-sec" aria-labelledby="rp-tech-h">
+    <p class="rp-k">TECHNIQUE</p>
+    <h3 class="rp-h" id="rp-tech-h">왜 <em>일반 펌</em>과 다를까요?</h3>
+    <p class="rp-sub">전체 기장을 롤에 감는 펌과 달리, <b>뿌리 각도와 두상</b>만 설계하는 부분 시술입니다.</p>
+    <ol class="rp-tech">
+      <li><b>온베이스 시술 <small>On-base</small></b><p>모발을 두피에 수직으로 세워 모근 각도부터 탄력 있게 설계합니다.</p></li>
+      <li><b>모류 방향 제어 <small>毛流</small></b><p>가르마·정수리 가라앉는 결의 반대 방향으로 뿌리를 세워 볼륨을 고정합니다.</p></li>
+      <li><b>크라운 · 백크라운 설계 <small>Crown / Back Crown</small></b><p>두상 곡선에서 가장 납작해 보이는 존만 집중 보완합니다.</p></li>
+      <li><b>모근 탄력 존 타겟팅 <small>1~2cm Root Zone</small></b><p>전체 기장 손상 없이 뿌리 1~2cm 구간만 선택적으로 펌합니다.</p></li>
+      <li><b>약제 산도 · 연화 컨트롤 <small>pH · Softening</small></b><p>모발 굵기와 손상도에 맞춰 약제 산도(pH)와 방치 시간을 정밀하게 체크합니다.</p></li>
+    </ol>
+  </section>
+
+  <!-- 시술 단계 -->
+  <section class="rp-sec" aria-labelledby="rp-steps-h">
+    <p class="rp-k">PROCESS</p>
+    <h3 class="rp-h" id="rp-steps-h">뿌리펌 <em>시술 단계</em></h3>
+    <p class="rp-sub">진단 → 온베이스 세팅 → 약제 → 고정, 뿌리에만 집중하는 4단계입니다.</p>
+    <ol class="rp-steps">
+      <li><span class="rp-step-n">STEP 1</span><h4>모류 · 두상 진단</h4><p>가르마 방향과 모근이 누운 모류(毛流), 모발 굵기와 탄력을 확인해 볼륨을 세울 존을 정합니다.</p></li>
+      <li><span class="rp-step-n">STEP 2</span><h4>온베이스 세팅</h4><p>뿌리 1~2cm를 두피에 수직(90°)으로 세워 모근 각도를 원하는 방향으로 잡아 줍니다.</p></li>
+      <li><span class="rp-step-n">STEP 3</span><h4>약제 도포 · 연화 체크</h4><p>약제 산도(pH)와 모발 굵기·손상도에 맞춰 도포하고, 연화 상태를 보며 방치 시간을 조절합니다.</p></li>
+      <li><span class="rp-step-n">STEP 4</span><h4>2제 고정 · 마무리</h4><p>2제로 볼륨을 고정한 뒤 잔여 약제를 씻어내고, 뿌리 볼륨이 오래가는 드라이 방향을 안내합니다.</p></li>
+    </ol>
+  </section>
+
+  <!-- 유지·관리 안내 -->
+  <section class="rp-sec" aria-labelledby="rp-care-h">
+    <p class="rp-k">HOME CARE</p>
+    <h3 class="rp-h" id="rp-care-h">유지 · 관리 <em>안내</em></h3>
+    <ul class="rp-care">
+      <li><b>시술 후 24~48시간</b> 샴푸와 열기구, 젖은 머리 묶기는 피해 주세요.</li>
+      <li><b>드라이 방향</b> 뿌리를 반대 방향으로 세워 90% 이상 말리면 볼륨이 오래갑니다.</li>
+      <li><b>재시술 간격</b> 머리가 자라며 볼륨이 옅어지는 4~6주에 다시 받는 것을 권합니다.</li>
     </ul>
   </section>
 
