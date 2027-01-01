@@ -106,6 +106,9 @@ h1,h2,h3,p,figure,ol,ul,li{margin:0;padding:0}
 .pz-opt{margin-top:8px;display:grid;gap:7px;list-style:none}
 .pz-opt li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--butter);border-radius:3px;padding:11px 13px}
 .pz-opt .nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.pz-opt .nm a{display:inline-flex;align-items:center;gap:3px;color:inherit;text-decoration:none}
+.pz-opt .nm a .pz-go{flex:0 0 auto;font-size:1.22em;font-weight:800;line-height:1;color:var(--moss);transform:translateY(-1px)}
+.pz-opt .nm a:hover{color:var(--moss)}
 .pz-opt .pz-num{font-size:16.5px}
 .pz-safe{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:#43422A;line-height:1.6;text-align:center}
 
@@ -114,7 +117,7 @@ h1,h2,h3,p,figure,ol,ul,li{margin:0;padding:0}
 .foot .fb{font-family:'Song Myung',serif;font-size:17px;letter-spacing:.14em;color:var(--moss)}
 .foot p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7}
 .foot .cr{margin-top:12px;font-size:14px;font-weight:700;color:var(--ink)}
-.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,248,236,.96);border-top:1px solid var(--line)}
+.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,248,236,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bookbar a{display:flex;justify-content:center;align-items:center;height:52px;border-radius:4px;background:var(--moss);color:#fff;font-weight:700;font-size:16px}
 .bookbar a span{margin-left:8px;color:var(--butter)}
 
@@ -257,9 +260,9 @@ h1,h2,h3,p,figure,ol,ul,li{margin:0;padding:0}
       </ul>
       <h3 class="pz-sub">필요 시 선택</h3>
       <ul class="pz-opt">
-        <li><span class="nm">다운펌</span><span class="pz-num">+15,000원</span></li>
-        <li><span class="nm">다운펌(뒤)</span><span class="pz-num">+15,000원</span></li>
-        <li><span class="nm">앞머리 모류교정</span><span class="pz-num">+15,000원</span></li>
+        <li><span class="nm"><a href="treatments.html#down-perm">다운펌<span class="pz-go" aria-hidden="true">›</span></a></span><span class="pz-num">+15,000원</span></li>
+        <li><span class="nm"><a href="treatments.html#down-perm">다운펌(뒤)<span class="pz-go" aria-hidden="true">›</span></a></span><span class="pz-num">+15,000원</span></li>
+        <li><span class="nm"><a href="bangs-correction.html">앞머리 모류교정<span class="pz-go" aria-hidden="true">›</span></a></span><span class="pz-num">+15,000원</span></li>
       </ul>
       <p class="pz-safe">추가 요금은 시술 전 모발 상태·기장 확인 후 미리 안내드리고 동의 후 진행합니다.</p>
     </div>
@@ -272,6 +275,6 @@ h1,h2,h3,p,figure,ol,ul,li{margin:0;padding:0}
   <p class="cr">담당 · 조현진 원장 · 현 실장</p>
 </footer>
 
-<div class="bookbar"><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기 <span>→</span></a></div>
+<div class="bookbar"><a href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a><a href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a></div>
 </body>
 </html>

@@ -76,7 +76,7 @@ figcaption b{color:var(--orange-d);font-weight:700;margin-right:8px}
 .foot .fb{font-family:'Black Han Sans',sans-serif;letter-spacing:.14em;color:var(--ink)}
 .foot p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7}
 .foot .cr{margin-top:12px;font-size:14px;font-weight:700;color:var(--ink)}
-.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,252,247,.96);border-top:1px solid var(--line)}
+.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,252,247,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bookbar a{display:flex;justify-content:center;align-items:center;height:52px;background:var(--orange);color:#fff;font-family:'Black Han Sans',sans-serif;font-size:18px;letter-spacing:.02em;border-radius:8px}
 .bookbar a span{margin-left:8px}
 @media (min-width:760px){.wrap{padding:0 32px}.why{grid-template-columns:repeat(3,minmax(0,1fr))}.why .w{grid-template-columns:1fr}.recs{grid-template-columns:1fr 1fr}}
@@ -110,6 +110,9 @@ figcaption b{color:var(--orange-d);font-weight:700;margin-right:8px}
 .pz-opt{margin-top:8px;display:grid;gap:7px;list-style:none}
 .pz-opt li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--cream);border-radius:4px;padding:11px 13px}
 .pz-opt .nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.pz-opt .nm a{display:inline-flex;align-items:center;gap:3px;color:inherit;text-decoration:none}
+.pz-opt .nm a .pz-go{flex:0 0 auto;font-size:1.22em;font-weight:800;line-height:1;color:var(--orange);transform:translateY(-1px)}
+.pz-opt .nm a:hover{color:var(--orange)}
 .pz-opt .nm small{display:block;font-size:13px;font-weight:500;color:var(--muted);line-height:1.4}
 .pz-safe{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:#4A372C;line-height:1.6;text-align:center}
 </style>
@@ -200,12 +203,12 @@ figcaption b{color:var(--orange-d);font-weight:700;margin-right:8px}
       <p class="pz-k">TRANSPARENT PRICE</p>
       <h2 class="pz-h">빌드펌 가격</h2>
       <ul class="pz-main">
-        <li><span class="nm"><b>매직셋팅 (일괄)</b><small>매직세팅 + 레이어드 C컬 · 커트 · 스타일링 포함</small></span><span class="pz-num">250,000원</span></li>
+        <li><span class="nm"><b>매직세팅 (일괄)</b><small>매직세팅 + 레이어드 C컬 · 커트 · 스타일링 포함</small></span><span class="pz-num">250,000원</span></li>
       </ul>
       <h3 class="pz-sub">필요 시 선택</h3>
       <ul class="pz-opt">
-        <li><span class="nm">뿌리펌<small>정수리 볼륨이 필요할 때 별도 추가</small></span><span class="pz-num">+99,000원</span></li>
-        <li><span class="nm">모발 클리닉</span><span class="pz-num">+33,000원</span></li>
+        <li><span class="nm"><a href="treatments.html#root-perm">뿌리펌<span class="pz-go" aria-hidden="true">›</span></a><small>정수리 볼륨이 필요할 때 별도 추가</small></span><span class="pz-num">+99,000원</span></li>
+        <li><span class="nm"><a href="price.html#sec-clinic">모발 클리닉<span class="pz-go" aria-hidden="true">›</span></a></span><span class="pz-num">+33,000원</span></li>
       </ul>
       <p class="pz-safe">추가 요금은 시술 전 모발 상태·기장 확인 후 미리 안내드리고 동의 후 진행합니다.</p>
     </div>
@@ -218,6 +221,6 @@ figcaption b{color:var(--orange-d);font-weight:700;margin-right:8px}
   <p class="cr">담당 · 조현진 원장 · 현 실장</p>
 </footer>
 
-<div class="bookbar"><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기 <span>→</span></a></div>
+<div class="bookbar"><a href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a><a href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a></div>
 </body>
 </html>

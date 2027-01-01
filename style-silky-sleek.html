@@ -88,7 +88,7 @@ figcaption b{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacin
 .foot .fb{font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:.26em;color:var(--teal)}
 .foot p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7}
 .foot .cr{margin-top:12px;font-size:14px;font-weight:700}
-.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(246,242,232,.96);border-top:1px solid var(--line)}
+.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(246,242,232,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bookbar a{display:flex;justify-content:center;align-items:center;height:52px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;letter-spacing:.02em}
 .bookbar a span{margin-left:8px}
 @media (min-width:760px){.wrap{padding:0 34px}.close{grid-template-columns:repeat(3,1fr)}.close figure:first-child{grid-column:auto}}
@@ -113,6 +113,9 @@ figcaption b{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacin
 .pz-opt{margin-top:8px;display:grid;gap:7px;list-style:none}
 .pz-opt li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F1F6F1;border-radius:0;padding:11px 13px}
 .pz-opt .nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.pz-opt .nm a{display:inline-flex;align-items:center;gap:3px;color:inherit;text-decoration:none}
+.pz-opt .nm a .pz-go{flex:0 0 auto;font-size:1.22em;font-weight:800;line-height:1;color:var(--teal);transform:translateY(-1px)}
+.pz-opt .nm a:hover{color:var(--teal)}
 .pz-opt .nm small{display:block;font-size:13px;font-weight:500;color:var(--muted);line-height:1.4}
 .pz-safe{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:#3F5956;line-height:1.6;text-align:center}
 </style>
@@ -224,8 +227,8 @@ figcaption b{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacin
       </ul>
       <h3 class="pz-sub">필요 시 선택</h3>
       <ul class="pz-opt">
-        <li><span class="nm">뿌리펌</span><span class="pz-num">+99,000원</span></li>
-        <li><span class="nm">모발 클리닉</span><span class="pz-num">+33,000원</span></li>
+        <li><span class="nm"><a href="treatments.html#root-perm">뿌리펌<span class="pz-go" aria-hidden="true">›</span></a></span><span class="pz-num">+99,000원</span></li>
+        <li><span class="nm"><a href="price.html#sec-clinic">모발 클리닉<span class="pz-go" aria-hidden="true">›</span></a></span><span class="pz-num">+33,000원</span></li>
       </ul>
       <p class="pz-safe">추가 요금은 시술 전 모발 상태·기장 확인 후 미리 안내드리고 동의 후 진행합니다.</p>
     </div>
@@ -238,6 +241,6 @@ figcaption b{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacin
   <p class="cr">담당 · 조현진 원장 · 현 실장</p>
 </footer>
 
-<div class="bookbar"><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기 <span>→</span></a></div>
+<div class="bookbar"><a href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a><a href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a></div>
 </body>
 </html>

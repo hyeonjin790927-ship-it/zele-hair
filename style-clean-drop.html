@@ -93,7 +93,7 @@ figcaption b{color:var(--denim);font-weight:800;margin-right:5px}
 .foot .fb{font-family:'Black Han Sans',sans-serif;letter-spacing:.14em;color:var(--denim)}
 .foot p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7}
 .foot .cr{margin-top:12px;font-size:14px;font-weight:800}
-.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(248,250,253,.96);border-top:1px solid var(--line)}
+.bookbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(248,250,253,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bookbar a{display:flex;justify-content:center;align-items:center;height:52px;border-radius:10px;background:var(--denim);color:#fff;font-family:'Black Han Sans',sans-serif;font-size:18px;letter-spacing:.02em}
 .bookbar a span{margin-left:8px;color:var(--stitch)}
 @media (min-width:760px){.wrap{padding:0 28px}.matrix{grid-template-columns:repeat(4,1fr)}}
@@ -127,6 +127,9 @@ figcaption b{color:var(--denim);font-weight:800;margin-right:5px}
 .pz-opt{margin-top:8px;display:grid;gap:7px;list-style:none}
 .pz-opt li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sky);border-radius:8px;padding:11px 13px}
 .pz-opt .nm{font-size:15.5px;font-weight:800;color:var(--denim-d);line-height:1.4}
+.pz-opt .nm a{display:inline-flex;align-items:center;gap:3px;color:inherit;text-decoration:none}
+.pz-opt .nm a .pz-go{flex:0 0 auto;font-size:1.22em;font-weight:800;line-height:1;color:var(--denim);transform:translateY(-1px)}
+.pz-opt .nm a:hover{color:var(--denim)}
 .pz-opt .nm small{display:block;font-size:13px;font-weight:500;color:var(--muted);line-height:1.4}
 </style>
 </head>
@@ -282,7 +285,7 @@ figcaption b{color:var(--denim);font-weight:800;margin-right:5px}
       </ul>
       <h3 class="pz-sub">필요 시 선택</h3>
       <ul class="pz-opt">
-        <li><span class="nm">다운펌</span><span class="pz-num">+15,000원</span></li>
+        <li><span class="nm"><a href="treatments.html#down-perm">다운펌<span class="pz-go" aria-hidden="true">›</span></a></span><span class="pz-num">+15,000원</span></li>
       </ul>
     </div>
   </section>
@@ -294,6 +297,6 @@ figcaption b{color:var(--denim);font-weight:800;margin-right:5px}
   <p class="cr">담당 · 조현진 원장 · 현 실장</p>
 </footer>
 
-<div class="bookbar"><a href="https://naver.me/GhEgFLyt" target="_blank" rel="noopener">네이버 예약하기 <span>→</span></a></div>
+<div class="bookbar"><a href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982060" target="_blank" rel="noopener">조현진 원장 예약</a><a href="https://m.booking.naver.com/booking/13/bizes/55640/items/1982063" target="_blank" rel="noopener">현 실장 예약</a></div>
 </body>
 </html>

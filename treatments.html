@@ -1222,6 +1222,30 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 .tpc-opt .nm a .tpc-go{flex:0 0 auto;font-size:1.22em;font-weight:800;line-height:1;color:var(--acc,#4a5cc9);transform:translateY(-1px)}
 .tpc-opt .nm a:hover{color:var(--acc,#4a5cc9)}
 .tpc-opt .nm a.tp-inline{display:inline-block;margin-top:2px;font-size:.8rem;line-height:1.45}
+
+/* 2027-01-01 12 뿌리펌 — 메인 배너(젤르 배경) · BEFORE/AFTER 비교 */
+#root-perm .rp-hero{margin:16px 0 0;border-radius:20px;overflow:hidden;background:#f3f5f1;border:1px solid var(--acc-line,#d6e3cd);box-shadow:0 12px 28px rgba(47,74,42,.10)}
+#root-perm .rp-hero img{display:block;width:100%;height:auto}
+#root-perm .rp-hero figcaption{display:flex;align-items:center;gap:7px;padding:10px 13px;font-size:.8rem;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#33402e;background:var(--acc-wash,#f6faf3);border-top:1px solid var(--acc-line,#d6e3cd)}
+#root-perm .rp-tag{flex:0 0 auto;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:.64rem;font-weight:800;letter-spacing:.1em;line-height:1;color:#fff}
+#root-perm .rp-tag.now{background:var(--acc,#5b7a52)}
+#root-perm .rp-tag.pre{background:#6f6f7a}
+#root-perm .rp-ba{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-soft)}
+#root-perm .rp-kick{font-family:var(--serif);font-weight:700;letter-spacing:.16em;font-size:.72rem;line-height:1.4;color:var(--acc,#5b7a52)}
+#root-perm .rp-h{margin-top:3px;font-weight:800;font-size:1.24rem;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+#root-perm .rp-h em{font-style:normal;color:var(--acc,#5b7a52)}
+#root-perm .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#root-perm .rp-shot{display:flex;flex-direction:column;margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--acc-line,#d6e3cd)}
+#root-perm .rp-shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+#root-perm .rp-shot figcaption{flex:1 1 auto;display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:.8rem;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:#33402e;background:var(--acc-wash,#f6faf3);border-top:1px solid var(--acc-line,#d6e3cd)}
+#root-perm .rp-diff{display:flex;flex-direction:column;justify-content:center;border-radius:16px;padding:13px 12px;background:var(--acc-soft,#e8f0e2);border:1px solid var(--acc-line,#d6e3cd)}
+#root-perm .rp-diff p{font-size:.82rem;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:var(--acc-deep,#2f4a2a)}
+#root-perm .rp-diff ul{margin-top:7px;display:grid;gap:6px}
+#root-perm .rp-diff li{position:relative;padding-left:11px;font-size:.78rem;line-height:1.5;letter-spacing:-.02em;color:#33402e}
+#root-perm .rp-diff li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--acc,#5b7a52)}
+#root-perm .rp-diff li b{font-weight:800;color:var(--acc-deep,#2f4a2a)}
+#root-perm .tp-tip{background:var(--acc-wash,#f6faf3);border-color:var(--acc-line,#d6e3cd);color:#2f3d2b}
+@media (min-width:760px){#root-perm .rp-grid{gap:12px}}
 </style>
 </head>
 <body>
@@ -2517,7 +2541,7 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
       <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">빌드펌 가격</h3>
       <ul class="tpc-main">
-        <li><span class="nm"><b>매직셋팅 (일괄)</b><small>매직세팅 + 레이어드 C컬</small></span><span class="tpc-num">250,000원</span></li>
+        <li><span class="nm"><b>매직세팅 (일괄)</b><small>매직세팅 + 레이어드 C컬</small></span><span class="tpc-num">250,000원</span></li>
       </ul>
       <h4 class="tpc-sub">필요 시 선택</h4>
       <ul class="tpc-opt">
@@ -2871,32 +2895,67 @@ a.tr-tab{text-decoration:none;display:inline-flex;align-items:center}
 <article class="tr-panel" id="root-perm" role="tabpanel" aria-labelledby="tab-root-perm" hidden style="--point:#5b7a52;--acc:#5b7a52;--acc-2:#8fb080;--acc-soft:#e8f0e2;--acc-deep:#2f4a2a;--acc-wash:#f6faf3;--acc-line:#d6e3cd;--hl:#dfead6">
   <p class="tp-num">12 · ROOT PERM</p>
   <h2 class="tp-title">뿌리펌 <span class="en" lang="en">ROOT PERM</span></h2>
-  <p class="tp-lead">처진 정수리와 갈라지는 가르마를 위해 <strong>뿌리 1~2cm 구간</strong>에만 볼륨을 세워,<br>말리기만 해도 풍성한 정수리를 만드는 부분펌입니다.</p>
+  <p class="tp-lead">처진 정수리와 갈라지는 가르마를 위해 <strong>뿌리 1~2cm 구간</strong>에만 볼륨을 세우는 부분펌.<br>말리기만 해도 풍성한 정수리가 살아납니다.</p>
+
+  <figure class="rp-hero">
+    <img src="assets/rootperm-main-after.webp" width="1080" height="1440" alt="뿌리펌 후 정면 — 가르마 갈라짐 없이 정수리 볼륨이 자연스럽게 살아난 모습" loading="lazy" decoding="async">
+    <figcaption><span class="rp-tag now">AFTER</span>뿌리펌 후 · 정면 — 정수리 볼륨이 자연스럽게 살아난 모습</figcaption>
+  </figure>
+
+  <section class="rp-ba" aria-label="뿌리펌 시술 전 · 후 비교">
+    <p class="rp-kick">BEFORE · AFTER</p>
+    <h3 class="rp-h">시술 전 · 후 <em>비교</em></h3>
+    <div class="rp-grid">
+      <figure class="rp-shot">
+        <img src="assets/rootperm-before-side.webp" width="700" height="933" alt="뿌리펌 시술 전 측면 — 정수리가 가라앉고 뿌리부터 눌려 있는 모습" loading="lazy" decoding="async">
+        <figcaption><span class="rp-tag pre">BEFORE</span>측면</figcaption>
+      </figure>
+      <figure class="rp-shot">
+        <img src="assets/rootperm-after-side.webp" width="700" height="933" alt="뿌리펌 시술 후 측면 — 뿌리 볼륨이 살아나 정수리부터 자연스러운 곡선이 나오는 모습" loading="lazy" decoding="async">
+        <figcaption><span class="rp-tag now">AFTER</span>측면</figcaption>
+      </figure>
+      <figure class="rp-shot">
+        <img src="assets/rootperm-before-front.webp" width="700" height="933" alt="뿌리펌 시술 전 정면 — 가르마가 갈라지고 정수리 볼륨이 가라앉은 모습" loading="lazy" decoding="async">
+        <figcaption><span class="rp-tag pre">BEFORE</span>정면</figcaption>
+      </figure>
+      <div class="rp-diff">
+        <p>달라진 점</p>
+        <ul>
+          <li>가르마 갈라짐 → <b>볼륨 있는 정수리</b></li>
+          <li>가라앉은 뿌리 → <b>말리기만 해도 서는 힘</b></li>
+          <li>뿌리 1~2cm에만 시술해 <b>자국·꺾임 없이</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="tp-box">
-    <h3>핵심 이론 — 4단계 흐름</h3>
-    <ul class="lc-cards">
-      <li><b><i>01</i>모류 방향 진단</b><p>쩍 갈라지는 가르마 · 처진 정수리의 모근 방향, 모발 굵기와 탄력을 먼저 확인합니다.</p></li>
-      <li><b><i>02</i>얼굴 밸런스 맞춤 커트</b><p>무게가 쏠려 볼륨을 눌러 버리는 앞머리 · 옆라인을 가볍게 정리합니다.</p></li>
-      <li><b><i>03</i>핀포인트 볼륨 형성</b><p>모근이 누운 반대 방향으로 뿌리 1~2cm 구간에만 정밀하게 각도를 세워,<br>자국 · 꺾임 없이 볼륨을 만듭니다.</p></li>
-      <li><b><i>04</i>풍성한 결과</b><p>2제로 고정해 별도 드라이 없이 말리기만 해도 가르마 갈라짐 없이<br>정수리 볼륨이 자연스럽게 살아납니다.</p></li>
-    </ul>
+    <h3>뿌리펌 4단계</h3>
+    <ol class="tp-steps">
+      <li><strong>모류 방향 진단</strong> 갈라지는 가르마와 처진 정수리, 모근이 누운 방향과 모발 굵기·탄력을 먼저 확인합니다.</li>
+      <li><strong>얼굴 밸런스 맞춤 커트</strong> 볼륨을 누르는 앞머리와 옆라인의 무게를 가볍게 정리해 뿌리 볼륨이 설 자리를 만듭니다.</li>
+      <li><strong>핀포인트 볼륨 형성</strong> 모근이 누운 반대 방향으로 뿌리 1~2cm 구간에만 각도를 세워, 자국·꺾임 없이 볼륨을 만듭니다.</li>
+      <li><strong>2제 고정 · 마무리</strong> 2제로 고정해 별도 드라이 없이 말리기만 해도 가르마 갈라짐 없이 정수리 볼륨이 살아납니다.</li>
+    </ol>
   </section>
 
   <section class="tp-box">
     <h3>이런 분께 추천해요</h3>
     <ul class="tp-checks">
-      <li>정수리 볼륨이 처지는 분</li>
-      <li>가르마가 쩍 갈라지는 분</li>
-      <li>가르마 갈라짐 없이 풍성한 정수리를 원하는 분</li>
+      <li>정수리 볼륨이 쉽게 처지는 분</li>
+      <li>가르마가 쩍 갈라져 고민인 분</li>
+      <li>드라이를 해도 윗볼륨이 금방 가라앉는 분</li>
     </ul>
   </section>
+
+  <div class="tp-tip"><strong>젤르헤어 포인트</strong> 뿌리 1~2cm에만 시술해 손상 부담은 줄이고, 가르마 방향과 두상에 맞춰 볼륨이 서는 방향을 정합니다.</div>
 
   <section class="tpc tp-pricebar" aria-label="뿌리펌 가격과 예약 안내">
     <div class="tpc-card">
       <p class="tpc-k">TRANSPARENT PRICE</p>
       <h3 class="tpc-h">뿌리펌 가격</h3>
       <ul class="tpc-main">
-        <li><span class="nm"><b>뿌리펌</b><small>뿌리 볼륨 + 앞머리펌</small></span><span class="tpc-num">99,000원</span></li>
+        <li><span class="nm"><b>뿌리펌</b><small>뿌리 1~2cm 핀포인트 볼륨</small></span><span class="tpc-num">99,000원</span></li>
       </ul>
       <p class="tpc-safe">추가 요금은 시술 전 모발 상태 확인 후 미리 안내드립니다.</p>
     </div>
