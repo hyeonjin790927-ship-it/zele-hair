@@ -443,6 +443,18 @@ button{font:inherit}
   html{scroll-behavior:auto}
   .sb-btn,.sb-mcard{transition:none}
 }
+
+/* Quick Q&A — FAQPage 구조화 데이터와 동일한 문항·답변 가시화 */
+.sb-faq{background:linear-gradient(180deg,var(--pearl) 0%,var(--pearl-2) 100%)}
+.sb-faq-list{max-width:560px;margin:16px auto 0;display:grid;gap:8px}
+.sb-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 14px;overflow:hidden}
+.sb-faq summary{display:flex;align-items:center;gap:8px;padding:12px 0;font-size:.84rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);cursor:pointer;list-style:none}
+.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::before{content:"Q";flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--steel);color:#fff;font-family:var(--serif);font-size:.68rem;font-weight:700}
+.sb-faq summary::after{content:"+";margin-left:auto;color:var(--steel);font-weight:800;font-size:1rem;line-height:1}
+.sb-faq details[open] summary::after{content:"–"}
+.sb-faq .sb-a{display:flex;gap:8px;padding:0 0 13px;font-size:.8rem;line-height:1.68;color:var(--ink-2)}
+.sb-faq .sb-a::before{content:"A";flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--serif);font-size:.68rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -775,6 +787,28 @@ button{font:inherit}
         <li><b>360°</b><span>옆·뒤 마감</span></li>
       </ul>
       <p class="sb-trust-sig"><b>시술·상담 · 조현진 원장 · 현 실장</b><small>송파구 문정동 젤르헤어</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ · Quick Q&A (JSON-LD FAQPage와 동일 문항·답변) ============ -->
+<section class="sb-sec sb-faq" id="faq" aria-labelledby="faq-title">
+  <p class="sb-eyebrow">Quick Q&amp;A</p>
+  <h2 class="sb-h2" id="faq-title">궁금한 점, 먼저 <em>답해 드려요</em></h2>
+  <div class="wrap">
+    <div class="sb-faq-list">
+      <details open>
+        <summary>시술 시간이 얼마나 걸리나요?</summary>
+        <p class="sb-a">1:1 상담부터 커트·옆·뒷머리 다운펌·드라이까지 약 50~60분 소요돼요.</p>
+      </details>
+      <details>
+        <summary>뒷머리 다운펌은 처음인데 어색하지 않을까요?</summary>
+        <p class="sb-a">뒤통수의 뜨는 부분과 제비초리만 골라 차등 적용해, 눌린 느낌 없이 자연스럽게 정리해요.</p>
+      </details>
+      <details>
+        <summary>유지 기간은 얼마나 되나요?</summary>
+        <p class="sb-a">모발 상태와 생장 속도에 따라 개인차가 있으며, 보통 3~4주 정도 자연스럽게 유지돼요.</p>
+      </details>
     </div>
   </div>
 </section>

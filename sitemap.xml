@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zelehair.kr/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -113,7 +112,7 @@
   </url>
   <url>
     <loc>https://zelehair.kr/story.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -229,7 +228,7 @@
   </url>
   <url>
     <loc>https://zelehair.kr/director.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -263,7 +262,7 @@
   </url>
   <url>
     <loc>https://zelehair.kr/treatments.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -321,121 +320,277 @@
   </url>
   <url>
     <loc>https://zelehair.kr/package-downperm.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg1-model.webp</image:loc>
+      <image:title>젤르헤어 남성컷 + 다운펌 완성 모델</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg1-model-cut.webp</image:loc>
+      <image:title>남성컷 + 다운펌 완성 모습</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/package-scalp.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg2-model.webp</image:loc>
+      <image:title>젤르헤어 남성컷 + 다운펌(옆) + 두피보호제 완성 모델</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg2-model-cut.webp</image:loc>
+      <image:title>남성컷 + 다운펌(옆) + 두피보호제 완성 모습</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/package-sidetop.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg3-model.webp</image:loc>
+      <image:title>젤르헤어 남성컷 + 다운펌(옆 + 위) 아이비리그 컷 완성 모델</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg3-model-cut.webp</image:loc>
+      <image:title>남성컷 + 다운펌(옆 + 위) 아이비리그 컷 완성 모습</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/package-correction.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg4-model.webp</image:loc>
+      <image:title>젤르헤어 남성컷 + 다운펌(옆) + 모류교정 완성 모델</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg4-model-cut.webp</image:loc>
+      <image:title>남성컷 + 다운펌(옆) + 모류교정 완성 모습</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/package-sideback.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg5-model.webp</image:loc>
+      <image:title>젤르헤어 남성컷 + 다운펌(옆 + 뒤) 완성 모델</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg5-model-cut.webp</image:loc>
+      <image:title>남성컷 + 다운펌(옆 + 뒤) 완성 모습</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/package-fullpack.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg6-model.webp</image:loc>
+      <image:title>젤르헤어 남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌 완성 모델</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/pkg6-model-cut.webp</image:loc>
+      <image:title>남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌 완성 모습</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/bangs-correction.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/bangs-model-front.webp</image:loc>
+      <image:title>젤르헤어 앞머리 모류교정 완성 모델 정면 모습</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/bangs-model-side.webp</image:loc>
+      <image:title>측면에서 본 앞머리 모류교정 완성 모습</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-grace-s.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w1-1.webp</image:loc>
+      <image:title>바디펌 정면 — 뿌리부터 얼굴선을 따라 흐르는 부드러운 S라인</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w1-2.webp</image:loc>
+      <image:title>바디펌 측면 — 턱선을 감싸며 떨어지는 부드러운 웨이브</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-honey-glam.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w2-1.webp</image:loc>
+      <image:title>글램펌 정면 — 둥근 결이 겹겹이 쌓인 부드러운 웨이브</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w2-2.webp</image:loc>
+      <image:title>글램펌 측면 — 턱선을 따라 둥글게 말리는 결</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-jelly-hippie.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w3-1.webp</image:loc>
+      <image:title>히피펌 정면 — 곱슬을 살린 탄력 있는 웨이브</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w3-2.webp</image:loc>
+      <image:title>히피펌 측면 — 자연스럽게 흐르는 곱슬 결</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-flower-perm.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w4-1.webp</image:loc>
+      <image:title>플라워 펌 정면 — 꽃잎처럼 겹쳐지는 층</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w4-2.webp</image:loc>
+      <image:title>플라워 펌 측면 — 층을 따라 말리는 옆선</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-soft-layer.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w5-1.webp</image:loc>
+      <image:title>빌드펌 정면 — 얼굴선을 감싸는 잔잔한 C컬과 가벼운 층의 흐름</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-silky-sleek.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w6-1.webp</image:loc>
+      <image:title>슬릭 C컬펌 측면 — 매끄럽게 떨어지는 슬릭한 옆선</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-w6-2.webp</image:loc>
+      <image:title>슬릭 C컬펌 얼굴 주변 — 얼굴선을 따라 감기는 C컬</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-shadow-iron.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m1-1.webp</image:loc>
+      <image:title>애즈펌 정면 — 결이 살아있는 애즈 앞머리와 볼륨</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m1-2.webp</image:loc>
+      <image:title>애즈펌 측면 — 옆선과 뒷목으로 이어지는 흐름</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-soft-iron.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m2-1.webp</image:loc>
+      <image:title>애즈펌 정면 — 부드럽게 뜬 앞머리와 자연스러운 볼륨</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m2-2.webp</image:loc>
+      <image:title>애즈펌 측면 — 옆선 결</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m2-3.webp</image:loc>
+      <image:title>애즈펌 뒷모습 — 뒷목 라인</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-clean-drop.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m3-1.webp</image:loc>
+      <image:title>아이롱펌 정면 — 반듯하게 떨어지는 앞머리와 정리된 옆선</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m3-2.webp</image:loc>
+      <image:title>아이롱펌 측면 — 뒷목까지 이어지는 라인</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-shaggy-swallow.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m4-1.webp</image:loc>
+      <image:title>리프펌 정면 — 가볍게 흘러내리는 잎사귀 결의 앞머리와 자연스러운 미디엄 레이어드</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m4-2.webp</image:loc>
+      <image:title>리프펌 측면 — 가벼운 볼륨과 차분한 구레나룻 연결</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m4-3.webp</image:loc>
+      <image:title>리프펌 뒷모습 — 뒤통수 볼륨과 자연스럽게 떨어지는 뒷선</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-slim-side.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m5-drop-1.webp</image:loc>
+      <image:title>드롭컷 패키지 정면 — 크림 셔츠 모델의 반듯한 앞머리 드롭 라인과 옆선</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m5-drop-2.webp</image:loc>
+      <image:title>드롭컷 패키지 측면 — 옆선·뒷머리·네이프로 이어지는 슬림한 두상</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/style-dropcut.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m5-polo-1.webp</image:loc>
+      <image:title>드롭컷 정면 — 단정하게 정리된 앞머리와 옆선</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zelehair.kr/assets/rep-m5-polo-2.webp</image:loc>
+      <image:title>드롭컷 측면 — 슬림하게 정리된 옆선</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zelehair.kr/price.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>

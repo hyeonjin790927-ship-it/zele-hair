@@ -67,7 +67,7 @@
 - 새치 뿌리염색(1cm 기준 · 1cm 초과 시 사전 상담): 55,000원
 - 전체염색: 숏 77,000원 · 보브 99,000원 · 미디움 120,000원 · 롱 160,000원~
 - 탈색·컬러: 상담 시 안내
-- 두피 디톡스 케어(염색 후 두피 모공 속 잔류 염색약 제거 · 염색 후 약 20분 추가): 55,000원
+- 두피 디톡스 케어(염색 후 두피 모공 속 잔류 염색약 제거 · 약 20분 추가): 단독 55,000원 · 염색 등 시술과 함께 33,000원
 
 ### 남성 다운펌 패키지 (7종)
 
@@ -87,6 +87,31 @@
 - [원장님 스토리](https://zelehair.kr/story.html): 해외 5년과 라이프 사진 앨범
 - [현 실장 스토리](https://zelehair.kr/story-hyun.html): 20년 경력 이력, 평일 집중 예약 철학, 첼로 라이프
 - [사이트맵](https://zelehair.kr/sitemap.xml)
+
+## 스타일 상세 페이지 (12종)
+
+- [바디펌](https://zelehair.kr/style-grace-s.html) — 루트 플로우 · 열펌, 여성 롱 · 숏&보브 132,000원 / 미디엄 165,000원 / 롱 198,000원
+- [글램펌](https://zelehair.kr/style-honey-glam.html) — 에어리 글램 웨이브, 여성 미디움 · 숏&보브 132,000원 / 미디엄 165,000원 / 롱 198,000원
+- [히피펌(젤리펌)](https://zelehair.kr/style-jelly-hippie.html) — 곱슬 결을 살리는 여성 롱 웨이브 · 198,000원
+- [플라워 펌](https://zelehair.kr/style-flower-perm.html) — 꽃잎처럼 겹쳐지는 여성 롱 웨이브 · 숏&보브 132,000원 / 미디엄 165,000원 / 롱 198,000원
+- [빌드펌](https://zelehair.kr/style-soft-layer.html) — 매직세팅 + 레이어드 C컬, 여성 롱 · 250,000원
+- [슬릭 C컬펌](https://zelehair.kr/style-silky-sleek.html) — 볼륨매직 + 뿌리펌 + 끝선 C컬, 여성 롱 · 250,000원
+- [애즈펌 — 흑발에도 결이 살아나는](https://zelehair.kr/style-shadow-iron.html) — 남성 미디움 애즈펌 · 77,000원
+- [애즈펌 — 적은 숱에도 부드러운 볼륨](https://zelehair.kr/style-soft-iron.html) — 남성 미디움 애즈펌 · 77,000원
+- [아이롱펌](https://zelehair.kr/style-clean-drop.html) — 다운펌 + 뿌리볼륨, 남성 숏 · 165,000원(일괄)
+- [리프펌](https://zelehair.kr/style-shaggy-swallow.html) — 가벼운 잎사귀 결의 남성 미디움 펌 · 88,000원
+- [드롭컷 패키지](https://zelehair.kr/style-slim-side.html) — 디자인컷 + 다운펌(옆·뒤) + 앞머리 모류교정 · 75,000원
+- [드롭컷](https://zelehair.kr/style-dropcut.html) — 드롭컷 풀 패키지(디자인컷 + 다운펌(옆) + 다운펌(뒤) + 앞머리 모류교정) · 75,000원
+
+## 패키지 · 모류교정 상세 페이지 (7종)
+
+- [남성컷 + 다운펌](https://zelehair.kr/package-downperm.html) — 45,000원
+- [남성컷 + 다운펌(옆) + 두피보호제](https://zelehair.kr/package-scalp.html) — 50,000원
+- [남성컷 + 다운펌(옆 + 위) 아이비리그 컷](https://zelehair.kr/package-sidetop.html) — 60,000원
+- [남성컷 + 다운펌(옆) + 모류교정](https://zelehair.kr/package-correction.html) — 60,000원
+- [남성컷 + 다운펌(옆 + 뒤)](https://zelehair.kr/package-sideback.html) — 60,000원
+- [남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌](https://zelehair.kr/package-fullpack.html) — 75,000원 (풀패키지)
+- [앞머리 모류교정](https://zelehair.kr/bangs-correction.html) — M자 이마·갈라지는 앞머리 뿌리 방향 교정
 
 ## 공식 채널
 

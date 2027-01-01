@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700&display=swap"></noscript>
-<link rel="preload" as="image" href="assets/director-naver-03.jpg" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/director-naver-03-480.webp 480w, assets/director-naver-03-640.webp 640w, assets/director-naver-03-800.webp 800w, assets/director-naver-03.webp 1024w" imagesizes="(max-width: 680px) 100vw, 640px" fetchpriority="high">
 
 <script type="application/ld+json">
 {
@@ -261,7 +261,10 @@ button{font:inherit}
     <h1>맨즈펌의 선두주자,<br>원장의 기준을 말하다</h1>
     <p class="ed-sub">젤르헤어가 남자 머리를 잘 하는 이유<small>조현진 대표원장 · 20년차 · 해외 5년</small></p>
     <figure class="ed-cover-fig">
-      <img src="assets/director-naver-03.jpg" width="1024" height="1280" alt="젤르헤어 조현진 대표원장" fetchpriority="high" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="assets/director-naver-03-480.webp 480w, assets/director-naver-03-640.webp 640w, assets/director-naver-03-800.webp 800w, assets/director-naver-03.webp 1024w" sizes="(max-width: 680px) 100vw, 640px">
+        <img src="assets/director-naver-03.jpg" width="1024" height="1280" alt="젤르헤어 조현진 대표원장" fetchpriority="high" decoding="async">
+      </picture>
     </figure>
   </div>
 </section>
@@ -275,7 +278,7 @@ button{font:inherit}
     <p class="ed-p">잘 어울리지 않는 스타일은 솔직하게 말씀드리고, 그분의 두상과 모질에 맞는 방향을 함께 찾습니다. 시술 전에는 무엇이 가능하고 무엇이 어려운지도 있는 그대로 설명합니다.</p>
     <p class="ed-p">유행은 매 시즌 바뀌지만, 한 사람에게 어울리는 결은 그 사람 안에 오래 남습니다. 한 번의 시술로 끝내지 않고, 다음 방문까지 편하게 이어질 수 있도록 끝까지 책임지는 마음으로 가위를 잡습니다.</p>
     <figure class="ed-fig">
-      <img src="assets/story-cutting.jpg" width="400" height="600" alt="고객의 머리를 가위로 섬세하게 커트하고 있는 조현진 원장" loading="lazy" decoding="async">
+      <img src="assets/story-cutting-400.webp" srcset="assets/story-cutting-240.webp 240w, assets/story-cutting-400.webp 400w" sizes="(max-width: 640px) 100vw, 400px" width="400" height="600" alt="고객의 머리를 가위로 섬세하게 커트하고 있는 조현진 원장" loading="lazy" decoding="async">
       <figcaption>한 사람의 머리를 끝까지 책임지는 일 — 조현진 대표원장</figcaption>
     </figure>
   </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌 75,000원 | 젤르헤어 ZELE HAIR — 송파구 문정동 미용실</title>
+<title>남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌 75,000원 | 젤르헤어 — 송파구 문정동 미용실</title>
 <meta name="description" content="송파구 문정동 젤르헤어 올인원 풀패키지(75,000원). 남성컷 + 다운펌(옆) + 모류교정 + 앞머리펌까지 한 번의 방문으로 옆·앞·앞머리 볼륨을 정리하는 60~70분 시술. 1:1 상담 포함, 네이버 예약으로 바로 예약하세요.">
 <meta name="keywords" content="문정동 다운펌, 문정동 남자 머리, 남성 앞머리펌, 앞머리 모류교정, 풀패키지, 송파구 남성 다운펌, 문정역 미용실, 젤르헤어, ZELE HAIR">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -464,6 +464,18 @@ button{font:inherit}
   html{scroll-behavior:auto}
   .p6-btn,.p6-mcard{transition:none}
 }
+
+/* Quick Q&A — FAQPage 구조화 데이터와 동일한 문항·답변 가시화 */
+.p6-faq{background:linear-gradient(180deg,#FBF6EE 0%,#F3E9DC 100%)}
+.p6-faq-list{max-width:560px;margin:16px auto 0;display:grid;gap:8px}
+.p6-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 14px;overflow:hidden}
+.p6-faq summary{display:flex;align-items:center;gap:8px;padding:12px 0;font-size:.84rem;font-weight:800;letter-spacing:-.02em;color:var(--espresso);cursor:pointer;list-style:none}
+.p6-faq summary::-webkit-details-marker{display:none}
+.p6-faq summary::before{content:"Q";flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--latte-3);color:#fff;font-family:var(--serif);font-size:.68rem;font-weight:700}
+.p6-faq summary::after{content:"+";margin-left:auto;color:var(--latte-3);font-weight:800;font-size:1rem;line-height:1}
+.p6-faq details[open] summary::after{content:"–"}
+.p6-faq .p6-a{display:flex;gap:8px;padding:0 0 13px;font-size:.8rem;line-height:1.68;color:#5C4638}
+.p6-faq .p6-a::before{content:"A";flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--espresso);color:#fff;font-family:var(--serif);font-size:.68rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -828,6 +840,28 @@ button{font:inherit}
         <li><b>4 IN 1</b><span>한 번에 정리</span></li>
       </ul>
       <p class="p6-trust-sig"><b>시술·상담 · 조현진 원장 · 현 실장</b><small>송파구 문정동 젤르헤어</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ · Quick Q&A (JSON-LD FAQPage와 동일 문항·답변) ============ -->
+<section class="p6-sec p6-faq" id="faq" aria-labelledby="faq-title">
+  <p class="p6-eyebrow">Quick Q&amp;A</p>
+  <h2 class="p6-h2" id="faq-title">궁금한 점, 먼저 <em>답해 드려요</em></h2>
+  <div class="wrap">
+    <div class="p6-faq-list">
+      <details open>
+        <summary>풀패키지는 시간이 얼마나 걸리나요?</summary>
+        <p class="p6-a">1:1 상담부터 커트·옆 다운펌·앞 모류교정·앞머리펌·드라이까지 약 60~70분 소요돼요.</p>
+      </details>
+      <details>
+        <summary>네 가지를 한 번에 하면 모발에 무리가 가지 않나요?</summary>
+        <p class="p6-a">모발 상태를 먼저 확인하고 약제와 방치 시간을 조정해, 한 번의 방문으로 부담 없이 마무리해요.</p>
+      </details>
+      <details>
+        <summary>유지 기간은 얼마나 되나요?</summary>
+        <p class="p6-a">모발 상태와 생장 속도에 따라 개인차가 있으며, 보통 3~4주 정도 자연스럽게 유지돼요.</p>
+      </details>
     </div>
   </div>
 </section>
